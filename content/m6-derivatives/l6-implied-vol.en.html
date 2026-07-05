@@ -1,0 +1,55 @@
+<p>Black-Scholes takes five inputs and returns a price. Four of them - \(S\), \(K\), \(T\), \(r\) - are observable. The fifth, volatility \(\sigma\), is not: it is the future volatility over the option's life, which nobody knows. So traders turn the formula around. Given the price the market is actually charging, they solve for the \(\sigma\) that reproduces it. That number is <strong>implied volatility</strong>, and studying how it varies across strikes exposes exactly where Black-Scholes is wrong - and what the market really believes about risk.</p>
+
+<h2>Implied volatility: inverting the formula</h2>
+
+<p>Black-Scholes price is a strictly increasing function of \(\sigma\) (vega is always positive, Lesson 5). That monotonicity means the mapping from volatility to price can be inverted uniquely. The <strong>implied volatility</strong> \(\sigma_{\text{imp}}\) is defined implicitly by</p>
+
+\[ C_{\text{Black-Scholes}}(S, K, T, r, \sigma_{\text{imp}}) = C_{\text{market}}. \]
+
+<p>There is no closed form for \(\sigma_{\text{imp}}\), but because the price is monotonic in \(\sigma\), a simple numerical search (bisection or Newton's method using vega) converges in a few iterations. Implied vol is therefore not a historical statistic computed from past returns - it is a <strong>forward-looking</strong> quantity read straight out of today's option prices: the market's collective forecast of volatility.</p>
+
+<div class="callout key">
+  <span class="callout-label">The market speaks in vol</span>
+  <p>Option prices and implied vols are two ways of quoting the same thing. Traders quote <em>in vol</em>, not in dollars, precisely because implied vol strips out the mechanical dependence on \(S\), \(K\), \(T\) and leaves the one interesting number: how much movement the market is pricing in. A call is "expensive" or "cheap" only relative to its implied volatility.</p>
+</div>
+
+<h2>The volatility smile and skew</h2>
+
+<p>If Black-Scholes were exactly true, every option on the same underlying and expiry would imply the <em>same</em> \(\sigma\) - volatility is a property of the stock, not of the strike. It does not. Plot implied vol against strike and you get a curve, not a flat line:</p>
+
+<ul>
+  <li>The <strong>smile</strong>: implied vol is higher for deep in- and out-of-the-money strikes than at-the-money - a U-shape. Common in currency options.</li>
+  <li>The <strong>skew</strong> (or smirk): for equity indices the curve slopes downward - low-strike (out-of-the-money put) implied vols are markedly higher than high-strike (out-of-the-money call) vols.</li>
+</ul>
+
+<p>The smile is the fingerprint of Black-Scholes' central failure. Its constant-\(\sigma\), log-normal assumption gives thin tails; real markets have <strong>fat tails</strong> and jumps (Modules 1-2). To match the richer market prices of far-from-the-money options, you must feed a higher \(\sigma\) into the formula there - so implied vol bends away from flat.</p>
+
+<h2>Why equity index skew exists</h2>
+
+<p>The downward equity skew has an economic story: <strong>crash fear</strong>. Equity indices fall violently far more often than they rise violently - the left tail is fatter than the right (negative skewness, Module 1). Investors holding stocks pay up for out-of-the-money puts as crash insurance, bidding their prices - and therefore their implied vols - above what a symmetric log-normal would justify. The pronounced index skew dates in particular from the 1987 crash, after which the market permanently repriced downside protection. The skew is the market's honest admission that returns are not normal.</p>
+
+<div class="callout note">
+  <span class="callout-label">The volatility surface</span>
+  <p>Extend the smile across expiries as well as strikes and you get the <strong>volatility surface</strong>: implied vol as a function of both strike and maturity, \(\sigma_{\text{imp}}(K, T)\). Desks quote, risk-manage, and hedge from this whole surface, not a single number. Its shape and movement are themselves traded - and modelling them (local vol, stochastic vol) is where derivatives pricing goes beyond plain Black-Scholes.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example - reading implied vol</span>
+  <p>Recall the Lesson 4 call: \(S=100\), \(K=100\), \(T=1\), \(r=5\%\). With \(\sigma = 20\%\) the model price was \(\$10.45\). Suppose this call instead trades in the market at \(\$12.10\). Since price rises with \(\sigma\), a market price above the 20%-vol price means the market is implying a <em>higher</em> volatility. Solving \(C_{\text{BS}}(100,100,1,0.05,\sigma_{\text{imp}}) = 12.10\) numerically gives roughly \(\sigma_{\text{imp}} \approx 24\%\). Now look at the out-of-the-money put at \(K = 80\): if <em>its</em> implied vol comes out at, say, \(30\%\) - higher than the 24% at-the-money - you are seeing the equity skew directly. The market charges extra for crash protection. You can reproduce this by entering a target price in the <strong>Practice Lab's Black-Scholes pricer</strong> and adjusting \(\sigma\) until the model matches: the \(\sigma\) you land on is the implied vol.</p>
+</div>
+
+<div class="callout history">
+  <span class="callout-label">The VIX</span>
+  <p>The market even trades an index of implied volatility. The <strong>VIX</strong> distils the implied vols of a strip of S&P 500 options into a single annualized number - the market's expected 30-day volatility. Spiking in every crisis, it has earned the nickname the "fear gauge": a live, forward-looking read on how much risk the market is pricing in right now.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li><strong>Implied volatility</strong> is the \(\sigma\) that makes the Black-Scholes price equal the market price - found by inverting the formula (unique because vega \(> 0\)).</li>
+    <li>It is <strong>forward-looking</strong>: the market's own volatility forecast, not a historical statistic.</li>
+    <li>Implied vol varies with strike - the <strong>smile/skew</strong> - which is direct evidence that Black-Scholes' constant-vol, log-normal assumption is wrong.</li>
+    <li>Equity index <strong>skew</strong> (high put vols) reflects crash fear and fat left tails (Modules 1-2): the market pays up for downside protection.</li>
+    <li>Extended across maturities the smile becomes the <strong>volatility surface</strong>; the <strong>VIX</strong> summarizes index implied vol as a "fear gauge."</li>
+  </ul>
+</div>

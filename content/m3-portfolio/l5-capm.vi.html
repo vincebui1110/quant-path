@@ -1,0 +1,60 @@
+<p>Bài 4 để lại cho ta một câu đố: phân tách hai quỹ nói mọi nhà đầu tư giữ cùng danh mục tiếp tuyến của tài sản rủi ro. Nhưng nếu mọi người đều muốn giữ cùng một danh mục, thì nó là gì? <strong>Mô hình định giá tài sản vốn</strong> (CAPM), do William Sharpe và những người khác phát triển thập niên 1960, trả lời câu hỏi đó - và khi làm vậy đưa ra lý thuyết sạch sẽ đầu tiên về cách thị trường <em>định giá</em> rủi ro. Sharpe đoạt giải Nobel cho nó.</p>
+
+<h2>Ở trạng thái cân bằng, danh mục tiếp tuyến là thị trường</h2>
+
+<p>Đây là lập luận cân bằng. Nếu mọi nhà đầu tư dùng phân tích kỳ vọng - phương sai với cùng thông tin, họ đều tính ra cùng danh mục tiếp tuyến. Để thị trường thanh khoản (clear), mỗi tài sản phải được ai đó nắm giữ - nên tổng nắm giữ của mọi người phải bằng tổng cung của mọi tài sản, tức <strong>danh mục thị trường</strong> \(M\) (mỗi tài sản có trọng số bằng giá trị thị trường của nó). Do đó danh mục tiếp tuyến <em>chính là</em> danh mục thị trường. CML từ Bài 4 trở thành một phát biểu về chính thị trường.</p>
+
+<div class="callout key">
+  <span class="callout-label">Bước nhảy cân bằng</span>
+  <p>Nếu mọi người giữ cùng danh mục rủi ro và mọi tài sản đều phải được nắm giữ, danh mục đó chỉ có thể là thị trường trọng số theo giá trị. Điều này biến toán danh mục thành một kinh tế học của giá: danh mục thị trường hiệu quả theo cấu tạo, và lợi suất kỳ vọng của mỗi tài sản được xác định bởi cách nó đóng góp vào rủi ro thị trường.</p>
+</div>
+
+<h2>Beta: thước đo rủi ro đúng</h2>
+
+<p>Với một nhà đầu tư thị trường đa dạng hoá hoàn toàn, biến động <em>tổng</em> của một tài sản là thước đo rủi ro sai - phần riêng lẻ đã được đa dạng hoá đi (Bài 1). Điều quan trọng là tài sản thêm bao nhiêu vào rủi ro của danh mục thị trường, được nắm bắt bởi <strong>beta</strong> của nó:</p>
+
+\[ \beta_i = \frac{\operatorname{Cov}(R_i, R_m)}{\operatorname{Var}(R_m)}. \]
+
+<p>Beta đo độ nhạy của tài sản với biến động toàn thị trường. Beta bằng 1 nghĩa là tài sản dịch chuyển một-đổi-một với thị trường trung bình; beta 2 nghĩa là nó khuếch đại biến động thị trường gấp đôi; beta 0 nghĩa là nó không tương quan với thị trường (rủi ro của nó hoàn toàn đa dạng hoá được). Để ý beta chỉ là hiệp phương sai với thị trường, chuẩn hoá bởi phương sai thị trường - một phiên bản co giãn của sự đồng biến động xây ở Chương 1.</p>
+
+<h2>Phương trình CAPM và Đường thị trường chứng khoán</h2>
+
+<p>CAPM phát biểu rằng ở trạng thái cân bằng, lợi suất vượt trội kỳ vọng của một tài sản tỷ lệ với beta của nó:</p>
+
+\[ \mathbb{E}[R_i] - r_f = \beta_i\,\big(\mathbb{E}[R_m] - r_f\big). \]
+
+<p>Số hạng \(\mathbb{E}[R_m]-r_f\) là <strong>phần bù rủi ro thị trường</strong> - phần thưởng cho việc gánh một đơn vị rủi ro thị trường. Một tài sản kiếm được phần bù đó co giãn theo beta của nó: tài sản beta cao phải chào lợi suất kỳ vọng cao hơn, tài sản beta thấp thì ít hơn. Vẽ lợi suất kỳ vọng theo beta cho một đường thẳng, <strong>Đường thị trường chứng khoán</strong> (SML), với tung độ gốc \(r_f\) và độ dốc bằng phần bù rủi ro thị trường.</p>
+
+<div class="callout note">
+  <span class="callout-label">CML và SML - đừng nhầm</span>
+  <p><strong>CML</strong> (Bài 4) vẽ lợi suất kỳ vọng theo rủi ro tổng \(\sigma\), và chỉ danh mục hiệu quả nằm trên nó. <strong>SML</strong> vẽ lợi suất kỳ vọng theo \(\beta\), và <em>mọi</em> tài sản - hiệu quả hay không, cổ phiếu riêng hay danh mục - đều phải nằm trên nó ở trạng thái cân bằng. SML định giá rủi ro từng tài sản một; CML mô tả các danh mục toàn phần tối ưu.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ - định giá một cổ phiếu bằng SML</span>
+  <p>Giả sử \(r_f = 3\%\) và phần bù rủi ro thị trường \(\mathbb{E}[R_m]-r_f = 6\%\). Một cổ phiếu với \(\beta = 1.4\) có lợi suất yêu cầu \(\mathbb{E}[R_i] = 0.03 + 1.4(0.06) = 0.03 + 0.084 = 11.4\%\). Một cổ phiếu tiện ích phòng thủ với \(\beta = 0.5\) chỉ yêu cầu \(0.03 + 0.5(0.06) = 6\%\). Cổ phiếu beta cao phải vượt một ngưỡng cao hơn không phải vì nó biến động tổng nhiều hơn, mà vì nó đóng góp nhiều rủi ro <em>hệ thống</em> hơn cho người nắm giữ đa dạng hoá. Đó là toàn bộ logic định giá trong một dòng.</p>
+</div>
+
+<h2>Alpha: hiệu suất CAPM không giải thích được</h2>
+
+<p>Sắp xếp lại CAPM như một chuẩn so sánh. Bất kỳ lợi suất nào CAPM dự đoán cho beta của một tài sản là lợi suất <em>yêu cầu</em> của nó; bất cứ gì vượt trên đó là <strong>alpha</strong>:</p>
+
+\[ \alpha_i = \big(\mathbb{E}[R_i] - r_f\big) - \beta_i\big(\mathbb{E}[R_m] - r_f\big). \]
+
+<p>Alpha dương là lợi suất vượt trên mức mà rủi ro hệ thống biện minh - chén thánh của quản lý chủ động, và dấu hiệu của kỹ năng thực (hoặc một nhân tố rủi ro CAPM bỏ sót, hoặc thuần may mắn). Trong thế giới CAPM chặt chẽ, mọi tài sản nằm đúng trên SML, nên alpha bằng 0 cho tất cả; các alpha khác 0 quan sát được là những sợi chỉ lỏng gỡ ra thành các mô hình nhân tố ở bài sau.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Một ý cần mang theo</span>
+  <p>Tuyên bố sâu sắc nhất của CAPM là <strong>chỉ rủi ro hệ thống được định giá</strong>. Rủi ro riêng lẻ không kiếm được phần bù vì nó có thể đa dạng hoá đi miễn phí (Bài 1). Gánh rủi ro tránh được thì không được đền bù - chỉ mức phơi nhiễm với rủi ro mà mọi người buộc phải chia sẻ. Mọi mô hình định giá tài sản về sau giữ nguyên tắc này và chỉ tranh luận về việc có <em>bao nhiêu</em> rủi ro hệ thống.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Ở trạng thái cân bằng mọi người giữ danh mục tiếp tuyến, thứ phải là <strong>danh mục thị trường</strong> trọng số theo giá trị - hạt giống của CAPM.</li>
+    <li>Thước đo rủi ro đúng cho nhà đầu tư đa dạng hoá là <strong>beta</strong>, \(\beta_i=\operatorname{Cov}(R_i,R_m)/\operatorname{Var}(R_m)\) - độ nhạy với biến động thị trường, không phải biến động tổng.</li>
+    <li>CAPM: \(\mathbb{E}[R_i]-r_f = \beta_i(\mathbb{E}[R_m]-r_f)\). Lợi suất vượt trội kỳ vọng là beta nhân phần bù rủi ro thị trường.</li>
+    <li><strong>Đường thị trường chứng khoán</strong> vẽ lợi suất kỳ vọng theo beta; mọi tài sản phải nằm trên nó ở cân bằng (đối lập với CML dùng rủi ro tổng).</li>
+    <li><strong>Alpha</strong> là lợi suất vượt trên dự đoán CAPM - kỹ năng, may mắn, hoặc một nhân tố còn thiếu. Chỉ rủi ro hệ thống được định giá; rủi ro riêng lẻ không kiếm được gì.</li>
+  </ul>
+</div>

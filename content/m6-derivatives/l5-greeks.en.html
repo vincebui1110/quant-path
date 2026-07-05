@@ -1,0 +1,62 @@
+<p>Black-Scholes gives a <em>price</em>, but a trader lives on <em>sensitivities</em>: how does the option's value move when the stock moves, when volatility shifts, when a day passes? These partial derivatives are the <strong>Greeks</strong>, and they are the working vocabulary of every options desk. They also make dynamic hedging concrete - the continuous replication that justified the formula in the first place. This lesson walks through the five main Greeks and the trade-offs that connect them.</p>
+
+<h2>The five main Greeks</h2>
+
+<p>Each Greek is a partial derivative of the option price \(C\) with respect to one input, holding the rest fixed. The formulas below are for a European call under Black-Scholes; \(N(\cdot)\) is the normal CDF and \(N'(\cdot)\) its bell-curve density.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Greek</th><th>Definition</th><th>Measures sensitivity to</th><th>Call value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Delta</strong> \(\Delta\)</td><td>\(\partial C/\partial S\)</td><td>The underlying's price</td><td>\(N(d_1)\)</td></tr>
+    <tr><td><strong>Gamma</strong> \(\Gamma\)</td><td>\(\partial^2 C/\partial S^2\)</td><td>Change in delta (curvature)</td><td>\(\dfrac{N'(d_1)}{S\sigma\sqrt{T}}\)</td></tr>
+    <tr><td><strong>Vega</strong></td><td>\(\partial C/\partial \sigma\)</td><td>Volatility</td><td>\(S\,N'(d_1)\sqrt{T}\)</td></tr>
+    <tr><td><strong>Theta</strong> \(\Theta\)</td><td>\(\partial C/\partial t\)</td><td>Passage of time (decay)</td><td>\(< 0\) for a long call</td></tr>
+    <tr><td><strong>Rho</strong> \(\rho\)</td><td>\(\partial C/\partial r\)</td><td>The interest rate</td><td>\(KTe^{-rT}N(d_2)\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Delta: the hedge ratio</h2>
+
+<p><strong>Delta</strong> is the first-order sensitivity to the stock, and for a call it is exactly \(N(d_1)\) - the same term that appeared in the pricing formula. It ranges from 0 (deep out-of-the-money, the option barely reacts) to 1 (deep in-the-money, the option moves one-for-one with the stock). It is the <strong>hedge ratio</strong>: to neutralize a short call, hold \(N(d_1)\) shares. A delta of 0.6 means the call gains about \$0.60 when the stock rises \$1.</p>
+
+<h2>Gamma: why hedging is never done</h2>
+
+<p>The catch is that delta itself changes as the stock moves, and <strong>Gamma</strong> measures that change, \(\partial \Delta/\partial S\). A delta hedge is only instantaneously correct; as \(S\) drifts, delta drifts, and the hedge must be <strong>rebalanced</strong>. High gamma means delta shifts quickly, forcing frequent, costly rehedging. Gamma is largest at-the-money near expiry - exactly where an option's payoff is most sharply curved.</p>
+
+<div class="callout key">
+  <span class="callout-label">Dynamic replication</span>
+  <p>Delta-hedging is the practical face of the replication argument from Lessons 3-4. A trader short an option and long \(N(d_1)\) shares is neutral to small moves - but must continuously buy shares as the stock rises and sell as it falls to stay neutral. The cost of that endless rehedging is exactly the option premium. Gamma is what makes replication <em>dynamic</em> rather than a one-time trade.</p>
+</div>
+
+<h2>Theta and the theta-gamma trade-off</h2>
+
+<p><strong>Theta</strong> is time decay: how much value the option loses as one day passes, with everything else fixed. A long option has <em>negative</em> theta - it bleeds value toward expiry as time value erodes (Lesson 2). But a long option also has <em>positive</em> gamma. These two are two sides of one coin:</p>
+
+<div class="callout note">
+  <span class="callout-label">The trade-off</span>
+  <p>Positive gamma is valuable - rebalancing a curved position buys low and sells high, harvesting realized movement. Theta is the <strong>rent you pay</strong> for that convexity. A delta-hedged long-option position makes money if <strong>realized volatility exceeds the implied volatility</strong> priced into the premium (gamma gains beat theta losses), and loses otherwise. The whole game of a volatility trader is this gamma-versus-theta balance.</p>
+</div>
+
+<h2>Vega and Rho</h2>
+
+<p><strong>Vega</strong> is sensitivity to volatility, \(\partial C/\partial \sigma\). It is always positive for a plain option (more volatility means more chance of a big favourable move) and is largest at-the-money with long maturity. Because \(\sigma\) is the one unobservable Black-Scholes input (Lesson 4), vega is the exposure that connects an option to the <strong>implied-volatility</strong> world of Lesson 6 - a long-vega position profits when implied vol rises. <strong>Rho</strong>, the sensitivity to the interest rate, is usually the least important Greek for short-dated equity options, but matters for long-dated contracts and rates products.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - interpreting a delta</span>
+  <p>From the Lesson 4 example (\(S=100\), \(K=100\), \(T=1\), \(r=5\%\), \(\sigma=20\%\)), the call's delta is \(N(d_1) = N(0.35) \approx 0.64\). Read this three ways. <strong>(1) Sensitivity:</strong> if the stock ticks up to \$101, the call rises by roughly \(0.64 \times \$1 = \$0.64\), from \$10.45 to about \$11.09. <strong>(2) Hedge:</strong> a desk short 100 of these calls (on 100 shares each = 10,000 shares of exposure) neutralizes its stock risk by buying \(0.64 \times 10{,}000 = 6{,}400\) shares. <strong>(3) Probability-like:</strong> delta \(\approx 0.64\) roughly echoes the risk-neutral chance the call ends in the money (here \(N(d_2)\approx 0.56\); the two differ but move together). As the stock rises, delta climbs toward 1 - and the rate of that climb is gamma, so the desk must keep buying more shares to stay hedged. You can watch all five Greeks update live in the <strong>Practice Lab's Black-Scholes pricer</strong> as you move the sliders.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>The <strong>Greeks</strong> are the option price's partial derivatives - the sensitivities a desk actually trades and hedges.</li>
+    <li><strong>Delta</strong> \(= \partial C/\partial S = N(d_1)\) is the hedge ratio; <strong>Gamma</strong> \(= \partial^2 C/\partial S^2\) is how fast delta changes.</li>
+    <li>Gamma makes hedging <strong>dynamic</strong>: delta must be rebalanced continuously, and that rehedging cost is the premium.</li>
+    <li><strong>Theta</strong> (time decay) is the rent paid for positive gamma; a long-option hedge wins when realized vol beats implied vol.</li>
+    <li><strong>Vega</strong> \(= \partial C/\partial \sigma\) is exposure to volatility - the bridge to implied vol; <strong>Rho</strong> \(= \partial C/\partial r\) is usually minor for short-dated equity options.</li>
+  </ul>
+</div>

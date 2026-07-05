@@ -1,0 +1,66 @@
+<p>VaR trả lời "ngưỡng nằm sâu đến đâu trong đuôi?" nhưng từ chối nhìn xa hơn nó. Năm 1999 một bài báo cột mốc của Artzner, Delbaen, Eber và Heath đặt một câu hỏi sâu hơn: bất kỳ thước đo rủi ro hợp lý nào <em>nên</em> có những tính chất gì? Câu trả lời của họ - lý thuyết về <strong>thước đo rủi ro nhất quán (coherent)</strong> - cho thấy VaR có khiếm khuyết toán học, và chỉ ra <strong>Tổn thất kỳ vọng</strong> là cách khắc phục.</p>
+
+<h2>Hai vấn đề của VaR</h2>
+
+<p>Thứ nhất, VaR <strong>mù đuôi</strong>. Hai danh mục có thể cùng VaR 99% trong khi một cái mất $1.1 triệu còn cái kia mất $100 triệu vào 1% số ngày xấu. VaR không phân biệt được, vì nó chỉ báo cáo ngưỡng, không phải mức độ nghiêm trọng trung bình vượt qua ngưỡng.</p>
+
+<p>Thứ hai, và tinh vi hơn, VaR <strong>không dưới cộng (sub-additive)</strong>. Một thước đo rủi ro tốt nên thưởng cho đa dạng hoá: gộp hai sổ không bao giờ được rủi ro hơn giữ riêng. Nhưng với các vị thế lệch hoặc đuôi dày, có thể xảy ra</p>
+
+\[ \text{VaR}(A + B) > \text{VaR}(A) + \text{VaR}(B), \]
+
+<p>tức là danh mục gộp trông <em>rủi ro hơn</em> tổng các phần của nó. Điều này không chỉ phản trực giác - nó có thể đẩy một công ty tự chia mình thành các pháp nhân riêng để lách chính con số rủi ro của nó.</p>
+
+<h2>Tổn thất kỳ vọng: lấy trung bình phần đuôi</h2>
+
+<p><strong>Tổn thất kỳ vọng</strong> (ES), còn gọi là VaR có điều kiện (CVaR) hay tổn thất đuôi kỳ vọng, sửa trực tiếp tính mù đuôi. Thay vì ngưỡng, nó báo cáo khoản lỗ <em>trung bình</em> với điều kiện bạn đã vượt qua VaR:</p>
+
+\[ \text{ES}_c = \mathbb{E}[\,L \mid L > \text{VaR}_c\,]. \]
+
+<p>Tương đương, nó là trung bình của tất cả các VaR sâu hơn trong đuôi: \(\text{ES}_c = \frac{1}{1-c}\int_c^1 \text{VaR}_u \, du\). Vì lấy điều kiện trên các kết cục xấu nhất rồi trung bình chúng, <strong>ES luôn ít nhất bằng VaR</strong>, và nó phản ứng với việc đuôi nặng đến đâu.</p>
+
+<div class="callout key">
+  <span class="callout-label">Ý tưởng cốt lõi</span>
+  <p>VaR hỏi <em>"vách đá sâu đến đâu?"</em> Tổn thất kỳ vọng hỏi <em>"nếu tôi rơi qua, trung bình tôi rơi bao xa?"</em> Câu hỏi thứ hai mới thực sự quyết định một khoản lỗ có sống sót được hay không.</p>
+</div>
+
+<h2>Bốn tiên đề nhất quán</h2>
+
+<p>Artzner và cộng sự định nghĩa một thước đo rủi ro \(\rho\) là <strong>nhất quán</strong> nếu nó thoả bốn tiên đề. Hãy đọc chúng như những đòi hỏi của lẽ thường:</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Tiên đề</th><th>Phát biểu</th><th>Ý nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td>Đơn điệu</td><td>\(L_1 \le L_2 \Rightarrow \rho(L_1) \le \rho(L_2)\)</td><td>Danh mục luôn lỗ nhiều hơn thì rủi ro hơn.</td></tr>
+    <tr><td>Dưới cộng</td><td>\(\rho(A+B) \le \rho(A) + \rho(B)\)</td><td>Gộp sổ không thể làm tăng rủi ro - đa dạng hoá có ích.</td></tr>
+    <tr><td>Thuần nhất dương</td><td>\(\rho(\lambda A) = \lambda\,\rho(A)\)</td><td>Nhân đôi vị thế thì nhân đôi rủi ro.</td></tr>
+    <tr><td>Bất biến tịnh tiến</td><td>\(\rho(A + c) = \rho(A) - c\)</td><td>Thêm tiền mặt phi rủi ro \(c\) giảm vốn yêu cầu đi \(c\).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>ES thoả cả bốn; VaR trượt tính dưới cộng.</strong> Chính một thất bại đó khiến VaR không nhất quán, và đó là lý do lý thuyết để cơ quan quản lý chuyển hướng.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - ES so với VaR dưới phân phối chuẩn</span>
+  <p>Với lỗ chuẩn có trung bình \(\mu\) và biến động \(\sigma\), cả hai thước đo đều có công thức đóng. Với mật độ chuẩn tắc \(\varphi\) và phân vị \(z_c\):</p>
+  \[ \text{VaR}_c = \mu + z_c\,\sigma, \qquad \text{ES}_c = \mu + \sigma\,\frac{\varphi(z_c)}{1-c}. \]
+  <p>Lấy \(\mu = 0\), \(\sigma = 1\), \(c = 0.99\), nên \(z_{0.99} = 2.33\) và \(\varphi(2.33) \approx 0.0264\). Khi đó</p>
+  \[ \text{VaR}_{0.99} = 2.33, \qquad \text{ES}_{0.99} = \frac{0.0264}{0.01} \approx 2.64. \]
+  <p>ES vượt VaR khoảng 13% ở đây - và đó là dưới phân phối chuẩn <em>đuôi mỏng</em>. Với đuôi dày của lợi suất thực (Chương 1, Bài 4), khoảng cách nới rộng mạnh: ES nhạy hơn nhiều với các khoản lỗ cực đoan mà VaR bỏ qua.</p>
+</div>
+
+<div class="callout history">
+  <span class="callout-label">Basel chuyển sang ES</span>
+  <p>Khủng hoảng 2008 phơi bày VaR 99% nắm bắt rủi ro đuôi tệ đến mức nào. Theo Fundamental Review of the Trading Book (FRTB), Uỷ ban Basel thay VaR 99% bằng <strong>Tổn thất kỳ vọng mức 97.5%</strong> làm thước đo rủi ro thị trường quy định. Hai cái được hiệu chỉnh để có độ lớn xấp xỉ nhau trên phân phối chuẩn, nhưng ES còn thấy độ sâu của đuôi và thưởng cho đa dạng hoá - tính nhất quán mà VaR thiếu.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>VaR mù đuôi (bỏ qua lỗ vượt ngưỡng) và không dưới cộng (có thể phạt đa dạng hoá).</li>
+    <li>Tổn thất kỳ vọng \(\text{ES}_c = \mathbb{E}[L \mid L > \text{VaR}_c]\) lấy trung bình các khoản lỗ ở đuôi, nên \(\text{ES} \ge \text{VaR}\) luôn đúng.</li>
+    <li>Bốn tiên đề nhất quán là đơn điệu, dưới cộng, thuần nhất dương, và bất biến tịnh tiến; ES nhất quán, VaR thì không.</li>
+    <li>Basel (FRTB) thay VaR 99% bằng ES 97.5% đúng vì những lý do này.</li>
+  </ul>
+</div>

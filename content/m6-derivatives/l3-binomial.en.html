@@ -1,0 +1,59 @@
+<p>Put-call parity relates options to each other but never fixes their absolute level. For that we need a model of how the underlying moves. The <strong>binomial tree</strong> is the simplest such model, and it delivers the deepest insight in all of derivatives pricing: the real-world probability of the stock going up <em>plays no role in the price</em>. This lesson builds the one-step tree, extracts that insight, and connects it to the risk-neutral measure of Module 5.</p>
+
+<h2>The one-step model</h2>
+
+<p>Over a single step of length \(\Delta t\), assume the stock \(S\) can do exactly one of two things: move <strong>up</strong> to \(uS\) (with \(u > 1\)) or <strong>down</strong> to \(dS\) (with \(d < 1\)). A derivative on the stock pays \(f_u\) in the up-state and \(f_d\) in the down-state. For a call struck at \(K\), \(f_u = \max(uS - K, 0)\) and \(f_d = \max(dS - K, 0)\). We want its price \(f\) today.</p>
+
+<h2>Replication: the hedge that determines the price</h2>
+
+<p>Build a portfolio of \(\Delta\) shares plus a cash bond \(B\), and choose \(\Delta\) and \(B\) so the portfolio pays the same as the derivative in <em>both</em> states:</p>
+
+\[ \Delta\,uS + Be^{r\Delta t} = f_u, \qquad \Delta\,dS + Be^{r\Delta t} = f_d. \]
+
+<p>Subtracting the two equations isolates the hedge ratio - the number of shares that makes the portfolio track the option:</p>
+
+\[ \Delta = \frac{f_u - f_d}{uS - dS} = \frac{f_u - f_d}{(u-d)S}. \]
+
+<p>This \(\Delta\) is <strong>delta hedging</strong> in miniature - the very quantity we will meet again as an option's Greek in Lesson 5. Since the replicating portfolio matches the derivative in every state, no-arbitrage forces the derivative's price to equal the portfolio's cost today, \(f = \Delta S + B\).</p>
+
+<h2>The real probability drops out</h2>
+
+<p>Solving for \(f\) and rearranging (algebra omitted) gives a strikingly clean formula:</p>
+
+\[ f = e^{-r\Delta t}\big[\, q\,f_u + (1-q)\,f_d \,\big], \qquad q = \frac{e^{r\Delta t} - d}{u - d}. \]
+
+<p>Look carefully at what is - and is not - here. The price is a discounted expected payoff, but the weight \(q\) is <em>not</em> the real probability of an up-move. Nowhere did the stock's true up-probability, its expected return, or your forecast ever appear. They were never needed, because replication pins the price regardless of how likely each branch is.</p>
+
+<div class="callout key">
+  <span class="callout-label">The key insight</span>
+  <p>The option price is set by the <strong>cost of hedging it</strong>, not by the odds of the stock rising. Two traders who violently disagree about whether the stock will go up must still agree on the option's price - because both can replicate it with the same shares-and-bond portfolio. This is why <em>the real-world probability drops out</em>, the single most important idea in the subject.</p>
+</div>
+
+<h2>The risk-neutral probability</h2>
+
+<p>The weight \(q = (e^{r\Delta t} - d)/(u - d)\) behaves exactly like a probability (it lies in \([0,1]\) whenever \(d < e^{r\Delta t} < u\), the no-arbitrage condition) and is called the <strong>risk-neutral probability</strong>. Under it, the expected stock return equals the risk-free rate: \(q\,uS + (1-q)\,dS = Se^{r\Delta t}\). This is precisely the <strong>risk-neutral measure</strong> of Module 5 - the measure under which every discounted asset price is a martingale. Pricing is always "discounted expectation under \(q\)," never under the real measure.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - a one-step call</span>
+  <p>Let \(S = 100\), and over one step the stock goes to \(uS = 120\) (\(u = 1.2\)) or \(dS = 90\) (\(d = 0.9\)). Take a call with strike \(K = 100\), a rate \(r = 5\%\), and step \(\Delta t = 1\) year. The payoffs are \(f_u = \max(120 - 100, 0) = 20\) and \(f_d = \max(90 - 100, 0) = 0\).</p>
+  <p>First the risk-neutral probability:</p>
+  \[ q = \frac{e^{0.05} - 0.9}{1.2 - 0.9} = \frac{1.05127 - 0.9}{0.3} = \frac{0.15127}{0.3} \approx 0.5042. \]
+  <p>Then the price:</p>
+  \[ f = e^{-0.05}\big[\,0.5042 \times 20 + 0.4958 \times 0\,\big] = e^{-0.05}\times 10.084 \approx 9.59. \]
+  <p>The hedge ratio is \(\Delta = (20 - 0)/((1.2 - 0.9)\times 100) = 20/30 \approx 0.667\) shares per call - hold two-thirds of a share against each short call and the position is riskless over the step. Compare this with the continuous-hedging answer from the <strong>Practice Lab's Black-Scholes pricer</strong>; refining one step into many drives the tree price toward it.</p>
+</div>
+
+<h2>Many steps converge to Black-Scholes</h2>
+
+<p>One step is a caricature - a stock does not jump to just two prices. But chain many small steps together, with \(u = e^{\sigma\sqrt{\Delta t}}\) and \(d = 1/u\), and the terminal price becomes a product of many independent up/down factors. Taking logs turns that product into a <em>sum</em> of small log-steps, which by the Central Limit Theorem (Module 1) tends to a normal - so the terminal price is <strong>log-normal</strong>. In the limit \(\Delta t \to 0\) the multi-step tree price converges to the <strong>Black-Scholes formula</strong> of the next lesson. The binomial tree is Black-Scholes in discrete disguise.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>In a one-step tree the stock goes to \(uS\) or \(dS\); an option is priced by <strong>replicating it</strong> with \(\Delta\) shares and a bond.</li>
+    <li>The hedge ratio is \(\Delta = (f_u - f_d)/((u-d)S)\) - delta hedging in miniature.</li>
+    <li>Price \(= e^{-r\Delta t}[\,q f_u + (1-q) f_d\,]\) with <strong>risk-neutral probability</strong> \(q = (e^{r\Delta t}-d)/(u-d)\).</li>
+    <li>The <strong>real-world up-probability never enters</strong> - replication sets the price, so disagreeing forecasters still agree on value. This is the risk-neutral measure of Module 5.</li>
+    <li>Many small steps (\(u=e^{\sigma\sqrt{\Delta t}}\)) give a log-normal terminal price and <strong>converge to Black-Scholes</strong>.</li>
+  </ul>
+</div>

@@ -1,0 +1,66 @@
+<p>VaR answers "how far into the tail is the threshold?" but refuses to look past it. In 1999 a landmark paper by Artzner, Delbaen, Eber, and Heath asked a deeper question: what properties <em>should</em> any sensible risk measure have? Their answer - the theory of <strong>coherent risk measures</strong> - shows that VaR is mathematically flawed, and points to <strong>Expected Shortfall</strong> as the fix.</p>
+
+<h2>The two problems with VaR</h2>
+
+<p>First, VaR is <strong>tail-blind</strong>. Two portfolios can have the same 99% VaR while one loses $1.1M and the other $100M on the bad 1% of days. VaR cannot tell them apart, because it reports only the threshold, not the average severity beyond it.</p>
+
+<p>Second, and more subtly, VaR is <strong>not sub-additive</strong>. A good risk measure should reward diversification: combining two books should never be riskier than holding them separately. But for skewed or fat-tailed positions it is possible to have</p>
+
+\[ \text{VaR}(A + B) > \text{VaR}(A) + \text{VaR}(B), \]
+
+<p>which says the merged portfolio looks <em>riskier</em> than the sum of its parts. That is not just unintuitive - it can push a firm to break itself into legal entities to game its own risk numbers.</p>
+
+<h2>Expected Shortfall: average the tail</h2>
+
+<p><strong>Expected Shortfall</strong> (ES), also called Conditional VaR (CVaR) or expected tail loss, repairs the tail-blindness directly. Instead of the threshold, it reports the <em>average</em> loss given that you are already past the VaR:</p>
+
+\[ \text{ES}_c = \mathbb{E}[\,L \mid L > \text{VaR}_c\,]. \]
+
+<p>Equivalently it is the average of all the VaRs deeper in the tail: \(\text{ES}_c = \frac{1}{1-c}\int_c^1 \text{VaR}_u \, du\). Because it conditions on the worst outcomes and averages them, <strong>ES is always at least as large as VaR</strong>, and it responds to how heavy the tail is.</p>
+
+<div class="callout key">
+  <span class="callout-label">Key idea</span>
+  <p>VaR asks <em>"how deep is the cliff edge?"</em> Expected Shortfall asks <em>"if I go over, how far do I fall on average?"</em> The second question is the one that actually determines whether a loss is survivable.</p>
+</div>
+
+<h2>The four coherence axioms</h2>
+
+<p>Artzner et al. defined a risk measure \(\rho\) as <strong>coherent</strong> if it satisfies four axioms. Read them as common-sense requirements:</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Axiom</th><th>Statement</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Monotonicity</td><td>\(L_1 \le L_2 \Rightarrow \rho(L_1) \le \rho(L_2)\)</td><td>A portfolio that always loses more is riskier.</td></tr>
+    <tr><td>Sub-additivity</td><td>\(\rho(A+B) \le \rho(A) + \rho(B)\)</td><td>Merging books cannot increase risk - diversification helps.</td></tr>
+    <tr><td>Positive homogeneity</td><td>\(\rho(\lambda A) = \lambda\,\rho(A)\)</td><td>Doubling the position doubles the risk.</td></tr>
+    <tr><td>Translation invariance</td><td>\(\rho(A + c) = \rho(A) - c\)</td><td>Adding risk-free cash \(c\) reduces required capital by \(c\).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>ES satisfies all four; VaR fails sub-additivity.</strong> That single failure is why VaR is not coherent, and it is the theoretical reason regulators moved on.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - ES vs VaR under the normal</span>
+  <p>For a normal loss with mean \(\mu\) and volatility \(\sigma\), both measures have closed forms. With standard-normal density \(\varphi\) and quantile \(z_c\):</p>
+  \[ \text{VaR}_c = \mu + z_c\,\sigma, \qquad \text{ES}_c = \mu + \sigma\,\frac{\varphi(z_c)}{1-c}. \]
+  <p>Take \(\mu = 0\), \(\sigma = 1\), \(c = 0.99\), so \(z_{0.99} = 2.33\) and \(\varphi(2.33) \approx 0.0264\). Then</p>
+  \[ \text{VaR}_{0.99} = 2.33, \qquad \text{ES}_{0.99} = \frac{0.0264}{0.01} \approx 2.64. \]
+  <p>ES exceeds VaR by about 13% here - and that is under the <em>thin-tailed</em> normal. With the fat tails of real returns (Module 1, Lesson 4), the gap widens sharply: ES is far more sensitive to the extreme losses VaR ignores.</p>
+</div>
+
+<div class="callout history">
+  <span class="callout-label">Basel's move to ES</span>
+  <p>The 2008 crisis exposed how badly 99% VaR captured tail risk. Under the Fundamental Review of the Trading Book (FRTB), the Basel Committee replaced 99% VaR with <strong>97.5% Expected Shortfall</strong> as the regulatory market-risk measure. The two are calibrated to be roughly comparable in size on a normal, but ES also sees the depth of the tail and rewards diversification - the coherence property VaR lacks.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>VaR is tail-blind (ignores losses beyond the threshold) and not sub-additive (can penalize diversification).</li>
+    <li>Expected Shortfall \(\text{ES}_c = \mathbb{E}[L \mid L > \text{VaR}_c]\) averages the losses in the tail, so \(\text{ES} \ge \text{VaR}\) always.</li>
+    <li>The four coherence axioms are monotonicity, sub-additivity, positive homogeneity, and translation invariance; ES is coherent, VaR is not.</li>
+    <li>Basel (FRTB) replaced 99% VaR with 97.5% ES for exactly these reasons.</li>
+  </ul>
+</div>

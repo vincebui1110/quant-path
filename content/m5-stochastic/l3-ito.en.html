@@ -1,0 +1,57 @@
+<p>In Lesson 2 we quietly used the result \(d(\ln S) = (\mu - \tfrac{1}{2}\sigma^2)dt + \sigma\,dW\) without proving it. The tool that produces it - and every transformation of a stochastic process - is <strong>Ito's lemma</strong>. It is the chain rule of stochastic calculus, and it differs from the ordinary chain rule by exactly one term, the term forced on us by \((dW)^2 = dt\). Master this lemma and you can differentiate any smooth function of a price, which is what option pricing ultimately requires.</p>
+
+<h2>The ordinary chain rule, and why it fails</h2>
+
+<p>In deterministic calculus, if \(x(t)\) is smooth and \(f\) is a function, then \(df = f'(x)\,dx\). The chain rule uses only the first-order Taylor term because \((dx)^2\) is of order \((dt)^2\) and vanishes. But a stochastic process has increments of order \(\sqrt{dt}\), so \((dS)^2\) is of order \(dt\) - <em>not</em> negligible. Ignoring it gives the wrong answer. We must keep the second-order term.</p>
+
+<h2>Ito's lemma</h2>
+
+<p>Let \(S\) follow a general Ito process \(dS = a\,dt + b\,dW\), and let \(f(S,t)\) be a function that is twice differentiable in \(S\) and once in \(t\). Taylor-expand \(f\) to second order:</p>
+
+\[ df = f_t\,dt + f_S\,dS + \tfrac{1}{2} f_{SS}\,(dS)^2 + \dots \]
+
+<p>Now substitute \(dS = a\,dt + b\,dW\) and square it using the multiplication rules \((dW)^2 = dt\), \(dt\,dW = 0\), \((dt)^2 = 0\):</p>
+
+\[ (dS)^2 = a^2(dt)^2 + 2ab\,dt\,dW + b^2(dW)^2 = b^2\,dt. \]
+
+<p>Only the \(b^2(dW)^2 = b^2\,dt\) piece survives. Plugging back in and collecting the \(dt\) and \(dW\) terms gives <strong>Ito's lemma</strong>:</p>
+
+\[ df = \left(f_t + a\,f_S + \tfrac{1}{2} b^2 f_{SS}\right)dt + b\,f_S\,dW. \]
+
+<div class="callout key">
+  <span class="callout-label">The one term that matters</span>
+  <p>Compared to the naive chain rule \(df = f_t\,dt + f_S\,dS\), Ito adds the extra term \(\tfrac{1}{2} b^2 f_{SS}\,dt\). It comes entirely from the quadratic variation \((dW)^2 = dt\). Whenever \(f\) is nonlinear in \(S\) (so \(f_{SS} \ne 0\)) and the process is random (\(b \ne 0\)), this term is present. It is the single most important correction in all of stochastic calculus.</p>
+</div>
+
+<h2>The crucial worked example: Ito on \(\ln S\) under GBM</h2>
+
+<div class="example">
+  <span class="example-label">Worked example - deriving d(ln S) for geometric Brownian motion</span>
+  <p>Take \(f(S) = \ln S\) with GBM \(dS = \mu S\,dt + \sigma S\,dW\), so \(a = \mu S\) and \(b = \sigma S\). The function has no explicit time dependence, so \(f_t = 0\). Its derivatives in \(S\) are</p>
+  \[ f_S = \frac{\partial}{\partial S}\ln S = \frac{1}{S}, \qquad f_{SS} = \frac{\partial}{\partial S}\!\left(\frac{1}{S}\right) = -\frac{1}{S^2}. \]
+  <p>Now assemble the three drift contributions inside Ito's lemma:</p>
+  \[ f_t + a\,f_S + \tfrac{1}{2}b^2 f_{SS} = 0 + \mu S\cdot\frac{1}{S} + \tfrac{1}{2}(\sigma S)^2\!\left(-\frac{1}{S^2}\right) = \mu - \tfrac{1}{2}\sigma^2. \]
+  <p>The diffusion term is \(b\,f_S = \sigma S \cdot \tfrac{1}{S} = \sigma\). Putting them together:</p>
+  \[ d(\ln S) = \left(\mu - \tfrac{1}{2}\sigma^2\right)dt + \sigma\,dW. \]
+  <p>This is exactly the equation we assumed in Lesson 2, now <em>derived</em>. Integrating both sides from \(0\) to \(t\) gives \(\ln S_t = \ln S_0 + (\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t\), and exponentiating recovers the GBM solution \(S_t = S_0 e^{(\mu - \sigma^2/2)t + \sigma W_t}\). The \(-\tfrac{1}{2}\sigma^2\) is <strong>not</strong> an accident of algebra - it is precisely the Ito term \(\tfrac{1}{2}b^2 f_{SS}\), which is negative here because \(\ln S\) is concave (\(f_{SS} < 0\)).</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Concavity and the sign of the correction</span>
+  <p>The correction \(\tfrac{1}{2}b^2 f_{SS}\) inherits the sign of \(f_{SS}\). Since \(\ln S\) is concave (curves downward), \(f_{SS} < 0\) and the correction <em>subtracts</em> from the drift - hence \(-\tfrac{1}{2}\sigma^2\). This is the mathematical face of volatility drag: applying a concave function (the log) to a random quantity lowers its expectation, a manifestation of Jensen's inequality. Get the sign wrong and every downstream pricing formula breaks.</p>
+</div>
+
+<h2>Why this powers option pricing</h2>
+
+<p>An option's value \(V(S,t)\) is a nonlinear function of the underlying price. To find how \(V\) evolves, we apply Ito's lemma to \(V\), which produces a \(\tfrac{1}{2}\sigma^2 S^2 V_{SS}\) term. Combining that with a hedging argument yields the Black-Scholes partial differential equation in Module 6. Without the Ito correction term, the entire theory of derivative pricing would give the wrong prices. This lemma is the bridge between the noise of Lesson 1 and the pricing of the modules ahead.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Ito's lemma is the stochastic chain rule: for \(dS = a\,dt + b\,dW\), \(df = (f_t + a f_S + \tfrac{1}{2}b^2 f_{SS})dt + b f_S\,dW\).</li>
+    <li>The extra term \(\tfrac{1}{2}b^2 f_{SS}\,dt\) comes from \((dS)^2 = b^2(dW)^2 = b^2\,dt\) - the second-order Taylor term that survives.</li>
+    <li>Applying Ito to \(f = \ln S\) under GBM derives \(d(\ln S) = (\mu - \tfrac{1}{2}\sigma^2)dt + \sigma\,dW\), recovering the Lesson 2 solution.</li>
+    <li>The correction takes the sign of \(f_{SS}\); \(\ln S\) is concave, so it is negative - the \(-\tfrac{1}{2}\sigma^2\) of volatility drag.</li>
+    <li>Applied to an option value \(V(S,t)\), Ito produces the term that leads to the Black-Scholes equation (Module 6).</li>
+  </ul>
+</div>

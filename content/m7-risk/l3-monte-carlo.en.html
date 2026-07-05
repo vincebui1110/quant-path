@@ -1,0 +1,64 @@
+<p>The parametric VaR of Lesson 1 works only when the portfolio is linear and returns are normal. Real books contain options, structured payoffs, and fat-tailed drivers that break both assumptions. <strong>Monte-Carlo simulation</strong> sidesteps the algebra entirely: instead of solving for the loss quantile, you <em>generate</em> thousands of possible futures, revalue the portfolio in each, and simply look at the distribution you built.</p>
+
+<h2>The four-step recipe</h2>
+
+<p>Monte-Carlo risk is a loop over a large number of scenarios \(M\) (often \(10^4\) to \(10^6\)):</p>
+
+<ol>
+  <li><strong>Draw risk factors.</strong> Sample the returns or shocks of every risk factor - equities, rates, FX - from a chosen distribution, respecting their dependence.</li>
+  <li><strong>Revalue.</strong> Reprice the entire portfolio under each drawn scenario, using full pricing models for nonlinear instruments (an option is repriced, not just delta-approximated).</li>
+  <li><strong>Compute P&L.</strong> Subtract today's value to get the simulated profit or loss for each scenario.</li>
+  <li><strong>Read the quantile.</strong> Sort the \(M\) simulated losses and take the empirical quantile - the 1st percentile for 99% VaR, and average the tail beyond it for ES.</li>
+</ol>
+
+<h2>Correlated draws with the Cholesky factor</h2>
+
+<p>Risk factors move together, so the draws in step 1 must carry the right correlations. This is exactly where the covariance matrix \(\Sigma\) from Module 1 returns. The <strong>Cholesky decomposition</strong> factors \(\Sigma\) into a lower-triangular matrix \(L\) with</p>
+
+\[ \Sigma = L\,L^{\top}. \]
+
+<p>To generate a correlated return vector, draw a vector \(\mathbf{z}\) of independent standard-normal numbers and transform it:</p>
+
+\[ \mathbf{r} = \boldsymbol{\mu} + L\,\mathbf{z}, \qquad \text{so that}\quad \text{Cov}(\mathbf{r}) = L\,\mathbb{E}[\mathbf{z}\mathbf{z}^{\top}]\,L^{\top} = L\,L^{\top} = \Sigma. \]
+
+<p>The independent shocks \(\mathbf{z}\) go in; correlated, realistic co-movements come out. Draw \(M\) such vectors and you have \(M\) scenarios that respect the market's correlation structure.</p>
+
+<div class="callout key">
+  <span class="callout-label">Key idea</span>
+  <p>Monte-Carlo does not need a formula for the loss distribution - it <em>samples</em> it. Anything you can price, you can simulate: nonlinear options, path-dependent payoffs, and non-normal return distributions all fit the same loop.</p>
+</div>
+
+<h2>Strengths and costs</h2>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Strengths</th><th>Costs and pitfalls</th></tr></thead>
+  <tbody>
+    <tr><td>Handles nonlinearity (options, convexity) by full revaluation.</td><td>Compute-heavy: full repricing of a big book across \(10^6\) paths is expensive.</td></tr>
+    <tr><td>Any input distribution - fat-tailed, skewed, regime-switching.</td><td><strong>Model risk</strong>: the output is only as good as the distribution you assume. Garbage in, garbage out.</td></tr>
+    <tr><td>Naturally produces the whole loss distribution, so VaR and ES come for free.</td><td>Sampling error: quantile estimates wobble; tail estimates need many paths.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>That sampling error shrinks slowly - like \(1/\sqrt{M}\), the same \(\sqrt{n}\) tax from Module 1. <strong>Variance-reduction</strong> techniques (antithetic variates, importance sampling, control variates) buy accuracy without simply throwing more paths at the problem; importance sampling is especially valuable for the deep tail, where naive sampling rarely lands.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - outline of a two-asset MC VaR</span>
+  <p>A $10M book holds two correlated assets, with daily volatilities 2% and 3% and correlation 0.5. Build \(\Sigma\), take its Cholesky factor \(L\), and for each of \(M = 100{,}000\) paths: draw \(\mathbf{z} = (z_1, z_2)\) independent standard normals, set \(\mathbf{r} = L\mathbf{z}\), compute the portfolio return \(w_1 r_1 + w_2 r_2\) and hence the dollar P&L. Sort the 100,000 losses; the 1,000th-worst is the 99% VaR, and the average of the worst 1,000 is the 99% ES. Swap the normal draws for a fat-tailed \(t\)-distribution and rerun - the tail VaR jumps, with no change to the machinery. That flexibility is the whole point.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">The same engine as the Practice Lab</span>
+  <p>The GBM simulator in the <strong>Practice Lab</strong> is a Monte-Carlo engine: it draws random normal shocks and evolves prices path by path (Module 5). Risk Monte-Carlo is the same idea aimed at the loss quantile instead of a price path - draw, evolve or revalue, and read the distribution. If you understand one, you understand the other.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Monte-Carlo VaR: draw many scenarios, revalue the portfolio in each, read the quantile of the simulated loss distribution.</li>
+    <li>Correlate the draws with the Cholesky factor \(L\) of \(\Sigma\) (Module 1): \(\mathbf{r} = \boldsymbol{\mu} + L\mathbf{z}\).</li>
+    <li>Strengths: nonlinear payoffs and any distribution. Costs: compute time, model risk, and \(1/\sqrt{M}\) sampling error - reduced by variance-reduction methods.</li>
+    <li>It is the same engine as the Practice Lab GBM simulator, pointed at the loss distribution.</li>
+  </ul>
+</div>

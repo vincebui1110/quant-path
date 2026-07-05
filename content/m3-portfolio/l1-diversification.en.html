@@ -1,0 +1,53 @@
+<p>Module 1 built the covariance matrix; Module 2 measured volatility. Now we spend them. This module is about combining assets, and it opens with the result that made portfolio theory a science: <strong>diversification</strong>. Harry Markowitz's 1952 paper turned "don't put all your eggs in one basket" from folk wisdom into an equation - and showed exactly how much risk a basket cancels, and how much it never can.</p>
+
+<h2>Two kinds of risk</h2>
+
+<p>The risk of any single asset splits into two parts. <strong>Idiosyncratic</strong> (or specific) risk is what belongs to that asset alone: a factory fire, a lawsuit, a surprise earnings miss. <strong>Systematic</strong> (or market) risk is what it shares with everything else: recessions, rate shocks, a market-wide selloff. The distinction matters because the two behave completely differently when you pool assets together.</p>
+
+<div class="callout key">
+  <span class="callout-label">The central idea</span>
+  <p>Idiosyncratic risks are roughly independent across assets, so they partly cancel when combined. Systematic risk is common to all assets, so it never cancels - pooling just re-averages it. Diversification removes the first kind and leaves the second.</p>
+</div>
+
+<h2>The equal-weight portfolio, made explicit</h2>
+
+<p>Take \(n\) assets, put an equal weight \(1/n\) in each, and to keep the algebra clean assume every asset has the same variance \(\sigma^2\) and every distinct pair has the same covariance \(c\). Portfolio variance is the quadratic form \(\mathbf{w}^\top \Sigma\, \mathbf{w}\) from Module 1. It has \(n\) diagonal (variance) terms and \(n(n-1)\) off-diagonal (covariance) terms, each carrying a weight of \((1/n)^2\):</p>
+
+\[ \sigma_p^2 = n\cdot\frac{1}{n^2}\,\sigma^2 + n(n-1)\cdot\frac{1}{n^2}\,c = \frac{\sigma^2}{n} + \left(1 - \frac{1}{n}\right)c. \]
+
+<p>Read the two terms slowly, because the whole theory of diversification lives here. The first term, \(\sigma^2/n\), is the <strong>idiosyncratic</strong> contribution. It shrinks like \(1/n\): double the number of names and you halve it. The second term, \((1-1/n)\,c\), is the <strong>systematic</strong> contribution. It <em>grows</em> toward the average covariance \(c\) as \(n\) rises.</p>
+
+<h2>The limit that never reaches zero</h2>
+
+<p>Let \(n \to \infty\). The first term vanishes and the second tends to \(c\):</p>
+
+\[ \lim_{n\to\infty}\sigma_p^2 = c = \bar{\rho}\,\sigma^2, \]
+
+<p>where \(\bar\rho\) is the average pairwise correlation (since \(c = \bar\rho\,\sigma^2\) under our equal-variance assumption). No matter how many assets you own, portfolio variance cannot fall below the <strong>average covariance</strong>. That floor is systematic risk, and it is why a fully diversified equity portfolio still loses money in a crash: you diversified away the company-specific noise, but the shared market factor remains.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - how fast the noise dies</span>
+  <p>Suppose each stock has volatility \(\sigma = 30\%\) (so \(\sigma^2 = 0.09\)) and every pair correlates at \(\bar\rho = 0.3\), giving \(c = 0.3 \times 0.09 = 0.027\). With one stock, \(\sigma_p^2 = 0.09\), so \(\sigma_p = 30\%\). With \(n=10\): \(\sigma_p^2 = 0.09/10 + 0.9\times0.027 = 0.009 + 0.0243 = 0.0333\), so \(\sigma_p \approx 18.3\%\). With \(n=100\): \(\sigma_p^2 = 0.0009 + 0.99\times0.027 \approx 0.0276\), so \(\sigma_p \approx 16.6\%\). The floor is \(\sqrt{0.027} \approx 16.4\%\). Going from 1 to 10 stocks cuts risk from 30% to 18%; going from 10 to 100 barely moves it. Most of the benefit arrives in the first 20-30 names.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Correlation sets the floor</span>
+  <p>The undiversifiable floor is \(\sqrt{\bar\rho}\,\sigma\). If assets were truly uncorrelated (\(\bar\rho = 0\)), the floor would be zero and enough names would eliminate all risk. Real assets share the economy, so \(\bar\rho > 0\) and a hard floor exists. In crises \(\bar\rho\) jumps toward 1 (Module 1's warning), raising the floor exactly when you want it low.</p>
+</div>
+
+<h2>Why this is "the only free lunch"</h2>
+
+<p>Recall from Module 1 that a portfolio's expected return is the plain weighted average, \(\mathbb{E}[R_p] = \sum_i w_i\,\mathbb{E}[R_i]\) - it does not depend on correlation at all. But risk <em>is</em> less than the weighted average of risks whenever correlations are below one. So combining assets lowers variance without lowering expected return: you get something (less risk) for nothing (no return given up). Nobel laureate Harry Markowitz's insight, and the reason diversification is called the only free lunch in finance.</p>
+
+<p>There is a catch, and it is the theme of this whole module: the free lunch only covers <em>idiosyncratic</em> risk. Systematic risk cannot be diversified away, so if the market is going to reward any risk, it can only be that. That single thought leads directly to the CAPM in Lesson 5. Next, though, we make the trade-off precise with just two assets, and you can watch the correlation bow the curve yourself in the Practice Lab's portfolio simulator.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Asset risk decomposes into diversifiable <strong>idiosyncratic</strong> risk and undiversifiable <strong>systematic</strong> risk.</li>
+    <li>For an equal-weight \(n\)-asset portfolio, \(\sigma_p^2 = \dfrac{\sigma^2}{n} + \left(1-\dfrac{1}{n}\right)c\): the first term decays like \(1/n\), the second tends to the average covariance \(c\).</li>
+    <li>As \(n\to\infty\), portfolio variance tends to \(c = \bar\rho\,\sigma^2\), a hard floor set by average correlation - not zero.</li>
+    <li>Most diversification benefit arrives within the first 20-30 uncorrelated names; adding more barely helps.</li>
+    <li>Diversification lowers risk without lowering expected return - the "only free lunch" - but it removes only idiosyncratic risk. Systematic risk is what remains to be priced.</li>
+  </ul>
+</div>

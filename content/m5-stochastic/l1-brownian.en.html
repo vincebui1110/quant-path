@@ -1,0 +1,62 @@
+<p>Everything in this module rests on one object: <strong>Brownian motion</strong>, also called the <strong>Wiener process</strong>. It is the continuous-time limit of the random walk from Module 4, and it is the mathematical model of pure, driftless noise - the raw randomness that we will later dress up into prices, returns, and option values. Get its scaling right and the rest of the module follows almost mechanically.</p>
+
+<h2>The Wiener process, defined</h2>
+
+<p>A process \(W_t\) (for time \(t \ge 0\)) is a <strong>standard Brownian motion</strong> if it satisfies four properties:</p>
+
+<ul>
+  <li><strong>Starts at zero:</strong> \(W_0 = 0\).</li>
+  <li><strong>Independent increments:</strong> for non-overlapping intervals, the changes in \(W\) are independent of each other. The future move does not depend on the past path.</li>
+  <li><strong>Gaussian increments:</strong> \(W_t - W_s \sim \mathcal{N}(0,\, t-s)\) for \(s < t\). The increment has mean zero and variance equal to the <em>length of the time interval</em>.</li>
+  <li><strong>Continuous paths:</strong> \(t \mapsto W_t\) is continuous - it never jumps.</li>
+</ul>
+
+<p>The third property is the heart of it. Over an interval of length \(t-s\), the standard deviation of the move is \(\sqrt{t-s}\), not \(t-s\). This is the <strong>root-time law</strong> you already met when annualizing volatility (Module 2): noise accumulates with the square root of time.</p>
+
+<div class="callout key">
+  <span class="callout-label">The root-time law, one more time</span>
+  <p>Over a small step \(dt\), the increment \(dW\) has mean \(0\) and standard deviation \(\sqrt{dt}\). We write this informally as \(dW \sim \sqrt{dt}\cdot Z\) with \(Z \sim \mathcal{N}(0,1)\). Variance scales with \(dt\); the typical <em>size</em> of a move scales with \(\sqrt{dt}\). Almost every surprising result ahead is a consequence of \(\sqrt{dt} \gg dt\) for small \(dt\).</p>
+</div>
+
+<h2>From random walk to Brownian motion</h2>
+
+<p>Recall the symmetric random walk of Module 4: at each of \(n\) steps you add \(\pm 1\) with equal probability. After \(n\) steps the position has mean \(0\) and variance \(n\), so standard deviation \(\sqrt{n}\). Now shrink the steps: take \(N\) steps in time \(t\), each of size \(\sqrt{t/N}\) and duration \(t/N\). The variance after time \(t\) stays fixed at \(t\) regardless of \(N\), and by the Central Limit Theorem (Module 1) the sum converges to a normal. Letting \(N \to \infty\) gives exactly \(W_t \sim \mathcal{N}(0, t)\). Brownian motion <em>is</em> the random walk taken to the continuous limit, with step size tuned by the root-time law.</p>
+
+<h2>Continuous but nowhere differentiable</h2>
+
+<p>Brownian paths are strange. They are continuous - no jumps - yet <strong>nowhere differentiable</strong>. There is no well-defined velocity \(dW/dt\) at any point. The reason is the scaling: over a tiny interval \(dt\), the move is of order \(\sqrt{dt}\), so the difference quotient behaves like</p>
+
+\[ \frac{\Delta W}{\Delta t} \sim \frac{\sqrt{dt}}{dt} = \frac{1}{\sqrt{dt}} \to \infty. \]
+
+<p>The path wiggles infinitely finely; zoom in and it never smooths out into a line. This is why we cannot do ordinary calculus with \(W_t\) and must build a new one - stochastic calculus - whose central tool, Ito's lemma, arrives in Lesson 3.</p>
+
+<h2>Quadratic variation: \((dW)^2 = dt\)</h2>
+
+<p>Here is the single most important computational fact about Brownian motion. Take an interval \([0,t]\), chop it into \(n\) equal pieces, and add up the <em>squared</em> increments. For an ordinary smooth function this sum goes to zero as the pieces shrink. For Brownian motion it does not - it converges to \(t\):</p>
+
+\[ \sum_{i=1}^{n} \big(W_{t_i} - W_{t_{i-1}}\big)^2 \; \longrightarrow \; t \qquad \text{as } n \to \infty. \]
+
+<p>This limit is called the <strong>quadratic variation</strong>, and it is deterministic: the randomness averages out of the squared increments even though each one is random. In differential shorthand we write the rule that will do all the heavy lifting:</p>
+
+\[ (dW)^2 = dt, \qquad dW\,dt = 0, \qquad (dt)^2 = 0. \]
+
+<div class="example">
+  <span class="example-label">Worked example - why the squared increments sum to \(t\)</span>
+  <p>Each increment \(\Delta W_i = W_{t_i} - W_{t_{i-1}}\) has variance \(\Delta t = t/n\), so \(\mathbb{E}[(\Delta W_i)^2] = \Delta t\). Summing over the \(n\) pieces gives an expected total of \(n \cdot \Delta t = n \cdot (t/n) = t\). The <em>variance</em> of each squared term is of order \((\Delta t)^2\), and summing \(n\) of those gives order \(n(\Delta t)^2 = t^2/n \to 0\). So the sum concentrates on its mean \(t\) with vanishing spread - it becomes a certainty. That is why \((dW)^2\) can be treated as the deterministic quantity \(dt\).</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Why you should care</span>
+  <p>The rule \((dW)^2 = dt\) is exactly what makes stochastic calculus differ from ordinary calculus. When we Taylor-expand a function of a Brownian process, the second-order term \(\tfrac{1}{2}f''(dW)^2\) does <em>not</em> vanish - it becomes a first-order \(\tfrac{1}{2}f''\,dt\) term. That surviving term is the Ito correction, the source of the \(-\tfrac{1}{2}\sigma^2\) in the price model (Lesson 2) and the extra term in Ito's lemma (Lesson 3).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Brownian motion \(W_t\) starts at \(0\), has independent increments, \(W_t - W_s \sim \mathcal{N}(0, t-s)\), and continuous paths.</li>
+    <li>Root-time law: over \(dt\), the increment \(dW\) has standard deviation \(\sqrt{dt}\) (variance \(dt\)) - noise grows with the square root of time.</li>
+    <li>It is the continuous limit of the Module 4 random walk with step size tuned so variance equals elapsed time.</li>
+    <li>Paths are continuous but nowhere differentiable, because \(\Delta W/\Delta t \sim 1/\sqrt{dt} \to \infty\).</li>
+    <li>Quadratic variation gives the master rule \((dW)^2 = dt\) - the engine of Ito's lemma and the whole module.</li>
+  </ul>
+</div>

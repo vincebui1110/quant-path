@@ -1,0 +1,67 @@
+<p>Bài trước coi chi phí là một con số. Con số đó từ đâu ra? Nó nảy sinh từ quá trình lộn xộn, nhanh, đối kháng của việc thực sự khớp được một lệnh - <strong>thực thi (execution)</strong> - và từ cấu trúc của nơi diễn ra giao dịch - <strong>vi cấu trúc thị trường (market microstructure)</strong>. Chiến lược quyết định <em>nắm giữ gì</em>; thực thi quyết định bạn thực sự trả bao nhiêu để nắm giữ nó. Khoảng cách giữa hai điều đó là nơi một lượng hiệu quả đáng ngạc nhiên được thắng hay thua.</p>
+
+<h2>Sổ lệnh</h2>
+
+<p>Một thị trường điện tử hiện đại được tổ chức thành một <strong>sổ lệnh giới hạn (limit order book)</strong>: một danh sách trực tiếp, được sắp xếp của các lệnh đang chờ. Bên mua (bid) là những người mua sẵn sàng trả tới một mức giá; bên bán (ask) là những người bán sẵn sàng chấp nhận xuống tới một mức giá. Giá mua tốt nhất và giá bán tốt nhất định nghĩa thị trường hiện tại, và khoảng cách giữa chúng là spread của bài trước.</p>
+
+<p>Hai loại lệnh chi phối tất cả:</p>
+
+<ul>
+  <li>Một <strong>lệnh thị trường (market order)</strong> đòi khớp ngay lập tức và lấy bất kỳ giá nào sổ lệnh chào, đi ngược lên (hoặc xuống) sổ nếu nó lớn. Nó bảo đảm được khớp nhưng không bảo đảm giá.</li>
+  <li>Một <strong>lệnh giới hạn (limit order)</strong> chỉ định một giá và chờ. Nó bảo đảm giá nhưng không bảo đảm được khớp - thị trường có thể không bao giờ chạm tới.</li>
+</ul>
+
+<div class="callout note">
+  <span class="callout-label">Người tạo và người lấy (makers và takers)</span>
+  <p>Một lệnh giới hạn nằm chờ trong sổ <em>cung cấp</em> thanh khoản - người đăng nó là <strong>maker</strong>. Một lệnh thị trường đánh vào một lệnh đang chờ <em>tiêu thụ</em> thanh khoản - người gửi nó là <strong>taker</strong>. Sàn thường trả cho maker một khoản hoàn phí nhỏ và thu phí taker, vì thanh khoản nằm chờ là thứ khiến thị trường dùng được. Maker hưởng spread như khoản đền bù; taker trả nó để có tính tức thời.</p>
+</div>
+
+<h2>Lựa chọn bất lợi: rủi ro ẩn của maker</h2>
+
+<p>Cung cấp thanh khoản trông như tiền cho không - thu spread hết lần này tới lần khác. Không phải vậy, vì <strong>lựa chọn bất lợi (adverse selection)</strong>. Một lệnh giới hạn nằm chờ thực chất là một quyền chọn miễn phí bạn đã bán cho cả thị trường, và nó bị thực hiện đúng lúc điều đó tệ nhất cho bạn. Nếu một nhà giao dịch có thông tin biết một cổ phiếu sắp rớt, họ bán vào lệnh mua đang chờ của bạn; bạn bị khớp ngay trước khi giá rớt. Maker bị chọn bất lợi một cách hệ thống bởi chính dòng lệnh mang thông tin.</p>
+
+<div class="callout key">
+  <span class="callout-label">Sự cân bằng của maker</span>
+  <p>Spread maker hưởng phải trang trải hai thứ: một khoản phí tồn kho/tính tức thời (đền bù công bằng) và các khoản lỗ từ lựa chọn bất lợi (bị dòng lệnh có thông tin nhặt). Khi rủi ro thông tin cao - quanh mùa báo cáo, tin tức, hay thị trường nhanh - spread nới rộng vì maker đòi nhiều hơn để bán quyền chọn đó. Vi cấu trúc, về cốt lõi, là việc định giá bất đối xứng thông tin này.</p>
+</div>
+
+<h2>Thuật toán thực thi</h2>
+
+<p>Một nhà quản lý danh mục muốn mua một vị thế lớn không thể chỉ gửi một lệnh thị trường khổng lồ - tác động (Bài 3) sẽ tàn khốc. Thay vào đó lệnh được cắt lát theo thời gian bởi một <strong>thuật toán thực thi (execution algorithm)</strong>. Ba cái kinh điển, ở mức khái niệm:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Thuật toán</th><th>Mục tiêu</th><th>Ý tưởng</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>TWAP</td><td>Giá trung bình theo trọng số thời gian</td><td>Giao dịch đều qua một cửa sổ thời gian</td></tr>
+    <tr><td>VWAP</td><td>Giá trung bình theo trọng số khối lượng</td><td>Giao dịch tỷ lệ với khối lượng kỳ vọng, ẩn mình trong đám đông</td></tr>
+    <tr><td>Implementation shortfall</td><td>Đánh bại giá quyết định</td><td>Cân bằng tác động (đi chậm) với rủi ro (giá trôi đi nếu chờ)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Implementation shortfall</strong> gọi tên chính xác sự căng thẳng cốt lõi: chênh lệch giữa giá khi bạn <em>quyết định</em> giao dịch và giá trung bình bạn thực sự <em>đạt được</em>. Giao dịch quá nhanh thì bạn trả tác động; giao dịch quá chậm thì giá có thể trôi đi trước khi bạn xong. Lịch trình tối ưu đánh đổi hai điều này, và hình thức hoá sự đánh đổi đó là cả một lĩnh vực của thực thi định lượng.</p>
+
+<div class="example">
+  <span class="example-label">Lập luận - khoảng cách từ quyết định tới khớp</span>
+  <p>Mô hình của bạn đánh dấu một cổ phiếu ở \(\$50.00\) - giá quyết định. Bạn cần 200,000 cổ, nhưng cổ phiếu chỉ giao dịch 1,000,000 cổ một ngày, nên lệnh của bạn bằng một phần năm khối lượng ngày. Đập vào một lần và tác động thị trường có thể đẩy giá khớp trung bình lên \(\$50.40\): một shortfall \(0.8\%\) trước khi bạn sở hữu một cổ alpha nào.</p>
+  <p>Nên bạn rải việc mua qua cả ngày bằng một thuật toán VWAP, cắt tác động xuống có lẽ \(\$50.12\) - shortfall \(0.24\%\). Nhưng giờ bạn gánh rủi ro thời điểm: nếu tin tốt vỡ ra giữa buổi sáng và cổ phiếu nhảy lên \(\$51\), số cổ bạn chưa mua tốn nhiều hơn hẳn. Thực thi là việc quản lý liên tục sự căng thẳng này. Chú ý riêng khoảng cách từ quyết định tới khớp (\(0.24\%\)-\(0.8\%\)) có thể ngang cả alpha mỗi mã từ Bài 1 - đó chính là lý do thực thi không phải chuyện phụ.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Độ trễ và HFT, vắn tắt</span>
+  <p>Ở đầu nhanh nhất, <strong>nhà giao dịch tần suất cao (HFT)</strong> cạnh tranh về <strong>độ trễ (latency)</strong> - vài micro giây để thấy một báo giá đổi và phản ứng. Phần lớn HFT là tạo lập thị trường (hưởng spread trong khi quản lý lựa chọn bất lợi) hoặc chênh lệch giá giữa các sàn. Với một chiến lược khung dài hơn, bài học khiêm tốn nhưng chắc chắn: giả định bạn không phải kẻ nhanh nhất, nên đừng xây một chiến lược mà lợi thế phụ thuộc vào việc phản ứng trước những tay chơi nhiều nguồn lực hơn. Giao dịch kiên nhẫn, và coi giá bạn thấy là giá người khác có thể đã rời đi.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Thị trường chạy trên sổ lệnh giới hạn; lệnh thị trường lấy thanh khoản và bảo đảm được khớp không bảo đảm giá, lệnh giới hạn cung cấp thanh khoản và bảo đảm giá không bảo đảm được khớp.</li>
+    <li>Maker đăng thanh khoản nằm chờ và hưởng spread; taker tiêu thụ nó và trả spread để có tính tức thời.</li>
+    <li>Lựa chọn bất lợi nghĩa là lệnh nằm chờ là một quyền chọn miễn phí bị bên có thông tin nhặt, nên maker bị khớp ngay trước khi giá đi ngược lại họ.</li>
+    <li>Thuật toán thực thi (TWAP, VWAP, implementation shortfall) cắt lát lệnh lớn để cân bằng tác động thị trường với rủi ro thời điểm.</li>
+    <li>Khoảng cách giữa giá quyết định và giá khớp thực có thể ngang cả alpha mỗi mã của một chiến lược - thực thi không phải chuyện phụ.</li>
+  </ul>
+</div>

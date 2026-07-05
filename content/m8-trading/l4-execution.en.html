@@ -1,0 +1,67 @@
+<p>The previous lesson treated costs as a number. Where does that number come from? It emerges from the messy, fast, adversarial process of actually getting an order filled - <strong>execution</strong> - and from the structure of the venue where trading happens - <strong>market microstructure</strong>. A strategy decides <em>what</em> to hold; execution determines what you actually pay to hold it. The gap between the two is where a surprising amount of performance is won or lost.</p>
+
+<h2>The order book</h2>
+
+<p>A modern electronic market is organised as a <strong>limit order book</strong>: a live, sorted list of resting orders. On the bid side sit buyers willing to pay up to some price; on the ask side, sellers willing to accept down to some price. The best bid and best ask define the current market, and the distance between them is the spread of the last lesson.</p>
+
+<p>Two order types drive everything:</p>
+
+<ul>
+  <li>A <strong>market order</strong> demands immediate execution and takes whatever prices the book offers, walking up (or down) the book if it is large. It guarantees a fill but not a price.</li>
+  <li>A <strong>limit order</strong> specifies a price and waits. It guarantees a price but not a fill - the market may never reach it.</li>
+</ul>
+
+<div class="callout note">
+  <span class="callout-label">Makers and takers</span>
+  <p>A limit order that rests in the book <em>provides</em> liquidity - its poster is a <strong>maker</strong>. A market order that hits a resting order <em>consumes</em> liquidity - its sender is a <strong>taker</strong>. Exchanges often pay makers a small rebate and charge takers a fee, since resting liquidity is what makes a market usable. The maker earns the spread as compensation; the taker pays it for immediacy.</p>
+</div>
+
+<h2>Adverse selection: the maker's hidden risk</h2>
+
+<p>Providing liquidity looks like free money - collect the spread over and over. It is not, because of <strong>adverse selection</strong>. A resting limit order is effectively a free option you have written to the whole market, and it gets exercised precisely when that is worst for you. If an informed trader knows a stock is about to fall, they sell into your resting bid; you are filled just before the price drops. The maker is systematically selected against by the very flow that carries information.</p>
+
+<div class="callout key">
+  <span class="callout-label">The maker's balance</span>
+  <p>The spread a maker earns must cover two things: an inventory/immediacy premium (fair compensation) and the losses from adverse selection (getting picked off by informed flow). When information risk is high - around earnings, news, or fast markets - spreads widen because makers demand more to write that option. Microstructure is, at heart, the pricing of this information asymmetry.</p>
+</div>
+
+<h2>Execution algorithms</h2>
+
+<p>A portfolio manager who wants to buy a large position cannot simply send one giant market order - impact (Lesson 3) would be brutal. Instead the order is sliced over time by an <strong>execution algorithm</strong>. Three canonical ones, at a conceptual level:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Algorithm</th><th>Goal</th><th>Idea</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>TWAP</td><td>Time-Weighted Average Price</td><td>Trade evenly across a time window</td></tr>
+    <tr><td>VWAP</td><td>Volume-Weighted Average Price</td><td>Trade in proportion to expected volume, hiding in the crowd</td></tr>
+    <tr><td>Implementation shortfall</td><td>Beat the decision price</td><td>Balance impact (trade slow) against risk (price drifts away if you wait)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Implementation shortfall</strong> names the core tension precisely: the difference between the price when you <em>decided</em> to trade and the average price you actually <em>achieved</em>. Trade too fast and you pay impact; trade too slow and the price may drift away before you finish. The optimal schedule trades off these two, and formalising that trade-off is a whole field of quant execution.</p>
+
+<div class="example">
+  <span class="example-label">Worked reasoning - the decision-to-fill gap</span>
+  <p>Your model flags a stock at \(\$50.00\) - the decision price. You need 200,000 shares, but the stock trades only 1,000,000 shares a day, so your order is a fifth of daily volume. Slam it in at once and market impact might push your average fill to \(\$50.40\): an \(0.8\%\) shortfall before you own a single share of alpha.</p>
+  <p>So you spread the buying over the day with a VWAP algorithm, cutting impact to perhaps \(\$50.12\) - a \(0.24\%\) shortfall. But now you carry timing risk: if good news breaks mid-morning and the stock jumps to \(\$51\), the shares you have not yet bought cost far more. Execution is the constant management of this tension. Notice the decision-to-fill gap alone (\(0.24\%\)-\(0.8\%\)) can rival the entire per-name alpha from Lesson 1 - which is exactly why execution is not an afterthought.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Latency and HFT, briefly</span>
+  <p>At the fastest end, <strong>high-frequency traders</strong> compete on <strong>latency</strong> - the microseconds to see a quote change and react. Much HFT is market-making (earning spreads while managing adverse selection) or arbitrage across venues. For a longer-horizon strategy the lesson is modest but firm: assume you are not the fastest, so do not build a strategy whose edge depends on reacting before better-resourced players. Trade patiently, and treat the price you see as a price others may already be leaving.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Markets run on a limit order book; market orders take liquidity and guarantee a fill not a price, limit orders provide liquidity and guarantee a price not a fill.</li>
+    <li>Makers post resting liquidity and earn the spread; takers consume it and pay the spread for immediacy.</li>
+    <li>Adverse selection means a resting order is a free option the informed pick off, so makers are filled just before the price moves against them.</li>
+    <li>Execution algorithms (TWAP, VWAP, implementation shortfall) slice large orders to balance market impact against timing risk.</li>
+    <li>The gap between the decision price and the realized fill can rival a strategy's whole per-name alpha - execution is not an afterthought.</li>
+  </ul>
+</div>

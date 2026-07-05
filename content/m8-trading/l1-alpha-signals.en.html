@@ -1,0 +1,81 @@
+<p>The previous seven modules built the toolkit: returns, risk, portfolios, time series, stochastic models, derivatives, and risk management. This capstone module asks the practical question everything was for - <strong>how do you turn an idea into a strategy that actually makes money after costs, and how do you avoid fooling yourself along the way?</strong> We begin at the source: alpha and the signals that chase it.</p>
+
+<h2>What alpha really means</h2>
+
+<p>In casual talk "alpha" means any profit. To a quant it means something sharper: the return <em>not</em> explained by exposure to known risk factors. Recall the CAPM from Module 3, where a stock's expected excess return was \(\beta\) times the market's. Extend it to a multi-factor model and a strategy's return decomposes as</p>
+
+\[ r_{\text{strat}} = \alpha + \sum_{k} \beta_k\, f_k + \varepsilon. \]
+
+<p>Here the \(f_k\) are known factor returns (market, value, momentum, size, and so on), the \(\beta_k\) are the strategy's loadings on them, and \(\varepsilon\) is idiosyncratic noise. <strong>Alpha is the intercept</strong> \(\alpha\): the average return left over after you have paid the strategy for the risks it was merely bearing. A fund that earns 20% but does so purely by leveraging market beta has <em>no alpha</em> - it just sold you beta at a hedge-fund price. Isolating true alpha is the entire discipline.</p>
+
+<div class="callout note">
+  <span class="callout-label">Alpha vs beta</span>
+  <p>Beta is compensation for bearing risk that anyone can bear by buying an index. Alpha is skill: return that survives after known risk exposures are stripped out. The market pays a lot for genuine alpha precisely because it is scarce and hard to prove.</p>
+</div>
+
+<h2>Signals: the raw material of alpha</h2>
+
+<p>A <strong>signal</strong> (or feature, or predictor) is any observable quantity you believe carries information about future returns. A signal maps today's data to a forecast; a strategy maps forecasts to positions. Most signals fall into a few durable families, several of which you have already met:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Family</th><th>Intuition</th><th>Example signal</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Value</td><td>Cheap assets outperform expensive ones</td><td>Earnings yield, book-to-price</td></tr>
+    <tr><td>Momentum</td><td>Recent winners keep winning (Module 4)</td><td>Trailing 12-month return</td></tr>
+    <tr><td>Carry</td><td>Earn the yield of holding an asset</td><td>Bond yield, dividend yield, roll</td></tr>
+    <tr><td>Mean-reversion</td><td>Extremes snap back (Module 4)</td><td>Short-term return reversal, z-score</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Notice the tension: momentum bets that trends persist, while mean-reversion bets that they reverse. They are not contradictory - they operate on different horizons. That subtlety is exactly why signals must be <em>tested</em>, not merely reasoned about.</p>
+
+<h2>The disciplined research loop</h2>
+
+<p>Amateurs mine data until something looks profitable. Professionals run a loop that is hard to fool:</p>
+
+<ol>
+  <li><strong>Hypothesis first.</strong> State an economic reason a signal should predict returns <em>before</em> looking. "Firms buying back stock outperform because management signals undervaluation" is a hypothesis; "column 47 correlates with returns" is not.</li>
+  <li><strong>Data.</strong> Assemble clean, point-in-time data - the values as they were actually known then, not as later revised.</li>
+  <li><strong>Test in-sample.</strong> Measure the signal's predictive strength on a training period.</li>
+  <li><strong>Confirm out-of-sample.</strong> Only a result that holds on data you never touched during design is worth believing.</li>
+</ol>
+
+<h2>Measuring a signal: the information coefficient</h2>
+
+<p>The workhorse metric is the <strong>information coefficient</strong> (IC): the cross-sectional correlation between a signal today and the forward return it is supposed to predict,</p>
+
+\[ \text{IC} = \operatorname{corr}\big(\text{signal}_t,\ r_{t \to t+1}\big). \]
+
+<p>An IC of 1.0 would be perfect foresight; 0 is useless. Real equity signals live in a humble range - an IC of \(0.03\) to \(0.05\) is genuinely good. That looks tiny, and per stock it is. The power comes from breadth.</p>
+
+<div class="callout key">
+  <span class="callout-label">The fundamental law of active management</span>
+  <p>Grinold and Kahn distilled active investing into one relation: \(\text{IR} \approx \text{IC}\cdot\sqrt{N}\). Your <strong>information ratio</strong> (alpha per unit of active risk) is your skill per bet (IC) times the square root of the number of independent bets \(N\) (the breadth). A small edge applied to many independent positions compounds into a strong strategy - and, echoing the \(\sqrt{n}\) tax of Module 1, quadrupling breadth only doubles the ratio.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example - IC and breadth</span>
+  <p>Suppose your value signal has an honest IC of \(0.04\). Applied to a single stock, that is almost nothing. Now apply it across a universe of \(N = 500\) roughly independent stocks. The fundamental law estimates</p>
+  <p>\[ \text{IR} \approx 0.04 \times \sqrt{500} \approx 0.04 \times 22.4 \approx 0.89. \]</p>
+  <p>An information ratio near \(0.9\) is a solid, professional-grade strategy - built from a per-stock edge so small it was invisible one name at a time. Double the skill to IC \(=0.08\) and IR nearly doubles to \(1.8\); but quadruple the breadth to \(N=2000\) and IR only doubles to \(1.8\) as well. Skill and independent breadth are the two levers, and the square root makes breadth expensive to buy.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">The independence caveat</span>
+  <p>The \(\sqrt{N}\) assumes the \(N\) bets are <em>independent</em>. If your 500 stocks all load on the same value factor, you really have one bet, not five hundred. Correlated positions shrink effective breadth dramatically - the recurring theme of Module 5's covariance work. Counting correlated bets as independent is one of the most common ways strategies overstate their expected information ratio.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Alpha is return not explained by exposure to known risk factors - the intercept after CAPM/factor betas (Module 3) are stripped out; leveraged beta is not alpha.</li>
+    <li>Signals are predictors of future returns; the durable families are value, momentum, carry, and mean-reversion (Module 4).</li>
+    <li>The research loop is hypothesis - data - in-sample test - out-of-sample confirmation, in that order, to resist self-deception.</li>
+    <li>The information coefficient \(\text{IC} = \operatorname{corr}(\text{signal},\ \text{forward return})\) measures a signal; good equity ICs are only \(0.03\)-\(0.05\).</li>
+    <li>The fundamental law \(\text{IR} \approx \text{IC}\cdot\sqrt{N}\) shows a small edge across many <em>independent</em> bets builds a strong strategy - but breadth pays only the square root.</li>
+  </ul>
+</div>

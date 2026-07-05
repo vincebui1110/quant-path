@@ -1,0 +1,59 @@
+<p>Một chiến lược năm ngoái lãi 30% không hiển nhiên tốt hơn một chiến lược lãi 15%. Con số 30% có thể đến từ gấp đôi rủi ro, hoặc từ một cú cược may mắn mà lẽ ra cũng dễ dàng lỗ 30%. Để so sánh các khoản đầu tư một cách trung thực, bạn phải chia phần thưởng cho rủi ro. Họ <strong>tỷ số hiệu suất điều chỉnh rủi ro</strong> làm đúng điều đó, và Sharpe là cái mà mọi người hành nghề đều trích dẫn. Bài này định nghĩa nó, quy đổi ra năm, mở rộng sang Sortino và tỷ số thông tin, và liệt kê những cách nó có thể lừa dối bạn.</p>
+
+<h2>Tỷ số Sharpe</h2>
+
+<p>Tỷ số của William Sharpe là lợi suất vượt trội trên mỗi đơn vị biến động. Gọi \(E[R]\) là lợi suất kỳ vọng của một chiến lược, \(r_f\) là lãi suất phi rủi ro, và \(\sigma\) là biến động của lợi suất:</p>
+
+\[ S = \frac{\mathbb{E}[R] - r_f}{\sigma}. \]
+
+<p>Tử số là <strong>lợi suất vượt trội</strong> - phần bạn kiếm được trên mức chỉ gửi tiền ở lãi suất phi rủi ro. Mẫu số là biến động bạn chịu để kiếm được nó. Sharpe bằng \(1.0\) nghĩa là một đơn vị lợi suất vượt trội cho mỗi đơn vị rủi ro; đó là con số dài hạn đáng nể cho một chiến lược đa dạng hóa. Trên \(2\) là xuất sắc và hiếm; con số duy trì trên \(3\) mời gọi soi xét vì rủi ro ẩn hoặc vấn đề dữ liệu. Điểm mấu chốt là Sharpe <em>không phụ thuộc thang đo</em>: dùng đòn bẩy tăng hay giảm một chiến lược, bỏ qua chi phí tài trợ, Sharpe của nó không đổi - nên nó so sánh chất lượng của cỗ máy, không phải kích cỡ của cú cược.</p>
+
+<h2>Quy đổi Sharpe ra năm</h2>
+
+<p>Tỷ số Sharpe được báo cáo theo năm, nhưng thường ước lượng từ dữ liệu tần suất cao hơn. Theo giả định iid, tử số (một trung bình) co giãn theo \(T\) và mẫu số (một biến động) co giãn theo \(\sqrt{T}\), nên tỷ số co giãn theo thương của chúng:</p>
+
+\[ S_{\text{năm}} = \frac{T\,(\text{trung bình mỗi kỳ})}{\sqrt{T}\,(\text{biến động mỗi kỳ})} = \sqrt{T}\;S_{\text{kỳ}}. \]
+
+<p>Vậy Sharpe ngày quy đổi ra năm bằng cách nhân với \(\sqrt{252}\approx 15.87\). Đây chính là cỗ máy căn bậc hai của thời gian ở bài biến động, áp dụng cho một tỷ số.</p>
+
+<div class="callout key">
+  <span class="callout-label">Cách co giãn giả định tính độc lập</span>
+  <p>Quy đổi \(\sqrt{T}\) chỉ đúng nếu lợi suất không tương quan theo thời gian. Nếu lợi suất của một chiến lược tự tương quan dương (thường gặp ở các sổ kém thanh khoản hay bám xu hướng, và mọi thứ định giá theo giá đã làm mượt), biến động nhiều kỳ thực cao hơn mức \(\sqrt{T}\) ngụ ý, và quy đổi ngây thơ sẽ <em>phóng đại</em> Sharpe. Các chiến lược chậm với P&L tự tương quan thường báo cáo Sharpe đẹp mã đúng vì lý do này.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ - tính một Sharpe</span>
+  <p>Một chiến lược có lợi suất ngày trung bình \(0.05\%\) với biến động ngày \(0.80\%\). Lãi suất phi rủi ro không đáng kể ở thang ngày, nên Sharpe ngày là \(0.0005 / 0.008 = 0.0625\). Quy đổi ra năm: \(S_{\text{năm}} = \sqrt{252}\times 0.0625 \approx 15.87\times 0.0625 \approx 0.99\), vừa dưới \(1.0\). Giờ giả sử một chiến lược thứ hai có trung bình \(0.10\%\) ngày nhưng biến động ngày \(2.0\%\). Sharpe ngày của nó là \(0.001/0.02 = 0.05\), quy đổi ra \(\approx 0.79\). Chiến lược thứ hai kiếm gấp đôi lợi suất thô nhưng lại là khoản đầu tư <em>tệ hơn</em> trên cơ sở điều chỉnh rủi ro - chính là phán đoán mà lợi suất thô không đưa ra được.</p>
+</div>
+
+<h2>Sortino: chỉ phạt phía dưới</h2>
+
+<p>Mẫu số của Sharpe phạt biến động phía trên khắc nghiệt ngang với biến động phía dưới, điều bất công với các chiến lược mà dao động chủ yếu thuận lợi. <strong>Tỷ số Sortino</strong> giữ nguyên tử số lợi suất vượt trội nhưng thay biến động tổng bằng <em>độ lệch phía dưới</em> \(\sigma_{\text{down}}\) từ bài trước:</p>
+
+\[ \text{Sortino} = \frac{\mathbb{E}[R] - \tau}{\sigma_{\text{down}}}, \qquad \sigma_{\text{down}} = \sqrt{\mathbb{E}\big[\min(R-\tau,0)^2\big]}. \]
+
+<p>Vì chỉ tính biến động gây hại, Sortino tưởng thưởng cho các khoản chi trả lệch dương, lồi mà Sharpe thuần sẽ hạ điểm oan, và nó là thước công bằng hơn mỗi khi phân phối lợi suất bất đối xứng.</p>
+
+<h2>Tỷ số thông tin</h2>
+
+<p>Nhà quản lý chủ động không bị chấm so với tiền mặt mà so với một <strong>chuẩn tham chiếu</strong> (benchmark). <strong>Tỷ số thông tin</strong> (IR) thay vượt-trội-so-với-tiền-mặt bằng vượt-trội-so-với-chuẩn (<em>lợi suất chủ động</em>) và biến động bằng biến động của lợi suất chủ động đó (<em>sai số bám</em>, tracking error):</p>
+
+\[ \text{IR} = \frac{\mathbb{E}[R_p - R_b]}{\sigma(R_p - R_b)} = \frac{\text{lợi suất chủ động}}{\text{sai số bám}}. \]
+
+<p>Nó trả lời đúng câu hỏi mà nhà đầu tư của một quỹ thực sự đặt ra: trên mỗi đơn vị chệch khỏi chuẩn, nhà quản lý cộng thêm bao nhiêu lợi suất? IR bằng \(0.5\) là tốt; trên \(1.0\) là xuất sắc và khó duy trì.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Sharpe lừa dối thế nào</span>
+  <p>Tỷ số Sharpe có những cạm bẫy thật. (1) Nó <em>giả định lợi suất được mô tả đầy đủ bằng trung bình và phương sai</em>, nên mù trước độ lệch âm và đuôi dày của hai bài trước - một chiến lược bán quyền chọn sâu ngoài giá có thể cho Sharpe lộng lẫy ngay cho tới khi nó nổ tung. (2) Nó có thể bị <em>lũng đoạn</em>: làm mượt giá định giá, bán rủi ro đuôi, hoặc chọn cửa sổ đo đều có thể thổi phồng nó. (3) Nó là một <em>ước lượng nhiễu</em> - như mọi thống kê dựng trên trung bình mẫu, sai số chuẩn của nó lớn, nên khác biệt nhỏ về Sharpe báo cáo giữa các nhà quản lý thường không thực về mặt thống kê (nhớ lại bài ước lượng ở Chương 1). Luôn đọc Sharpe cùng với độ lệch, độ nhọn, và sụt giảm.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Tỷ số Sharpe là lợi suất vượt trội trên biến động, \(S = (\mathbb{E}[R]-r_f)/\sigma\); nó không phụ thuộc thang đo và so sánh phần thưởng trên mỗi đơn vị rủi ro.</li>
+    <li>Với lợi suất iid, Sharpe quy đổi ra năm bằng \(\sqrt{T}\) (vd \(\sqrt{252}\) cho dữ liệu ngày) - nhưng tự tương quan phá vỡ điều này và tô hồng các chiến lược chậm.</li>
+    <li>Tỷ số Sortino chia lợi suất vượt trội cho độ lệch phía dưới, nên không phạt biến động phía trên.</li>
+    <li>Tỷ số thông tin là lợi suất chủ động trên sai số bám - người anh em so-với-chuẩn của Sharpe.</li>
+    <li>Sharpe giả định chuẩn, có thể bị lũng đoạn, và được ước lượng với sai số lớn; đừng bao giờ đọc nó thiếu độ lệch, độ nhọn, và sụt giảm.</li>
+  </ul>
+</div>

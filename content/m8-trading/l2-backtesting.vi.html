@@ -1,0 +1,75 @@
+<p>Một <strong>backtest</strong> mô phỏng chiến lược trên dữ liệu lịch sử: bước qua quá khứ từng thanh nến một, sinh tín hiệu, cân trọng số vị thế, áp các giao dịch, và ghi lại chiến lược <em>lẽ ra</em> đã kiếm được gì. Làm tốt, đó là công cụ hữu ích nhất trong nghiên cứu quant. Làm dở, đó là cỗ máy sản xuất niềm tin sai lầm. Bài này nói về sự khác biệt đó, vì gần như mọi backtest quyến rũ đều sai vì một lý do đã có tên gọi.</p>
+
+<h2>Backtest hoạt động thế nào</h2>
+
+<p>Về mặt khái niệm, tại mỗi thời điểm lịch sử \(t\) bạn tính vị thế mục tiêu từ thông tin có sẵn nghiêm ngặt tới \(t\), rồi hưởng lợi suất kỳ tiếp theo trên vị thế đó, đã trừ chi phí:</p>
+
+\[ \text{PnL}_{t+1} = w_t \, r_{t+1} - c\,\lvert w_t - w_{t-1}\rvert, \]
+
+<p>với \(w_t\) là vị thế, \(r_{t+1}\) là lợi suất tương lai, và số hạng thứ hai là chi phí giao dịch (Bài 3). Tích luỹ chuỗi PnL và bạn có thể tính tỷ số Sharpe (Chương 2), sụt giảm tối đa - drawdown (Chương 2), và vòng quay. Cụm từ in nghiêng ở trên - <em>nghiêm ngặt tới \(t\)</em> - chính là nơi phần lớn backtest âm thầm gãy.</p>
+
+<h2>Các thiên lệch lớn</h2>
+
+<div class="callout warn">
+  <span class="callout-label">Thiên lệch nhìn trước (look-ahead bias)</span>
+  <p>Dùng bất kỳ thông tin nào tại thời điểm \(t\) mà thực tế chưa có sẵn cho tới sau đó. Nó len vào qua dữ liệu đã chỉnh sửa, giá đóng cửa dùng cho quyết định lúc mở cửa, hay một tín hiệu lén nhìn tương lai. Look-ahead bias nguy hiểm nhất vì nó trực tiếp thổi phồng lợi suất và dễ vô tình đưa vào.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Thiên lệch sống sót (survivorship bias)</span>
+  <p>Chỉ kiểm định trên các tài sản <em>sống sót</em> tới hôm nay. Một vũ trụ "các thành viên S&P 500 hiện tại" âm thầm loại mọi công ty đã phá sản hay bị hủy niêm yết, nên backtest nghiên cứu một quần thể được chọn vì thành công. Lợi suất trông đẹp hơn nhiều so với mức bất kỳ nhà đầu tư nào có thể kiếm theo thời gian thực.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Đào dữ liệu / overfitting</span>
+  <p>Tinh chỉnh tham số, luật, và vũ trụ tới khi backtest trông tuyệt - tức là khớp chiến lược với nhiễu trong <em>lịch sử này</em> chứ không phải với bất kỳ hiệu ứng bền vững nào. Càng vặn nhiều núm, bạn càng chắc chắn đang mô hình hoá may rủi.</p>
+</div>
+
+<p>Hai cái nữa đáng có tên. <strong>Trong mẫu đối lại ngoài mẫu (in-sample vs out-of-sample)</strong>: mọi kết quả trên dữ liệu dùng để xây chiến lược đều bị nhiễm bẩn; chỉ dữ liệu chưa chạm mới kiểm định được nó. Và <strong>phụ thuộc chế độ thị trường (regime dependence)</strong>: một chiến lược ăn nên làm ra trong thập niên 2010 lãi suất thấp có thể được đúc cho một thế giới không còn tồn tại. Lịch sử có các chế độ, và backtest lấy trung bình trên bất kỳ chế độ nào nó tình cờ chứa.</p>
+
+<h2>Tự phòng vệ: chia mẫu và walk-forward</h2>
+
+<p>Kỷ luật chuẩn mượn từ học máy. Phân vùng lịch sử thành ba phần rời nhau:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Phần chia</th><th>Mục đích</th><th>Quy tắc</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Train (huấn luyện)</td><td>Khớp và khám phá chiến lược</td><td>Chạm bao nhiêu tuỳ thích</td></tr>
+    <tr><td>Validation (thẩm định)</td><td>Tinh chỉnh vài lựa chọn còn lại</td><td>Chạm hạn chế</td></tr>
+    <tr><td>Test (kiểm định)</td><td>Ước lượng trung thực cuối cùng</td><td>Chạm đúng một lần, mãi mãi</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Phân tích walk-forward</strong> đi xa hơn và tôn trọng mũi tên thời gian: khớp trên một cửa sổ trượt, giao dịch khối ngoài mẫu kế tiếp, trượt tới, lặp lại. Các kết quả ngoài mẫu nối lại mô phỏng cách chiến lược sẽ được chạy thực chiến, không bao giờ để tương lai rò rỉ vào quá khứ. Lopez de Prado lập luận đây là backtest duy nhất đáng tin.</p>
+
+<div class="callout key">
+  <span class="callout-label">Ngân sách tham số</span>
+  <p>Mỗi tham số tự do là một cơ hội khớp nhiễu. Với đủ tham số bạn có thể khớp <em>bất kỳ</em> lịch sử nào hoàn hảo và không dự báo được tương lai nào - đánh đổi bias-variance của học máy, ở đây với tiền thật đặt cược. Ưu tiên ít tham số, có biện minh kinh tế cho từng cái, và kết quả ổn định khi tham số thay đổi. Một chiến lược chỉ chạy được ở đúng một lookback 37 ngày là được khớp, không phải được tìm thấy.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ - một cái bẫy nhìn trước</span>
+  <p>Bạn xây một chiến lược mean-reversion: mỗi ngày, xếp hạng cổ phiếu theo lợi suất <em>ngày đó</em>, rồi mua các mã lỗ nặng nhất, kỳ vọng bật lại. Backtest cho Sharpe ngoạn mục bằng 4. Phấn khích - và bất khả thi.</p>
+  <p>Lỗi: để "mua các mã lỗ nặng nhất của hôm nay" bạn phải biết lợi suất cả ngày hôm nay, mà điều đó chỉ biết tại giá đóng cửa hôm nay. Nhưng bạn lại đang ghi một vị thế nắm giữ <em>xuyên suốt</em> hôm nay, bắt được một phần chính cú biến động bạn đã dùng để sắp xếp. Bạn đã sắp xếp cổ phiếu một phần dựa trên lợi suất mà bạn sắp kiếm được - một vòng lặp nhìn trước kinh điển.</p>
+  <p>Khắc phục bằng cách áp một độ trễ nghiêm ngặt: xếp hạng theo lợi suất tới giá đóng cửa <em>hôm qua</em>, giao dịch tại giá mở cửa hôm nay, và hưởng từ giá mở cửa hôm nay trở đi. Sharpe sụp từ 4 xuống có lẽ 0.3 - đó mới là con số trung thực. Bản đầu tiên không phải một chiến lược giỏi; nó là một cái đồng hồ nhìn được tương lai.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Vọng lại Chương 1</span>
+  <p>Nhớ lại kiểm định bội ở Chương 1, Bài 6: thử 100 tín hiệu ngẫu nhiên thì khoảng 5 cái vượt \(p &lt; 0.05\) chỉ do ngẫu nhiên. Một cỗ máy backtest cho bạn thử hàng nghìn biến thể là một cỗ máy kiểm định bội. Backtest tốt nhất bạn tìm được được chọn vì may mắn nhiều như vì kỹ năng - đó là lý do Bài 5 sẽ khử phóng đại tỷ số Sharpe theo số lần thử trước khi tin bất cứ điều gì.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Backtest mô phỏng chiến lược từng thanh nến chỉ dùng thông tin có sẵn nghiêm ngặt trước mỗi giao dịch; chữ "nghiêm ngặt" đó là nơi phần lớn thất bại ẩn nấp.</li>
+    <li>Look-ahead bias (lén nhìn tương lai), survivorship bias (chỉ kiểm định kẻ thắng), và overfitting (khớp nhiễu) là ba lỗi chí mạng.</li>
+    <li>Kết quả trong mẫu bị nhiễm bẩn; chỉ dữ liệu ngoài mẫu chưa chạm - lý tưởng qua phân tích walk-forward - mới cho ước lượng trung thực.</li>
+    <li>Mỗi tham số thêm mua một sự khớp tốt hơn với quá khứ và một dự báo tệ hơn về tương lai; giữ ngân sách tham số nhỏ.</li>
+    <li>Cỗ máy backtest là cỗ máy kiểm định bội (Chương 1 bài 6); cái tốt nhất trong nhiều lần thử thường là may rủi, sẽ được khử phóng đại ở Bài 5.</li>
+  </ul>
+</div>

@@ -1,0 +1,55 @@
+<p>Everything in this course is expressed in <strong>returns</strong>, not prices. A price of $340 tells you nothing on its own; a return of +2.1% is comparable across stocks, days, and currencies. But there are two different ways to define a return, and choosing the wrong one quietly corrupts calculations. This lesson pins both down.</p>
+
+<h2>Simple (arithmetic) returns</h2>
+
+<p>The <strong>simple return</strong> over one period is the fractional change in price, including any income like a dividend \(D\):</p>
+
+\[ R_t = \frac{P_t - P_{t-1} + D_t}{P_{t-1}} = \frac{P_t + D_t}{P_{t-1}} - 1. \]
+
+<p>If a share goes from \(100\) to \(110\) with no dividend, \(R = 110/100 - 1 = 0.10\), a 10% return. Simple returns have one indispensable property: <strong>they add up across assets</strong>. A portfolio's return is the weighted average of its holdings' simple returns, \(R_p = \sum_i w_i R_i\). This is why portfolio mathematics (Module 3) always uses them.</p>
+
+<h2>Log (continuously compounded) returns</h2>
+
+<p>The <strong>log return</strong> is the natural logarithm of the price ratio:</p>
+
+\[ r_t = \ln\!\left(\frac{P_t}{P_{t-1}}\right) = \ln(1 + R_t). \]
+
+<p>Log returns have the complementary property: <strong>they add up across time</strong>. The two-day log return is exactly the sum of the two daily log returns, because logs turn the multiplication of price ratios into addition:</p>
+
+\[ \ln\!\left(\frac{P_2}{P_0}\right) = \ln\!\left(\frac{P_2}{P_1}\cdot\frac{P_1}{P_0}\right) = \ln\!\frac{P_2}{P_1} + \ln\!\frac{P_1}{P_0}. \]
+
+<div class="callout key">
+  <span class="callout-label">The rule of thumb</span>
+  <p>Use <strong>simple returns to aggregate across assets</strong> (portfolios), and <strong>log returns to aggregate across time</strong> (multi-period growth, and the models of Modules 4-6). For small returns the two are nearly equal, since \(\ln(1+R)\approx R\) when \(R\) is small.</p>
+</div>
+
+<h2>Why the distinction bites: the round trip</h2>
+
+<div class="example">
+  <span class="example-label">Worked example</span>
+  <p>A stock rises from \(100\) to \(110\), then falls back to \(100\). The two simple returns are \(+10\%\) and \(-9.09\%\) (the fall is \(10/110\)). Their sum is \(+0.91\%\) - <em>positive</em>, even though the price is unchanged! Simple returns do not sum to zero over a round trip.</p>
+  <p>Log returns behave correctly: \(\ln(110/100) + \ln(100/110) = \ln(110/100) - \ln(110/100) = 0\). The price returned to its start, and so did the summed log return.</p>
+</div>
+
+<h2>Aggregating over time and annualizing</h2>
+
+<p>Because log returns add over time, the mean scales <em>linearly</em> with the number of periods. If the average daily log return is \(\bar r\), the expected annual log return over \(252\) trading days is</p>
+
+\[ \bar r_{\text{year}} \approx 252\,\bar r. \]
+
+<p>So a daily mean of \(0.0004\) annualizes to roughly \(252 \times 0.0004 \approx 0.101\), about 10% per year. Keep this "multiply by 252" for the <em>mean</em>. Volatility is different - it scales with \(\sqrt{252}\), a fact we prove in the next module and use everywhere after.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Common trap</span>
+  <p>Do not average simple returns and then compound them as if that were the realized growth. Over multiple periods, realized growth is a <em>product</em> of gross returns \(\prod_t (1+R_t)\), which the arithmetic mean overstates (this gap is the difference between the arithmetic and geometric mean). Log returns sidestep the trap because summing them and exponentiating recovers the true compounded growth: \(P_T/P_0 = \exp(\sum_t r_t)\).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>A simple return is \(R_t = P_t/P_{t-1} - 1\); a log return is \(r_t = \ln(P_t/P_{t-1}) = \ln(1+R_t)\).</li>
+    <li>Simple returns <strong>add across assets</strong> (portfolios); log returns <strong>add across time</strong> (compounding).</li>
+    <li>Over a round trip, summed simple returns are not zero, but summed log returns are - one reason time-series work uses logs.</li>
+    <li>Mean log returns annualize by multiplying by the number of periods (e.g. \(\times 252\)); volatility instead scales with \(\sqrt{252}\).</li>
+  </ul>
+</div>

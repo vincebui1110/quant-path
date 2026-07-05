@@ -1,0 +1,85 @@
+<p>Shrink the binomial tree's step to zero and the discrete sum becomes a continuous formula - the <strong>Black-Scholes-Merton</strong> model, the result that won a Nobel Prize and built the modern derivatives industry. It gives a closed-form price for a European option from five inputs, four of which are directly observable. This lesson states the assumptions, writes the formula with its \(d_1\) and \(d_2\) exactly right, interprets each piece, and plugs in numbers.</p>
+
+<div class="callout history">
+  <span class="callout-label">A little history</span>
+  <p>Fischer Black and Myron Scholes published the formula in 1973; Robert Merton gave the rigorous derivation via continuous hedging the same year. Merton and Scholes received the 1997 Nobel Memorial Prize in Economics (Black had died in 1995). Their key realization was Module 3's replication taken to the continuous limit: an option can be hedged instant-by-instant with the stock and a bond, so its price is forced by no-arbitrage.</p>
+</div>
+
+<h2>The assumptions</h2>
+
+<p>Black-Scholes prices a European option under a specific idealized world:</p>
+
+<ul>
+  <li>The underlying follows <strong>geometric Brownian motion</strong> (Module 5): \(dS = \mu S\,dt + \sigma S\,dW\), so log returns are normal and the price is log-normal.</li>
+  <li>Volatility \(\sigma\) and the risk-free rate \(r\) are <strong>constant</strong>.</li>
+  <li>No arbitrage, no transaction costs, and you can trade <strong>continuously</strong> to rebalance the hedge.</li>
+  <li>The stock pays no dividends (a yield \(q\) is an easy extension), and short-selling and fractional shares are allowed.</li>
+</ul>
+
+<h2>The formula</h2>
+
+<p>For a European <strong>call</strong> with spot \(S\), strike \(K\), maturity \(T\), rate \(r\), and volatility \(\sigma\):</p>
+
+\[ C = S\,N(d_1) - K e^{-rT}\,N(d_2), \]
+
+<p>where \(N(\cdot)\) is the standard normal cumulative distribution function and</p>
+
+\[ d_1 = \frac{\ln(S/K) + \left(r + \tfrac{1}{2}\sigma^2\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}. \]
+
+<p>The <strong>put</strong> follows directly from put-call parity (Lesson 2), \(C - P = S - Ke^{-rT}\):</p>
+
+\[ P = K e^{-rT}\,N(-d_2) - S\,N(-d_1). \]
+
+<div class="callout warn">
+  <span class="callout-label">Get the signs exactly right</span>
+  <p>The \(+\tfrac{1}{2}\sigma^2\) in the numerator of \(d_1\) is <em>added</em>, not subtracted (it comes from the Ito correction of Module 5). And \(d_2 = d_1 - \sigma\sqrt{T}\) - the two differ by exactly one \(\sigma\sqrt{T}\). A great many pricing bugs are a dropped sign or a \(d_2\) that should have been \(d_1\).</p>
+</div>
+
+<h2>Reading the two terms</h2>
+
+<p>The call formula has a clean economic reading as a discounted expected payoff under the risk-neutral measure, \(C = e^{-rT}\,\mathbb{E}^{\mathbb{Q}}[\max(S_T - K, 0)]\):</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Piece</th><th>Interpretation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>\(N(d_2)\)</td><td>The <strong>risk-neutral probability the call is exercised</strong>, i.e. that \(S_T > K\).</td></tr>
+    <tr><td>\(Ke^{-rT}N(d_2)\)</td><td>Present value of paying the strike, weighted by the exercise probability.</td></tr>
+    <tr><td>\(N(d_1)\)</td><td>The option's <strong>delta</strong> - the hedge ratio, shares held per call (Lesson 5).</td></tr>
+    <tr><td>\(S\,N(d_1)\)</td><td>Present value of receiving the stock on exercise.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>So the call is "expected stock received minus expected strike paid," each properly probability-weighted. The subtle point is that the two weights differ - \(N(d_1)\) for the stock leg, \(N(d_2)\) for the cash leg - precisely because the stock's own value co-varies with the event of finishing in the money.</p>
+
+<h2>Where the formula comes from</h2>
+
+<p>The derivation is the binomial insight taken continuous. Form a portfolio long the option and short \(\Delta = N(d_1)\) shares. Apply <strong>Ito's lemma</strong> (Module 5) to the option value; choosing that \(\Delta\) cancels the random \(dW\) term, leaving a portfolio that grows deterministically. No-arbitrage forces its growth to equal the risk-free rate, which produces the <strong>Black-Scholes partial differential equation</strong>:</p>
+
+\[ \frac{\partial C}{\partial t} + rS\frac{\partial C}{\partial S} + \tfrac{1}{2}\sigma^2 S^2 \frac{\partial^2 C}{\partial S^2} = rC. \]
+
+<p>Solving this PDE with the payoff \(\max(S_T - K, 0)\) as a boundary condition yields the formula above. The drift \(\mu\) has vanished - once again, <em>the real-world expected return drops out</em>, exactly as in the tree.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - plugging in numbers</span>
+  <p>Price a European call with \(S = 100\), \(K = 100\) (at the money), \(T = 1\) year, \(r = 5\%\), and \(\sigma = 20\%\). First \(d_1\):</p>
+  \[ d_1 = \frac{\ln(1) + (0.05 + \tfrac{1}{2}(0.2)^2)\cdot 1}{0.2\sqrt{1}} = \frac{0 + 0.07}{0.2} = 0.35. \]
+  \[ d_2 = 0.35 - 0.2\sqrt{1} = 0.15. \]
+  <p>From standard normal tables, \(N(0.35) \approx 0.6368\) and \(N(0.15) \approx 0.5596\). Then</p>
+  \[ C = 100(0.6368) - 100\,e^{-0.05}(0.5596) = 63.68 - 95.123\times 0.5596 \approx 63.68 - 53.23 = 10.45. \]
+  <p>So the at-the-money one-year call is worth about \(\$10.45\). The delta is \(N(d_1) \approx 0.64\), and the exercise probability is \(N(d_2) \approx 0.56\). Enter these same inputs into the <strong>Practice Lab's Black-Scholes pricer</strong> to watch \(C\), \(P\), and the Greeks update live as you drag \(\sigma\) or \(T\).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Black-Scholes assumes a <strong>geometric Brownian</strong> underlying with constant \(\sigma\) and \(r\), no arbitrage, and continuous hedging.</li>
+    <li>The call is \(C = S\,N(d_1) - Ke^{-rT}N(d_2)\), with \(d_1 = \dfrac{\ln(S/K) + (r + \tfrac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}\) and \(d_2 = d_1 - \sigma\sqrt{T}\).</li>
+    <li>The put comes free from parity: \(P = Ke^{-rT}N(-d_2) - S\,N(-d_1)\).</li>
+    <li>\(N(d_2)\) is the risk-neutral <strong>probability of exercise</strong>; \(N(d_1)\) is the <strong>hedge ratio (delta)</strong>.</li>
+    <li>It follows from Ito + delta-hedging (Module 5); the drift \(\mu\) drops out, and the Practice Lab pricer computes it live.</li>
+  </ul>
+</div>

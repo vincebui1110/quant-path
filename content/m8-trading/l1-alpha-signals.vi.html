@@ -1,0 +1,81 @@
+<p>Bảy chương trước đã dựng bộ công cụ: lợi suất, rủi ro, danh mục, chuỗi thời gian, mô hình ngẫu nhiên, phái sinh, và quản trị rủi ro. Chương tổng kết này đặt câu hỏi thực tế mà tất cả những thứ đó phục vụ - <strong>làm sao biến một ý tưởng thành chiến lược thực sự sinh lời sau chi phí, và làm sao tránh tự đánh lừa mình trên đường đi?</strong> Ta bắt đầu từ gốc: alpha và các tín hiệu (signal) săn tìm nó.</p>
+
+<h2>Alpha thực sự nghĩa là gì</h2>
+
+<p>Trong lời nói thường ngày "alpha" nghĩa là bất kỳ lợi nhuận nào. Với quant nó sắc bén hơn: phần lợi suất <em>không</em> được giải thích bởi phơi nhiễm với các yếu tố rủi ro đã biết. Nhớ lại CAPM ở Chương 3, nơi lợi suất vượt trội kỳ vọng của một cổ phiếu bằng \(\beta\) nhân lợi suất thị trường. Mở rộng ra mô hình đa yếu tố, lợi suất một chiến lược phân rã thành</p>
+
+\[ r_{\text{strat}} = \alpha + \sum_{k} \beta_k\, f_k + \varepsilon. \]
+
+<p>Ở đây \(f_k\) là lợi suất các yếu tố đã biết (thị trường, value, momentum, size, v.v.), \(\beta_k\) là hệ số tải của chiến lược lên chúng, và \(\varepsilon\) là nhiễu riêng có. <strong>Alpha là hệ số chặn</strong> \(\alpha\): lợi suất trung bình còn lại sau khi bạn đã trả cho chiến lược khoản đền bù cho những rủi ro mà nó chỉ đơn thuần gánh vác. Một quỹ kiếm 20% nhưng làm được thuần bằng đòn bẩy beta thị trường thì <em>không có alpha</em> - nó chỉ bán beta cho bạn với giá của quỹ đầu cơ. Cô lập alpha thật là toàn bộ kỷ luật nghề.</p>
+
+<div class="callout note">
+  <span class="callout-label">Alpha đối lại beta</span>
+  <p>Beta là khoản đền bù cho việc gánh rủi ro mà ai cũng có thể gánh bằng cách mua chỉ số. Alpha là kỹ năng: lợi suất sống sót sau khi bóc đi các phơi nhiễm rủi ro đã biết. Thị trường trả rất cao cho alpha thật chính vì nó khan hiếm và khó chứng minh.</p>
+</div>
+
+<h2>Tín hiệu: nguyên liệu thô của alpha</h2>
+
+<p>Một <strong>tín hiệu (signal)</strong> (hay đặc trưng, hay biến dự báo) là bất kỳ đại lượng quan sát được nào bạn tin mang thông tin về lợi suất tương lai. Tín hiệu ánh xạ dữ liệu hôm nay thành một dự báo; chiến lược ánh xạ dự báo thành vị thế. Phần lớn tín hiệu thuộc vài họ bền vững, nhiều trong đó bạn đã gặp:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Họ tín hiệu</th><th>Trực giác</th><th>Ví dụ tín hiệu</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Value (giá trị)</td><td>Tài sản rẻ vượt trội tài sản đắt</td><td>Lợi suất lợi nhuận, sổ sách trên giá</td></tr>
+    <tr><td>Momentum (quán tính)</td><td>Kẻ thắng gần đây tiếp tục thắng (Chương 4)</td><td>Lợi suất 12 tháng gần nhất</td></tr>
+    <tr><td>Carry (mang giữ)</td><td>Hưởng lợi tức của việc nắm giữ tài sản</td><td>Lợi suất trái phiếu, cổ tức, roll</td></tr>
+    <tr><td>Mean-reversion (hồi quy trung bình)</td><td>Cực đoan bật lại (Chương 4)</td><td>Đảo chiều ngắn hạn, z-score</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Chú ý sự căng thẳng: momentum cược rằng xu hướng dai dẳng, còn mean-reversion cược rằng chúng đảo chiều. Chúng không mâu thuẫn - chúng hoạt động trên các khung thời gian khác nhau. Chính điểm tinh tế đó là lý do tín hiệu phải được <em>kiểm định</em>, chứ không chỉ lập luận suông.</p>
+
+<h2>Vòng lặp nghiên cứu có kỷ luật</h2>
+
+<p>Nghiệp dư đào dữ liệu tới khi thấy gì đó có vẻ sinh lời. Chuyên nghiệp chạy một vòng lặp khó đánh lừa:</p>
+
+<ol>
+  <li><strong>Giả thuyết trước.</strong> Nêu một lý do kinh tế vì sao một tín hiệu nên dự báo lợi suất <em>trước khi</em> nhìn dữ liệu. "Công ty mua lại cổ phiếu vượt trội vì ban lãnh đạo báo hiệu định giá thấp" là một giả thuyết; "cột 47 tương quan với lợi suất" thì không.</li>
+  <li><strong>Dữ liệu.</strong> Gom dữ liệu sạch, đúng thời điểm - các giá trị như chúng thực sự được biết lúc đó, không phải như đã chỉnh sửa về sau.</li>
+  <li><strong>Kiểm định trong mẫu.</strong> Đo sức dự báo của tín hiệu trên một giai đoạn huấn luyện.</li>
+  <li><strong>Xác nhận ngoài mẫu.</strong> Chỉ một kết quả giữ vững trên dữ liệu bạn chưa từng chạm trong lúc thiết kế mới đáng tin.</li>
+</ol>
+
+<h2>Đo một tín hiệu: hệ số thông tin</h2>
+
+<p>Thước đo chủ lực là <strong>hệ số thông tin (information coefficient, IC)</strong>: tương quan chéo giữa tín hiệu hôm nay và lợi suất tương lai mà nó phải dự báo,</p>
+
+\[ \text{IC} = \operatorname{corr}\big(\text{signal}_t,\ r_{t \to t+1}\big). \]
+
+<p>IC bằng 1.0 là tiên tri hoàn hảo; 0 là vô dụng. Tín hiệu cổ phiếu thật sống trong một khoảng khiêm tốn - IC từ \(0.03\) đến \(0.05\) đã thực sự tốt. Nhìn thì bé xíu, và trên mỗi cổ phiếu đúng là vậy. Sức mạnh đến từ độ rộng.</p>
+
+<div class="callout key">
+  <span class="callout-label">Định luật cơ bản của quản lý chủ động</span>
+  <p>Grinold và Kahn cô đọng đầu tư chủ động thành một quan hệ: \(\text{IR} \approx \text{IC}\cdot\sqrt{N}\). <strong>Tỷ số thông tin (information ratio)</strong> của bạn (alpha trên mỗi đơn vị rủi ro chủ động) bằng kỹ năng mỗi cược (IC) nhân căn bậc hai của số cược độc lập \(N\) (độ rộng). Một lợi thế nhỏ áp lên nhiều vị thế độc lập gộp lại thành chiến lược mạnh - và, vọng lại thuế \(\sqrt{n}\) của Chương 1, nhân bốn độ rộng chỉ nhân đôi tỷ số.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ - IC và độ rộng</span>
+  <p>Giả sử tín hiệu value của bạn có IC trung thực \(0.04\). Áp lên một cổ phiếu đơn lẻ, gần như chẳng là gì. Giờ áp nó trên một vũ trụ \(N = 500\) cổ phiếu xấp xỉ độc lập. Định luật cơ bản ước lượng</p>
+  <p>\[ \text{IR} \approx 0.04 \times \sqrt{500} \approx 0.04 \times 22.4 \approx 0.89. \]</p>
+  <p>Tỷ số thông tin gần \(0.9\) là một chiến lược vững, cỡ chuyên nghiệp - dựng từ một lợi thế mỗi cổ phiếu nhỏ tới mức vô hình khi nhìn từng mã một. Nhân đôi kỹ năng lên IC \(=0.08\) thì IR gần như nhân đôi lên \(1.8\); nhưng nhân bốn độ rộng lên \(N=2000\) thì IR cũng chỉ nhân đôi lên \(1.8\). Kỹ năng và độ rộng độc lập là hai đòn bẩy, và căn bậc hai làm độ rộng đắt đỏ khi muốn mua thêm.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Lưu ý về tính độc lập</span>
+  <p>\(\sqrt{N}\) giả định \(N\) cược là <em>độc lập</em>. Nếu 500 cổ phiếu của bạn đều tải lên cùng một yếu tố value, bạn thực sự chỉ có một cược, không phải năm trăm. Vị thế tương quan làm co độ rộng hữu hiệu một cách nghiêm trọng - chủ đề lặp lại của công việc hiệp phương sai ở Chương 5. Đếm các cược tương quan như thể độc lập là một trong những cách phổ biến nhất khiến chiến lược phóng đại tỷ số thông tin kỳ vọng của nó.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Alpha là lợi suất không được giải thích bởi phơi nhiễm với các yếu tố rủi ro đã biết - hệ số chặn sau khi bóc các beta CAPM/factor (Chương 3); beta có đòn bẩy không phải alpha.</li>
+    <li>Tín hiệu là biến dự báo lợi suất tương lai; các họ bền vững là value, momentum, carry, và mean-reversion (Chương 4).</li>
+    <li>Vòng lặp nghiên cứu là giả thuyết - dữ liệu - kiểm định trong mẫu - xác nhận ngoài mẫu, đúng thứ tự đó, để chống tự đánh lừa.</li>
+    <li>Hệ số thông tin \(\text{IC} = \operatorname{corr}(\text{signal},\ \text{lợi suất tương lai})\) đo một tín hiệu; IC cổ phiếu tốt chỉ \(0.03\)-\(0.05\).</li>
+    <li>Định luật cơ bản \(\text{IR} \approx \text{IC}\cdot\sqrt{N}\) cho thấy một lợi thế nhỏ trên nhiều cược <em>độc lập</em> dựng nên chiến lược mạnh - nhưng độ rộng chỉ trả theo căn bậc hai.</li>
+  </ul>
+</div>

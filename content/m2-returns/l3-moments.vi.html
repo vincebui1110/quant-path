@@ -1,0 +1,56 @@
+<p>Trung bình và phương sai là hai mô-men đầu tiên của một phân phối, và Chương 1 đã dựng chúng cẩn thận. Nhưng các đặc tính điển hình vừa cho thấy lợi suất bị lệch và có đuôi dày - những tính chất mà hai mô-men đầu không thấy được. Để mô tả <em>hình dạng</em> của một phân phối lợi suất, và đặc biệt là phần mà nhà đầu tư sợ, ta cần mô-men thứ ba và thứ tư cùng một họ thước đo tập trung vào phía dưới. Bài này dựng độ lệch, độ nhọn, và bán phương sai, và lập luận rằng phương sai đối xứng là một thước đo rủi ro chưa đầy đủ.</p>
+
+<h2>Độ lệch: mô-men thứ ba</h2>
+
+<p>Độ lệch (skewness) đo tính bất đối xứng - phân phối nghiêng trái hay nghiêng phải. Nó là mô-men trung tâm thứ ba đã chuẩn hóa:</p>
+
+\[ \text{Skew} = \mathbb{E}\!\left[\left(\frac{X-\mu}{\sigma}\right)^3\right] = \frac{\mathbb{E}[(X-\mu)^3]}{\sigma^3}. \]
+
+<p>Lũy thừa ba giữ dấu, nên các độ lệch sang phải (dương) và sang trái (âm) không triệt tiêu nhau như trong phương sai. <strong>Độ lệch dương</strong> có đuôi phải dài: nhiều khoản lỗ nhỏ, thi thoảng có lãi lớn (nghĩ tới vé số hoặc khoản chi trả kiểu mua quyền chọn). <strong>Độ lệch âm</strong> có đuôi trái dài: nhiều khoản lãi nhỏ, thi thoảng có lỗ lớn - hồ sơ của đa số cổ phiếu và của các chiến lược bán biến động. Độ lệch bằng 0 nghĩa là đối xứng, như ở phân phối chuẩn.</p>
+
+<div class="callout key">
+  <span class="callout-label">Vì sao nhà đầu tư ghét độ lệch âm</span>
+  <p>Hai chiến lược có thể cùng trung bình và biến động nhưng độ lệch ngược nhau. Cái lệch âm mang lại lãi đều đặn, dễ chịu rồi hiếm khi giáng một khoản lỗ thảm khốc xóa sạch lợi nhuận nhiều năm. Vì khoản lỗ đuôi đó có thể buộc thanh lý, vượt giới hạn rủi ro, hoặc đơn giản là chấm dứt một sự nghiệp, nhà đầu tư hợp lý đòi bù đắp thêm khi gánh độ lệch âm - và sẵn lòng trả giá cao cho độ lệch dương. Phương sai hoàn toàn mù trước điều này.</p>
+</div>
+
+<h2>Độ nhọn: mô-men thứ tư</h2>
+
+<p>Độ nhọn (kurtosis) đo độ nặng của đuôi - bao nhiêu xác suất nằm xa trung bình. Nó là mô-men trung tâm thứ tư đã chuẩn hóa:</p>
+
+\[ \text{Kurt} = \mathbb{E}\!\left[\left(\frac{X-\mu}{\sigma}\right)^4\right] = \frac{\mathbb{E}[(X-\mu)^4]}{\sigma^4}. \]
+
+<p>Lũy thừa bốn đánh trọng số cực lớn cho các độ lệch lớn, nên độ nhọn bị chi phối bởi các đuôi. Phân phối chuẩn có độ nhọn đúng bằng \(3\); theo quy ước ta báo cáo <strong>độ nhọn dư</strong> \(= \text{Kurt} - 3\), nên chuẩn nằm ở 0. Độ nhọn dư dương (leptokurtosis) nghĩa là đuôi dày hơn và đỉnh giữa nhọn hơn chuẩn - chữ ký phổ quát của lợi suất ngày từ bài trước. Độ nhọn dư không nói gì về hướng; nó thuần túy là phát biểu về tần suất các biến động cực đoan, dù lên hay xuống.</p>
+
+<div class="callout note">
+  <span class="callout-label">Ước lượng dễ vỡ</span>
+  <p>Các mô-men bậc cao được ước lượng từ các lũy thừa cao của dữ liệu, nên một điểm ngoại lai duy nhất có thể chi phối ước lượng - lũy thừa bốn của một lợi suất lớn là khổng lồ. Độ lệch và độ nhọn mẫu vì thế nhiễu và bất ổn trong mẫu nhỏ, và nổi tiếng nhạy cảm với vài quan sát tệ nhất. Hãy xem các ước lượng điểm là gợi ý, không phải chính xác, và cẩn thận khi so sánh chúng giữa các cửa sổ ngắn.</p>
+</div>
+
+<h2>Rủi ro phía dưới: bán phương sai và độ lệch phía dưới</h2>
+
+<p>Phương sai có một khiếm khuyết triết lý khi làm thước đo rủi ro: nó phạt phía trên và phía dưới như nhau. Một lợi suất \(+10\%\) đóng góp vào phương sai đúng bằng một lợi suất \(-10\%\), nhưng chẳng nhà đầu tư nào mất ngủ vì những khoản lãi bất ngờ. <strong>Bán phương sai</strong> (semivariance) khắc phục điều này bằng cách chỉ lấy trung bình các phần hụt bình phương dưới một mức mục tiêu \(\tau\) (thường là trung bình, hoặc 0, hoặc một lợi suất chấp nhận tối thiểu):</p>
+
+\[ \text{Semivar} = \mathbb{E}\!\big[\min(X-\tau,\,0)^2\big] = \mathbb{E}\!\big[(\tau - X)^2 \cdot \mathbf{1}\{X<\tau\}\big]. \]
+
+<p>Căn bậc hai của nó là <strong>độ lệch phía dưới</strong> (downside deviation), đóng vai trò "biến động, nhưng chỉ tính nửa xấu." Với một phân phối đối xứng hoàn hảo, bán phương sai xấp xỉ một nửa phương sai; với một phân phối lệch âm, độ lệch phía dưới lớn hơn thế đáng kể, đánh dấu đúng cái đuôi trái dày hơn. Chính độ lệch phía dưới này trở thành mẫu số của tỷ số Sortino ở bài sau.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - xác định dấu các mô-men</span>
+  <p>Xét năm lợi suất tháng của một chiến lược bán biến động: \(+2\%, +2\%, +2\%, +2\%, -12\%\). Trung bình là \((2+2+2+2-12)/5 = -0.8\%\). Độ lệch so với trung bình là \(+2.8, +2.8, +2.8, +2.8, -11.2\) (đơn vị %). Lũy thừa ba: bốn độ lệch dương nhỏ cho khoảng \(+22\) mỗi cái (đơn vị %-mũ-ba), tổng chừng \(+88\); độ lệch âm lớn duy nhất cho \((-11.2)^3 \approx -1405\). Tổng âm mạnh, nên <strong>độ lệch âm</strong> - một khoản lỗ lớn chi phối mô-men thứ ba. Lũy thừa bốn khiến \((-11.2)^4\approx 15{.}730\) áp đảo bốn số hạng \((2.8)^4\approx 61\), nên <strong>độ nhọn cao</strong>: phân phối có đuôi dày ở phía dưới. Mẫu tí hon này đã cho thấy dấu vân tay kinh điển kiểu "nhặt xu trước đầu xe lu" - lãi đều khiêm tốn, một khoản lỗ nặng, độ lệch âm và độ nhọn cao - mà chỉ riêng phương sai sẽ bỏ lỡ hoàn toàn.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Phương sai cần nhưng chưa đủ</span>
+  <p>Phương sai vẫn là con ngựa kéo vì nó dễ xử lý và cộng được trên một danh mục (Chương 3). Nhưng làm thước đo <em>rủi ro</em> thì nó đối xứng và mù với đuôi. Bất kỳ báo cáo rủi ro trung thực nào cũng ghép biến động với độ lệch, độ nhọn, và một thước đo phía dưới - và, ở Chương 7, với giá trị chịu rủi ro (VaR) và tổn thất kỳ vọng, những thứ nhắm thẳng vào đuôi.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Độ lệch là mô-men thứ ba đã chuẩn hóa; độ lệch âm (đuôi trái dài) nghĩa là những khoản lỗ lớn hiếm gặp giữa các khoản lãi nhỏ thường xuyên, và nhà đầu tư đòi bù đắp cho nó.</li>
+    <li>Độ nhọn là mô-men thứ tư đã chuẩn hóa; độ nhọn dư (Kurt trừ 3) lớn hơn 0 nghĩa là đuôi dày - nhiều biến động cực đoan hơn chuẩn dự đoán.</li>
+    <li>Các mô-men bậc cao bị chi phối bởi các quan sát cực đoan, nên ước lượng mẫu của chúng nhiễu và dễ vỡ.</li>
+    <li>Bán phương sai và độ lệch phía dưới chỉ phạt các lợi suất dưới một mức mục tiêu, khớp với trực giác rằng biến động phía trên không phải rủi ro.</li>
+    <li>Phương sai đối xứng là thước đo rủi ro chưa đầy đủ; hình dạng (độ lệch, độ nhọn) và các thước đo phía dưới hoàn thiện bức tranh.</li>
+  </ul>
+</div>

@@ -1,0 +1,53 @@
+<p>Mọi phương pháp trong chương này - VaR tham số, mô phỏng lịch sử, Monte-Carlo, kiểm định - đều dựa trên một mô hình về cách lợi suất hành xử. Bài cuối này nói về nơi những mô hình đó thất bại, và chúng thất bại ở một chỗ cụ thể: cái đuôi. Khoản lỗ hiếm và cực đoan vừa là thứ khó đo nhất vừa là thứ duy nhất thực sự có thể huỷ hoại bạn. Hiểu sự bất đối xứng đó là khác biệt giữa một nhà quản trị rủi ro và một bảng tính.</p>
+
+<h2>Vì sao rủi ro dựa trên chuẩn đánh giá thấp đuôi</h2>
+
+<p>Chương 1, Bài 4 đã cho thấy lợi suất thực có <strong>đuôi dày</strong>: các biến động cực đoan xảy ra thường xuyên hơn nhiều so với phân phối chuẩn dự đoán, với độ nhọn dư thường xuyên 5-10 cho cổ phiếu theo ngày. Một VaR dựa trên chuẩn thừa hưởng khiếm khuyết đó đúng chỗ đau nhất. Nhớ rằng mô hình chuẩn coi một ngày \(-5\sigma\) là sự kiện một-lần-trong-14.000-năm - thế nhưng thị trường tạo ra chúng vài năm một lần. Bất kỳ con số rủi ro nào dựng trên \(z_{\alpha}\) và \(\sigma\) chuẩn do đó <em>lạc quan ở đuôi</em>, và đuôi mới là toàn bộ vấn đề.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Thất bại cốt lõi</span>
+  <p>Giả định chuẩn không làm cái đuôi nhỏ đi - nó làm bạn <em>mù</em> với việc đuôi lớn đến đâu. Khối xác suất thực sự ở ngoài đó; mô hình chỉ từ chối nhìn thấy. Mọi vụ sụp đổ lớn trong phần đọc dưới đây đều mang cùng dấu vân tay này.</p>
+</div>
+
+<h2>Lý thuyết giá trị cực trị: mô hình hoá đuôi trực tiếp</h2>
+
+<p>Sáng kiến của <strong>lý thuyết giá trị cực trị</strong> (EVT) là ngừng ép một phân phối lên toàn chuỗi lợi suất và thay vào đó khớp <em>chỉ phần đuôi</em>, theo cách riêng của nó. Phương pháp <strong>đỉnh-vượt-ngưỡng</strong> chọn một ngưỡng cao \(u\) và chỉ nghiên cứu các phần vượt \(L - u\) với các khoản lỗ vượt qua nó. Một kết quả sâu sắc (định lý Pickands-Balkema-de Haan) nói các phần vượt đó hội tụ về một <strong>phân phối Pareto tổng quát</strong> (GPD):</p>
+
+\[ G_{\xi,\beta}(y) = 1 - \left(1 + \frac{\xi\,y}{\beta}\right)^{-1/\xi}, \qquad y = L - u > 0. \]
+
+<p><strong>Tham số hình dạng</strong> \(\xi\) chi phối độ nặng của đuôi: \(\xi > 0\) là đuôi dày thực sự (luật luỹ thừa), và càng lớn thì đuôi càng nặng. Khớp GPD với các phần vượt cho ra ước lượng VaR và ES cho các phân vị cực đoan mà phân phối chuẩn sẽ đánh giá thấp nghiêm trọng - vì phần khớp không bị pha loãng bởi hàng nghìn ngày bình thường.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - vì sao EVT đổi câu trả lời</span>
+  <p>Giả sử lỗ ngày thực sự tuân theo một luật đuôi dày với \(\xi \approx 0.3\). Khớp một phân phối chuẩn thay vào đó và VaR 99.9% có thể đọc ra, chẳng hạn, \(3.1\sigma\). Khớp GPD với các phần vượt đuôi và cùng phân vị 99.9% có thể ra cao hơn đáng kể - thường 1.5 đến 2 lần con số chuẩn - vì đuôi luật luỹ thừa suy giảm chậm hơn nhiều so với sự suy giảm mũ-bình-phương của phân phối chuẩn. Khối dữ liệu chính trông giống hệt dưới cả hai cách khớp; chỉ phân vị cực đoan, cái mà bạn thực sự giữ vốn để chống lại, mới phân kỳ. Sự phân kỳ đó là khác biệt giữa sống sót qua một khủng hoảng và không.</p>
+</div>
+
+<h2>Khi tương quan về một và thanh khoản biến mất</h2>
+
+<p>Rủi ro đuôi không chỉ về đuôi dày của một tài sản đơn lẻ. Trong khủng hoảng, cấu trúc <em>phụ thuộc</em> cũng sụp đổ. Ma trận hiệp phương sai \(\Sigma\) ước lượng trong thị trường yên ả (Chương 1) đánh giá thấp việc các tài sản cùng di chuyển dưới áp lực: khi hoảng loạn, tương quan chéo tài sản vọt về \(+1\) khi mọi thứ cùng bị bán để lấy tiền mặt. Sự đa dạng hoá mà một danh mục trông cậy bốc hơi <em>đúng</em> lúc cần nhất.</p>
+
+<p><strong>Rủi ro thanh khoản</strong> làm điều này trầm trọng thêm. Lúc yên ả, bạn giả định có thể thoát ra ở giá niêm yết. Trong sụp đổ, chênh lệch mua-bán nở toác, độ sâu biến mất, và bán tháo bắt buộc vào một thị trường đang rơi hiện thực hoá các khoản lỗ tệ hơn xa bất kỳ VaR nào tính trên giá giữa. Sự sụp đổ tương quan và bốc hơi thanh khoản là hai cơ chế biến một ngày xấu thành một thảm hoạ.</p>
+
+<div class="callout history">
+  <span class="callout-label">Hai bài học viết bằng thua lỗ</span>
+  <p><strong>LTCM (1998)</strong>: một quỹ điều hành bởi các nhà đoạt giải Nobel, đòn bẩy trên các giao dịch hội tụ mà tương quan được ước lượng trong thị trường yên ả. Khi Nga vỡ nợ, các tương quan đó về 1, đa dạng hoá biến mất, thanh khoản cạn, và một sự kiện "6-sigma" trên mô hình của họ suýt kéo sập cả hệ thống tài chính. <strong>2008</strong>: các mô hình giả định vỡ nợ thế chấp tương quan yếu giữa các vùng; trong sụp đổ chúng tương quan gần 1, và các công cụ được xếp hạng an toàn bởi mô hình Gaussian-copula cùng sụp đổ. Cả hai đều là thất bại của giả định đuôi và phụ thuộc của mô hình, không chỉ đơn thuần là xui rủi.</p>
+</div>
+
+<h2>Rủi ro mô hình và chủ đề khiêm tốn</h2>
+
+<p>Điều này đưa ta trở lại ý tưởng đầu tiên của khoá học (Chương 1, Bài 1): <em>mọi mô hình đều sai, nhưng vài mô hình hữu ích</em>. Một VaR bằng $2 triệu không phải một sự thật về thế giới; nó là đầu ra của các giả định - phân phối đã chọn, \(\Sigma\) đã ước lượng, cửa sổ mẫu - bất kỳ cái nào cũng có thể sai đúng lúc nó quan trọng. <strong>Rủi ro mô hình</strong> là rủi ro rằng chính mô hình rủi ro của bạn bị sai, và không con số thập phân nào xoá được nó.</p>
+
+<div class="callout key">
+  <span class="callout-label">Lập trường của người chuyên nghiệp</span>
+  <p>Dùng các con số, nhưng nắm chúng lỏng tay. Coi VaR và ES là một đầu vào trong nhiều - bên cạnh stress test, ước lượng đuôi EVT, đánh giá thanh khoản, và giới hạn cứng về đòn bẩy. Người quản trị sống sót không phải người có mô hình chính xác nhất, mà là người không bao giờ quên mô hình có thể sai ở đuôi.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Rủi ro dựa trên chuẩn đánh giá thấp đuôi vì lợi suất thực có đuôi dày (Chương 1, Bài 4) - đuôi đúng là nơi vốn bị đặt cược.</li>
+    <li>Lý thuyết giá trị cực trị mô hình hoá đuôi trực tiếp: khớp một phân phối Pareto tổng quát cho các phần vượt ngưỡng thay vì một phân phối cho toàn chuỗi.</li>
+    <li>Trong khủng hoảng, tương quan vọt về 1 và thanh khoản biến mất, nên đa dạng hoá thất bại đúng lúc cần - bài học LTCM (1998) và 2008.</li>
+    <li>Rủi ro mô hình là không tránh khỏi; chủ đề khiêm tốn từ Chương 1 mới là kỹ năng quản trị rủi ro thực sự - dùng VaR và ES như đầu vào, không phải lời sấm.</li>
+  </ul>
+</div>

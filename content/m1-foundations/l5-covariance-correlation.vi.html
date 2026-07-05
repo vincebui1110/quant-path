@@ -1,0 +1,55 @@
+<p>Một tài sản đơn lẻ có trung bình và phương sai. Một <em>danh mục</em> có thêm thứ nữa: các tài sản của nó dịch chuyển <strong>cùng nhau</strong>, và cách chúng đồng biến động quyết định gần như mọi điều về rủi ro của nó. Bài này xây dựng hiệp phương sai, tương quan, và ma trận hiệp phương sai - đối tượng nằm ở tâm lý thuyết danh mục của Chương 3.</p>
+
+<h2>Hiệp phương sai: chúng có dịch chuyển cùng nhau không?</h2>
+
+<p><strong>Hiệp phương sai</strong> của hai lợi suất đo xem chúng có xu hướng cùng trên hay cùng dưới mức trung bình tại cùng thời điểm hay không:</p>
+
+\[ \operatorname{Cov}(X,Y) = \mathbb{E}\big[(X-\mu_X)(Y-\mu_Y)\big] = \mathbb{E}[XY] - \mu_X \mu_Y. \]
+
+<p>Nếu \(X\) và \(Y\) có xu hướng cùng cao (và cùng thấp), tích \((X-\mu_X)(Y-\mu_Y)\) thường dương, nên hiệp phương sai dương. Nếu cái này cao khi cái kia thấp, hiệp phương sai âm. Biến độc lập có hiệp phương sai bằng 0 (điều ngược lại không phải lúc nào cũng đúng).</p>
+
+<h2>Tương quan: hiệp phương sai được làm cho so sánh được</h2>
+
+<p>Hiệp phương sai có đơn vị khó chịu (lợi suất bình phương) và độ lớn của nó phụ thuộc vào biến động của từng tài sản, nên bạn không thể so sánh hiệp phương sai giữa các cặp. <strong>Tương quan</strong> khắc phục bằng cách chuẩn hoá:</p>
+
+\[ \rho_{XY} = \frac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y}, \qquad -1 \le \rho_{XY} \le 1. \]
+
+<p>Chia cho hai độ lệch chuẩn sẽ bỏ đơn vị và ép kết quả vào \([-1, 1]\): \(+1\) là đồng biến động hoàn hảo, \(-1\) là đối nghịch hoàn hảo, và \(0\) là không có quan hệ tuyến tính. Tương quan so sánh được giữa mọi cặp tài sản, đó là lý do các báo cáo rủi ro đầy ma trận tương quan, chứ không phải ma trận hiệp phương sai.</p>
+
+<div class="callout note">
+  <span class="callout-label">Chỉ tuyến tính</span>
+  <p>Tương quan chỉ nắm bắt quan hệ <em>tuyến tính</em>. Hai biến có thể phụ thuộc mạnh nhưng vẫn có \(\rho = 0\) nếu sự phụ thuộc là phi tuyến (vd \(Y = X^2\)). Trong khủng hoảng, các tương quan cũng có xu hướng nhảy về \(+1\) - đa dạng hoá thất bại đúng lúc bạn cần nó nhất. Nhớ cả hai điểm cảnh báo này.</p>
+</div>
+
+<h2>Phương sai danh mục và ma trận hiệp phương sai</h2>
+
+<p>Nhớ lại \(\operatorname{Var}(X+Y) = \sigma_X^2 + \sigma_Y^2 + 2\operatorname{Cov}(X,Y)\). Với một danh mục có trọng số \(w_X, w_Y\):</p>
+
+\[ \sigma_p^2 = w_X^2\sigma_X^2 + w_Y^2\sigma_Y^2 + 2 w_X w_Y\, \rho_{XY}\,\sigma_X\sigma_Y. \]
+
+<p>Với \(n\) tài sản, cùng ý tưởng được viết gọn bằng <strong>ma trận hiệp phương sai</strong> \(\Sigma\) (phần tử \(\Sigma_{ij} = \operatorname{Cov}(R_i, R_j)\), với các phương sai trên đường chéo) và vector trọng số \(\mathbf{w}\):</p>
+
+\[ \sigma_p^2 = \mathbf{w}^\top \Sigma\, \mathbf{w} = \sum_{i}\sum_{j} w_i w_j\, \Sigma_{ij}. \]
+
+<p>Dạng toàn phương này là phương trình được dùng nhiều nhất trong xây dựng danh mục. Mọi thứ ở Chương 3 - biên hiệu quả, danh mục phương sai nhỏ nhất, cân bằng rủi ro (risk parity) - là một bài toán tối ưu trên \(\mathbf{w}^\top \Sigma\, \mathbf{w}\).</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - phép màu của tương quan âm</span>
+  <p>Hai tài sản mỗi cái có biến động \(20\%\). Bỏ một nửa tiền vào mỗi cái. Nếu \(\rho = +1\): \(\sigma_p^2 = \tfrac14(0.04) + \tfrac14(0.04) + 2\cdot\tfrac14(1)(0.04) = 0.04\), nên \(\sigma_p = 20\%\) - không lợi ích. Nếu \(\rho = 0\): \(\sigma_p^2 = 0.01 + 0.01 = 0.02\), nên \(\sigma_p \approx 14.1\%\). Nếu \(\rho = -1\): \(\sigma_p^2 = 0.01 + 0.01 - 0.02 = 0\), nên \(\sigma_p = 0\) - rủi ro triệt tiêu hoàn toàn. Cùng tài sản, cùng trọng số; chỉ riêng tương quan đã đưa rủi ro danh mục từ 20% về không.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Ý tưởng cốt lõi</span>
+  <p>Đa dạng hoá không phải là sở hữu nhiều thứ - mà là sở hữu những thứ có lợi suất <strong>tương quan yếu hoặc âm</strong>. Ma trận hiệp phương sai \(\Sigma\) mã hoá chính xác sự đồng biến động quyết định bao nhiêu rủi ro sẽ triệt tiêu.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Hiệp phương sai \(\operatorname{Cov}(X,Y)\) đo xem hai lợi suất có dịch chuyển cùng nhau không, nhưng thang đo phụ thuộc vào biến động.</li>
+    <li>Tương quan \(\rho = \operatorname{Cov}(X,Y)/(\sigma_X\sigma_Y)\) không đơn vị và luôn trong \([-1,1]\), nên so sánh được giữa các cặp.</li>
+    <li>Tương quan chỉ nắm quan hệ tuyến tính, và có xu hướng vọt về \(+1\) trong khủng hoảng.</li>
+    <li>Phương sai danh mục là dạng toàn phương \(\sigma_p^2 = \mathbf{w}^\top \Sigma\, \mathbf{w}\) - đối tượng trung tâm của lý thuyết danh mục.</li>
+    <li>Tương quan thấp hơn, chứ không phải nhiều mã hơn, mới thực sự giảm rủi ro danh mục.</li>
+  </ul>
+</div>

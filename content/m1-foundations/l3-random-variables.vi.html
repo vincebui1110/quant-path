@@ -1,0 +1,58 @@
+<p>Nếu lợi suất là một biến ngẫu nhiên, ta cần một cách mô tả gọn. Hai con số làm phần lớn công việc: <strong>kỳ vọng</strong> (phân phối được canh giữa ở đâu) và <strong>phương sai</strong> (nó phân tán ra sao). Gần như mọi kết quả trong khoá học đều xây từ hai mô men này và cách chúng biến đổi dưới phép co giãn và phép cộng.</p>
+
+<h2>Biến ngẫu nhiên và kỳ vọng</h2>
+
+<p>Một <strong>biến ngẫu nhiên</strong> \(X\) là đại lượng có giá trị bất định nhưng bị chi phối bởi một phân phối xác suất. <strong>Kỳ vọng</strong> (hay trung bình) \(\mathbb{E}[X]\) của nó là bình quân các giá trị có thể, gia quyền theo xác suất - chính là trung bình dài hạn nếu lặp lại thí nghiệm mãi mãi. Với biến rời rạc,</p>
+
+\[ \mathbb{E}[X] = \sum_i x_i\, p_i, \qquad \text{và với mật độ } f:\quad \mathbb{E}[X] = \int x\, f(x)\,dx. \]
+
+<p>Kỳ vọng có tính <strong>tuyến tính</strong>, và riêng tính chất này được dùng liên tục:</p>
+
+\[ \mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y], \]
+
+<p>với mọi hằng số \(a, b\) - và nó đúng <em>bất kể</em> \(X\) và \(Y\) có độc lập hay không. Tính tuyến tính của kỳ vọng chính là điều cho phép lợi suất kỳ vọng của danh mục bằng tổng gia quyền lợi suất kỳ vọng của các tài sản.</p>
+
+<h2>Phương sai và độ lệch chuẩn</h2>
+
+<p><strong>Phương sai</strong> đo độ phân tán bằng khoảng cách bình phương kỳ vọng so với trung bình, và <strong>độ lệch chuẩn</strong> là căn bậc hai của nó, trở về đơn vị gốc:</p>
+
+\[ \operatorname{Var}(X) = \mathbb{E}\big[(X-\mu)^2\big] = \mathbb{E}[X^2] - \mu^2, \qquad \sigma = \sqrt{\operatorname{Var}(X)}. \]
+
+<p>Vì sao bình phương? Độ lệch trung bình thô \(\mathbb{E}[X-\mu]\) <em>luôn bằng 0</em> - độ lệch dương và âm triệt tiêu nhau - nên không đo được gì. Bình phương loại bỏ dấu và, như một phần thưởng, phạt các độ lệch lớn nặng hơn độ lệch nhỏ, đúng với cách rủi ro thực sự gây đau.</p>
+
+<div class="callout note">
+  <span class="callout-label">Trong tài chính, \(\sigma\) là biến động</span>
+  <p>Độ lệch chuẩn của lợi suất chính là thứ giới thực hành gọi là <strong>biến động (volatility)</strong>. Khi bạn đọc "cổ phiếu có vol năm 20%," nghĩa là \(\sigma = 0.20\) cho phân phối lợi suất năm của nó. Phương sai và biến động là nguyên liệu thô của mọi công thức rủi ro và định giá phía trước.</p>
+</div>
+
+<h2>Các mô men biến đổi thế nào dưới phép co giãn</h2>
+
+<p>Các quy tắc co giãn ngắn nhưng hệ trọng. Với hằng số \(a\):</p>
+
+\[ \operatorname{Var}(aX) = a^2\,\operatorname{Var}(X), \qquad \sigma(aX) = |a|\,\sigma(X). \]
+
+<p>Phương sai co giãn theo <em>bình phương</em> hệ số nhân; độ lệch chuẩn co giãn tuyến tính.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - vì sao đòn bẩy nguy hiểm</span>
+  <p>Giả sử bạn dùng đòn bẩy 2×, nên mọi lợi suất được nhân đôi thành \(2X\). Lợi suất kỳ vọng của bạn gấp đôi (tuyến tính), nghe có vẻ tốt. Nhưng phương sai của bạn <em>gấp bốn</em> (\(2^2 = 4\)) và biến động gấp đôi. Rủi ro, khi đo đúng cách, không co giãn nhẹ nhàng theo đòn bẩy - phương sai tăng theo bình phương. Nhân đôi mức phơi nhiễm để đuổi theo gấp đôi lợi suất mua về cho bạn gấp bốn lần phương sai.</p>
+</div>
+
+<h2>Phương sai của một tổng</h2>
+
+<p>Với hai biến ngẫu nhiên, phương sai không đơn giản cộng lại trừ khi hai biến không tương quan:</p>
+
+\[ \operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y). \]
+
+<p>Số hạng chéo đó - hiệp phương sai - là toàn bộ câu chuyện của đa dạng hoá, và ta dành Bài 5 cho nó. Bây giờ, hãy để ý rằng nếu \(\operatorname{Cov}(X,Y)\) âm, phương sai kết hợp sẽ <em>nhỏ hơn</em> tổng các phần: rủi ro có thể giảm bằng cách kết hợp các tài sản dịch chuyển ngược nhau.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Một phân phối được tóm tắt bằng kỳ vọng \(\mu = \mathbb{E}[X]\) (tâm) và phương sai \(\sigma^2\) (độ phân tán).</li>
+    <li>Kỳ vọng tuyến tính và không cần độc lập: \(\mathbb{E}[aX+bY] = a\mathbb{E}[X]+b\mathbb{E}[Y]\).</li>
+    <li>Phương sai dùng độ lệch bình phương vì độ lệch thô trung bình luôn bằng 0; \(\sigma = \sqrt{\operatorname{Var}(X)}\) là biến động.</li>
+    <li>\(\operatorname{Var}(aX) = a^2\operatorname{Var}(X)\) - đòn bẩy co giãn phương sai theo bình phương, nên nó nguy hiểm.</li>
+    <li>\(\operatorname{Var}(X+Y)\) chứa số hạng \(2\operatorname{Cov}(X,Y)\) - mầm mống của đa dạng hoá.</li>
+  </ul>
+</div>

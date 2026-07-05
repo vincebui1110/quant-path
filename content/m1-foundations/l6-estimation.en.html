@@ -1,0 +1,51 @@
+<p>Every quantity so far - means, variances, correlations - is a property of an unknown <em>true</em> distribution. In practice you never see it; you see a finite <strong>sample</strong> and must estimate. This lesson is about doing that honestly, because the most expensive mistakes in finance come from trusting an estimate more than the data can support.</p>
+
+<h2>Estimators: from sample to guess</h2>
+
+<p>Given \(n\) observations \(x_1, \dots, x_n\), the natural estimates of the mean and variance are</p>
+
+\[ \bar x = \frac{1}{n}\sum_{i=1}^{n} x_i, \qquad s^2 = \frac{1}{n-1}\sum_{i=1}^{n} (x_i - \bar x)^2. \]
+
+<p>The divisor \(n-1\) (not \(n\)) is <strong>Bessel's correction</strong>: because \(\bar x\) is itself estimated from the same data, dividing by \(n\) would systematically underestimate the variance. Using \(n-1\) makes \(s^2\) unbiased. An <strong>estimator</strong> is just a recipe applied to the sample; the number it produces is an <strong>estimate</strong>, and it comes with uncertainty.</p>
+
+<h2>The Central Limit Theorem and the standard error</h2>
+
+<p>The <strong>Central Limit Theorem</strong> (CLT) is why the normal distribution is everywhere: the sample mean of many independent draws is approximately normal, <em>whatever</em> the shape of the underlying distribution, with</p>
+
+\[ \bar x \approx \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{n}\right), \qquad \text{so}\qquad \operatorname{SE}(\bar x) = \frac{\sigma}{\sqrt{n}}. \]
+
+<p>The <strong>standard error</strong> quantifies how much your estimate of the mean would wobble across different samples. Its crucial feature is the \(\sqrt{n}\): precision improves only with the <em>square root</em> of the data.</p>
+
+<div class="callout key">
+  <span class="callout-label">The \(\sqrt{n}\) tax</span>
+  <p>To halve your uncertainty about a mean, you need <strong>four times</strong> as much data. In finance the true signal (expected return) is tiny relative to the noise (volatility), so estimating expected returns well needs enormous samples - far more than estimating volatility. This asymmetry shapes what quant strategies can and cannot rely on.</p>
+</div>
+
+<h2>Hypothesis testing: is the edge real?</h2>
+
+<p>Suppose a strategy's average daily return is \(\bar x\). Is it genuinely positive, or just noise? The <strong>t-statistic</strong> compares the estimate to its standard error:</p>
+
+\[ t = \frac{\bar x - 0}{s/\sqrt{n}}. \]
+
+<p>Under the null hypothesis "the true mean is zero," \(t\) follows (approximately) a standard distribution. A rough convention: \(|t| \gtrsim 2\) corresponds to a two-sided <strong>p-value</strong> below \(0.05\) - "significant" by standard thresholds. The p-value is the probability of seeing a result this extreme <em>if the null were true</em>; a small p-value makes pure luck an uncomfortable explanation.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - not enough evidence</span>
+  <p>You backtest a signal for 60 days and get a t-stat of 1.2. That corresponds to a two-sided p-value around 0.23 - nowhere near significance. With 60 noisy days, the mean simply cannot be told apart from zero. Deploying capital here is not "acting on an edge"; it is acting on noise dressed up as an edge. You would need either a far larger sample or a far larger effect before the t-stat cleared 2.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Where testing goes wrong: multiple comparisons</span>
+  <p>If you try 100 random signals, roughly 5 will show p &lt; 0.05 <em>by chance alone</em>. This is the multiple-testing (or data-mining) problem, and it is how most impressive-looking backtests are born. Module 8 returns to it with the deflated Sharpe ratio and honest backtesting discipline. For now: a single low p-value from a lone test means something; the best of many tests usually means nothing.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>You estimate true parameters from a finite sample; \(\bar x\) and \(s^2\) (with the \(n-1\) correction) are the standard estimators.</li>
+    <li>The CLT makes the sample mean approximately normal with standard error \(\operatorname{SE} = \sigma/\sqrt{n}\).</li>
+    <li>The \(\sqrt{n}\) means halving uncertainty needs 4× the data - and expected returns are far harder to estimate than volatility.</li>
+    <li>A t-statistic near or above 2 (p &lt; 0.05) is the rough bar for "significant"; small samples cannot clear it.</li>
+    <li>Testing many signals guarantees false positives - the best of many backtests is usually noise, not skill.</li>
+  </ul>
+</div>

@@ -1,0 +1,57 @@
+<p>Ở Bài 2 ta đã lặng lẽ dùng kết quả \(d(\ln S) = (\mu - \tfrac{1}{2}\sigma^2)dt + \sigma\,dW\) mà không chứng minh. Công cụ tạo ra nó - và mọi phép biến đổi của một quá trình ngẫu nhiên - là <strong>bổ đề Ito</strong>. Đó là quy tắc dây chuyền của giải tích ngẫu nhiên, và nó khác quy tắc dây chuyền thông thường đúng một số hạng, số hạng bị ép lên ta bởi \((dW)^2 = dt\). Thành thạo bổ đề này thì bạn có thể lấy vi phân bất kỳ hàm trơn nào của giá, đó chính là điều mà định giá quyền chọn rốt cuộc đòi hỏi.</p>
+
+<h2>Quy tắc dây chuyền thông thường, và vì sao nó hỏng</h2>
+
+<p>Trong giải tích tất định, nếu \(x(t)\) trơn và \(f\) là một hàm, thì \(df = f'(x)\,dx\). Quy tắc dây chuyền chỉ dùng số hạng Taylor bậc nhất vì \((dx)^2\) cỡ \((dt)^2\) và triệt tiêu. Nhưng một quá trình ngẫu nhiên có số gia cỡ \(\sqrt{dt}\), nên \((dS)^2\) cỡ \(dt\) - <em>không</em> đáng bỏ qua. Bỏ nó đi cho kết quả sai. Ta phải giữ số hạng bậc hai.</p>
+
+<h2>Bổ đề Ito</h2>
+
+<p>Cho \(S\) theo một quá trình Ito tổng quát \(dS = a\,dt + b\,dW\), và cho \(f(S,t)\) là hàm khả vi hai lần theo \(S\) và một lần theo \(t\). Khai triển Taylor \(f\) tới bậc hai:</p>
+
+\[ df = f_t\,dt + f_S\,dS + \tfrac{1}{2} f_{SS}\,(dS)^2 + \dots \]
+
+<p>Bây giờ thế \(dS = a\,dt + b\,dW\) và bình phương nó bằng các quy tắc nhân \((dW)^2 = dt\), \(dt\,dW = 0\), \((dt)^2 = 0\):</p>
+
+\[ (dS)^2 = a^2(dt)^2 + 2ab\,dt\,dW + b^2(dW)^2 = b^2\,dt. \]
+
+<p>Chỉ mảnh \(b^2(dW)^2 = b^2\,dt\) còn sống sót. Thế trở lại và gom các số hạng \(dt\) và \(dW\) cho <strong>bổ đề Ito</strong>:</p>
+
+\[ df = \left(f_t + a\,f_S + \tfrac{1}{2} b^2 f_{SS}\right)dt + b\,f_S\,dW. \]
+
+<div class="callout key">
+  <span class="callout-label">Số hạng duy nhất quan trọng</span>
+  <p>So với quy tắc dây chuyền ngây thơ \(df = f_t\,dt + f_S\,dS\), Ito thêm số hạng phụ \(\tfrac{1}{2} b^2 f_{SS}\,dt\). Nó đến hoàn toàn từ biến phân bậc hai \((dW)^2 = dt\). Bất cứ khi nào \(f\) phi tuyến theo \(S\) (tức \(f_{SS} \ne 0\)) và quá trình ngẫu nhiên (\(b \ne 0\)), số hạng này hiện diện. Nó là hiệu chỉnh quan trọng nhất trong toàn bộ giải tích ngẫu nhiên.</p>
+</div>
+
+<h2>Ví dụ then chốt: Ito trên \(\ln S\) dưới GBM</h2>
+
+<div class="example">
+  <span class="example-label">Ví dụ - suy dẫn d(ln S) cho chuyển động Brown hình học</span>
+  <p>Lấy \(f(S) = \ln S\) với GBM \(dS = \mu S\,dt + \sigma S\,dW\), nên \(a = \mu S\) và \(b = \sigma S\). Hàm không phụ thuộc thời gian tường minh, nên \(f_t = 0\). Các đạo hàm theo \(S\) của nó là</p>
+  \[ f_S = \frac{\partial}{\partial S}\ln S = \frac{1}{S}, \qquad f_{SS} = \frac{\partial}{\partial S}\!\left(\frac{1}{S}\right) = -\frac{1}{S^2}. \]
+  <p>Bây giờ ráp ba đóng góp drift bên trong bổ đề Ito:</p>
+  \[ f_t + a\,f_S + \tfrac{1}{2}b^2 f_{SS} = 0 + \mu S\cdot\frac{1}{S} + \tfrac{1}{2}(\sigma S)^2\!\left(-\frac{1}{S^2}\right) = \mu - \tfrac{1}{2}\sigma^2. \]
+  <p>Số hạng khuếch tán là \(b\,f_S = \sigma S \cdot \tfrac{1}{S} = \sigma\). Ghép lại:</p>
+  \[ d(\ln S) = \left(\mu - \tfrac{1}{2}\sigma^2\right)dt + \sigma\,dW. \]
+  <p>Đây đúng là phương trình ta đã giả định ở Bài 2, nay đã được <em>suy dẫn</em>. Tích phân hai vế từ \(0\) tới \(t\) cho \(\ln S_t = \ln S_0 + (\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t\), và lấy hàm mũ khôi phục nghiệm GBM \(S_t = S_0 e^{(\mu - \sigma^2/2)t + \sigma W_t}\). Số hạng \(-\tfrac{1}{2}\sigma^2\) <strong>không</strong> phải ngẫu nhiên của đại số - nó chính là số hạng Ito \(\tfrac{1}{2}b^2 f_{SS}\), âm ở đây vì \(\ln S\) lõm (\(f_{SS} < 0\)).</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Tính lõm và dấu của hiệu chỉnh</span>
+  <p>Hiệu chỉnh \(\tfrac{1}{2}b^2 f_{SS}\) thừa hưởng dấu của \(f_{SS}\). Vì \(\ln S\) lõm (cong xuống), \(f_{SS} < 0\) và hiệu chỉnh <em>trừ đi</em> khỏi drift - do đó \(-\tfrac{1}{2}\sigma^2\). Đây là bộ mặt toán học của lực cản biến động: áp một hàm lõm (log) lên một đại lượng ngẫu nhiên làm giảm kỳ vọng của nó, một biểu hiện của bất đẳng thức Jensen. Đặt sai dấu thì mọi công thức định giá phía sau đều vỡ.</p>
+</div>
+
+<h2>Vì sao điều này vận hành định giá quyền chọn</h2>
+
+<p>Giá trị một quyền chọn \(V(S,t)\) là hàm phi tuyến của giá tài sản cơ sở. Để tìm \(V\) tiến hoá thế nào, ta áp bổ đề Ito cho \(V\), tạo ra số hạng \(\tfrac{1}{2}\sigma^2 S^2 V_{SS}\). Kết hợp nó với một lập luận phòng hộ cho ra phương trình vi phân riêng Black-Scholes ở Chương 6. Không có số hạng hiệu chỉnh Ito, toàn bộ lý thuyết định giá phái sinh sẽ cho giá sai. Bổ đề này là cây cầu giữa nhiễu của Bài 1 và định giá của các chương phía trước.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Bổ đề Ito là quy tắc dây chuyền ngẫu nhiên: với \(dS = a\,dt + b\,dW\), \(df = (f_t + a f_S + \tfrac{1}{2}b^2 f_{SS})dt + b f_S\,dW\).</li>
+    <li>Số hạng phụ \(\tfrac{1}{2}b^2 f_{SS}\,dt\) đến từ \((dS)^2 = b^2(dW)^2 = b^2\,dt\) - số hạng Taylor bậc hai còn sống sót.</li>
+    <li>Áp Ito cho \(f = \ln S\) dưới GBM suy dẫn \(d(\ln S) = (\mu - \tfrac{1}{2}\sigma^2)dt + \sigma\,dW\), khôi phục nghiệm ở Bài 2.</li>
+    <li>Hiệu chỉnh mang dấu của \(f_{SS}\); \(\ln S\) lõm, nên nó âm - chính là \(-\tfrac{1}{2}\sigma^2\) của lực cản biến động.</li>
+    <li>Áp cho giá trị quyền chọn \(V(S,t)\), Ito tạo ra số hạng dẫn tới phương trình Black-Scholes (Chương 6).</li>
+  </ul>
+</div>

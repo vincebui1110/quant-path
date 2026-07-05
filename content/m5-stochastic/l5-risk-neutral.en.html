@@ -1,0 +1,62 @@
+<p>We have built the machinery - Brownian motion, GBM, Ito's lemma, SDEs. Now comes the conceptual payoff that makes derivative pricing possible: the idea that under a cleverly chosen probability measure, a derivative's price is just the <strong>discounted expected value of its payoff</strong>. Two ideas unlock this: the <strong>martingale</strong> and the <strong>risk-neutral measure</strong>. This lesson is deliberately intuition-forward; the heavy theorems are stated, not proved, and it sets up Black-Scholes in Module 6.</p>
+
+<h2>Martingales: the fair game</h2>
+
+<p>A stochastic process \(M_t\) is a <strong>martingale</strong> if its expected future value, given everything known up to now, equals its current value:</p>
+
+\[ \mathbb{E}\big[M_t \,\big|\, \mathcal{F}_s\big] = M_s \qquad \text{for all } s < t, \]
+
+<p>where \(\mathcal{F}_s\) denotes all information available at time \(s\). In plain words: the best forecast of tomorrow is today. A martingale is a <strong>fair game</strong> - it has no predictable drift up or down. Crucially, this does not mean it is calm: a martingale can be wildly volatile. It simply has no exploitable trend. Standard Brownian motion \(W_t\) is the archetypal martingale, since \(\mathbb{E}[W_t \mid \mathcal{F}_s] = W_s\).</p>
+
+<div class="callout note">
+  <span class="callout-label">Martingale vs. drift</span>
+  <p>GBM with \(\mu > 0\) is <em>not</em> a martingale - its expected value grows at \(e^{\mu t}\). But a stock that drifts is not a free lunch, because money itself earns the risk-free rate. The right question is whether the <em>discounted</em> price is a fair game. That is where the risk-neutral measure comes in.</p>
+</div>
+
+<h2>Discounting and the no-arbitrage idea</h2>
+
+<p>A dollar today is worth more than a dollar tomorrow because cash can earn the risk-free rate \(r\). To compare values across time we <strong>discount</strong>: a payoff \(X\) at time \(T\) is worth \(e^{-rT}X\) today. The foundational principle of pricing is <strong>no arbitrage</strong> - there is no strategy that turns zero money into a guaranteed positive profit. Remarkably, no-arbitrage is equivalent to the existence of a probability measure under which all discounted asset prices are martingales. This is the <strong>Fundamental Theorem of Asset Pricing</strong>.</p>
+
+<h2>The risk-neutral measure Q</h2>
+
+<p>Under the real-world measure \(P\), a stock drifts at its expected return \(\mu\), which embeds investors' risk preferences and is hard to estimate. The trick is to switch to a different, artificial probability measure \(Q\) - the <strong>risk-neutral measure</strong> - under which the discounted stock price is a martingale. Doing so replaces the drift \(\mu\) with the risk-free rate \(r\):</p>
+
+\[ \text{under } P:\quad dS = \mu S\,dt + \sigma S\,dW, \qquad\longrightarrow\qquad \text{under } Q:\quad dS = r S\,dt + \sigma S\,d\widetilde{W}. \]
+
+<p>The volatility \(\sigma\) is <em>unchanged</em>; only the drift moves from \(\mu\) to \(r\). The mechanism that makes this rigorous is <strong>Girsanov's theorem</strong>, which shows you can change the drift of a Brownian motion by reweighting probabilities, at the cost of introducing a new Brownian motion \(\widetilde{W}\) under \(Q\). We will not prove it; the intuition is what matters.</p>
+
+<div class="callout key">
+  <span class="callout-label">Girsanov, in one sentence</span>
+  <p>Girsanov's theorem lets you change the <strong>drift</strong> of a process (but never its volatility) by switching to an equivalent probability measure. Moving from \(P\) to \(Q\) swaps the real-world drift \(\mu\) for the risk-free rate \(r\), because under \(Q\) every asset must earn \(r\) on average for the market to be arbitrage-free.</p>
+</div>
+
+<h2>Why risk-neutral pricing works</h2>
+
+<p>Under \(Q\), the discounted price \(e^{-rt}S_t\) is a martingale, so its expected future discounted value equals its price today. The same holds for any derivative written on \(S\). Therefore the value today of a derivative paying \(\text{Payoff}(S_T)\) at time \(T\) is simply</p>
+
+\[ V_0 = e^{-rT}\,\mathbb{E}^{Q}\!\big[\text{Payoff}(S_T)\big]. \]
+
+<p>Read this carefully: the price is the payoff's expectation under \(Q\), discounted at the risk-free rate. The real-world drift \(\mu\) - and with it every investor's appetite for risk - has completely vanished from the formula. This is why it is called <em>risk-neutral</em>: we price as if investors did not demand extra return for risk, and the answer is nonetheless correct, because the hedging argument behind it removes the risk entirely.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - pricing a simple claim under Q</span>
+  <p>Suppose a contract pays exactly \(S_T\) at time \(T\) (a forward-like claim on the stock itself). Under \(Q\), \(S_T = S_0\,e^{(r - \sigma^2/2)T + \sigma\widetilde{W}_T}\), and by the same log-normal expectation as Lesson 2, \(\mathbb{E}^{Q}[S_T] = S_0 e^{rT}\) - note the drift is now \(r\), not \(\mu\). Discounting,</p>
+  \[ V_0 = e^{-rT}\,\mathbb{E}^{Q}[S_T] = e^{-rT}\cdot S_0 e^{rT} = S_0. \]
+  <p>The value today of receiving the stock at \(T\) is just \(S_0\) - exactly its current price, as no-arbitrage demands (ignoring dividends). The machinery reproduces the obvious answer, a reassuring sign it is set up correctly. For a genuine option the payoff is nonlinear (e.g. \(\max(S_T - K, 0)\)), and evaluating \(\mathbb{E}^Q\) of that log-normal is precisely what yields the Black-Scholes formula.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">A common misconception</span>
+  <p>The risk-neutral measure \(Q\) is not a claim that investors are actually indifferent to risk - they are not. \(Q\) is a computational device, an equivalent measure that gives correct <em>prices</em> because those prices are enforced by hedging and no-arbitrage. Do not use \(Q\) to forecast real-world probabilities or expected returns; for that you need the real measure \(P\). Confusing the two is a classic and costly error.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>A martingale satisfies \(\mathbb{E}[M_t \mid \mathcal{F}_s] = M_s\) - a fair game with no predictable drift, though it may be very volatile.</li>
+    <li>No-arbitrage is equivalent to the existence of a measure making all discounted asset prices martingales (Fundamental Theorem of Asset Pricing).</li>
+    <li>Under the risk-neutral measure \(Q\), the drift changes from \(\mu\) to the risk-free rate \(r\); volatility \(\sigma\) is unchanged (Girsanov).</li>
+    <li>A derivative's price is the discounted risk-neutral expected payoff: \(V_0 = e^{-rT}\mathbb{E}^{Q}[\text{Payoff}(S_T)]\) - the real-world drift disappears.</li>
+    <li>\(Q\) is a pricing device, not a forecast of real probabilities; applying it to a nonlinear payoff yields Black-Scholes (Module 6).</li>
+  </ul>
+</div>

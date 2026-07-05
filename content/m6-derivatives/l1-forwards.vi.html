@@ -1,0 +1,65 @@
+<p>Một <strong>phái sinh</strong> là hợp đồng có giá trị được <em>phái sinh</em> từ thứ khác - một cổ phiếu, một chỉ số, một loại tiền tệ, một hàng hoá - gọi là <strong>tài sản cơ sở</strong>. Mọi thứ trong chương này dựa trên một ý tưởng đơn giản đến mức gần như ngượng ngùng: nếu hai danh mục trả đúng cùng một thứ trong mọi trạng thái tương lai của thế giới, thì hôm nay chúng phải có cùng chi phí. Đó là <strong>nguyên lý không có kênh lợi (no-arbitrage)</strong>, và nó là động cơ đằng sau mọi mức giá ta suy ra - kỳ hạn ở đây, quyền chọn và chẵn lẻ tiếp theo, và cuối cùng là Black-Scholes.</p>
+
+<h2>Hợp đồng kỳ hạn</h2>
+
+<p><strong>Kỳ hạn (forward)</strong> là phái sinh đơn giản nhất: một thoả thuận lập hôm nay để mua tài sản cơ sở tại một <strong>giá kỳ hạn</strong> cố định \(F\) vào ngày tương lai \(T\). Không có tiền trao tay lúc ký kết; payoff lúc đáo hạn đơn giản là \(S_T - F\) cho người mua (long), với \(S_T\) là giá giao ngay chưa biết khi đó. Câu hỏi là: giá trị \(F\) nào là hợp lý, để không bên nào phải trả tiền khi tham gia?</p>
+
+<h2>Kênh lợi cost-of-carry: định giá bằng tái tạo</h2>
+
+<p>Đây là bước then chốt - ta không bao giờ dự báo \(S_T\). Thay vào đó ta xây một danh mục <em>tái tạo</em> kỳ hạn rồi định giá danh mục đó. Giả sử tài sản cơ sở không trả cổ tức và lãi suất phi rủi ro gộp liên tục là \(r\). Xét hai cách để sở hữu cổ phiếu tại thời điểm \(T\):</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Chiến lược</th><th>Hôm nay (t=0)</th><th>Lúc đáo hạn (t=T)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A. Tham gia kỳ hạn</td><td>Trả 0</td><td>Sở hữu cổ phiếu, trả \(F\)</td></tr>
+    <tr><td>B. Vay \(S\), mua cổ phiếu ngay</td><td>Trả 0 (ròng)</td><td>Sở hữu cổ phiếu, hoàn nợ \(Se^{rT}\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Cả hai chiến lược đều không tốn gì hôm nay và đều kết thúc với một cổ phiếu trong tay. Nghĩa vụ duy nhất của chiến lược B tại \(T\) là hoàn khoản vay, \(Se^{rT}\). Nếu khoản trả kỳ hạn \(F\) khác \(Se^{rT}\), bạn có thể long cái rẻ và short cái đắt để có lời phi rủi ro. Vì thế no-arbitrage ép</p>
+
+\[ F = S\,e^{rT}. \]
+
+<h2>Thêm tỷ suất cổ tức</h2>
+
+<p>Nếu tài sản cơ sở trả <strong>tỷ suất cổ tức</strong> liên tục \(q\) (cổ tức, hoặc với tiền tệ là lãi suất ngoại tệ), việc nắm cổ phiếu ngay tạo ra thu nhập mà bạn không có từ kỳ hạn. Tái tạo B rẻ đi đúng khoản carry đó, nên kỳ hạn hợp lý giảm xuống:</p>
+
+\[ F = S\,e^{(r-q)T}. \]
+
+<p>Đây là quan hệ <strong>cost-of-carry</strong>. Giá kỳ hạn là giá giao ngay gộp lãi theo carry <em>ròng</em> \(r - q\): chi phí tài trợ \(r\) đẩy nó lên, tỷ suất cổ tức \(q\) bạn bỏ lỡ kéo nó xuống. Hãy để ý cái gì vắng mặt: quan điểm của bạn về cổ phiếu, lợi suất kỳ vọng của nó, biến động của nó. Dự báo bị loại bỏ hoàn toàn - một chủ đề tái diễn trong mọi bài của chương này.</p>
+
+<div class="callout key">
+  <span class="callout-label">Nguyên lý kênh lợi</span>
+  <p>Một mức giá không phải là dự đoán về tương lai - nó là <strong>chi phí chế tạo payoff ngay hôm nay</strong>. Bất cứ khi nào một hợp đồng có thể tái tạo bằng danh mục tài sản cơ sở và tiền mặt, giá của nó bị ghim vào chi phí danh mục đó, độc lập với dự báo của bất kỳ ai. Một ý tưởng này định giá kỳ hạn, quyền chọn, và toàn bộ sổ phái sinh.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ - kỳ hạn cổ phiếu một năm</span>
+  <p>Một cổ phiếu giao dịch ở \(S = 100\). Lãi suất gộp liên tục là \(r = 5\%\), và cổ phiếu trả tỷ suất cổ tức \(q = 2\%\). Giá kỳ hạn một năm (\(T=1\)) hợp lý là</p>
+  \[ F = 100\,e^{(0.05 - 0.02)\cdot 1} = 100\,e^{0.03} \approx 100 \times 1.03045 = 103.05. \]
+  <p>Nếu thị trường niêm yết kỳ hạn này ở \(105\), bạn sẽ <strong>bán kỳ hạn</strong> ở 105 và đồng thời <strong>mua cổ phiếu</strong> bằng tiền vay (cash-and-carry). Lúc đáo hạn bạn giao cổ phiếu đang nắm, thu \(105\), hoàn khoản carry ròng \(103.05\), và bỏ túi chênh lệch \(1.95\) không rủi ro thị trường. Chính các nhà giao dịch cạnh tranh gặt khoản chênh đó giữ cho \(F\) dính chặt vào \(Se^{(r-q)T}\).</p>
+</div>
+
+<h2>Tương lai và kỳ hạn, tóm lược</h2>
+
+<p>Một hợp đồng <strong>tương lai (futures)</strong> là kỳ hạn chuẩn hoá, giao dịch trên sàn, được <strong>đánh dấu theo thị trường (marked to market)</strong> hằng ngày: lãi lỗ được thanh toán bằng tiền mặt mỗi ngày thay vì dồn hết lúc đáo hạn. Điều này loại rủi ro tín dụng đối tác nhưng tạo ra các hiệu ứng lãi suất nhỏ trên dòng tiền hằng ngày. Khi lãi suất là tất định, giá tương lai bằng giá kỳ hạn; các khác biệt sinh ra từ tương quan giữa lãi suất và tài sản cơ sở là tinh chỉnh bậc hai ta gác lại ở đây. Về trực giác định giá, hãy coi chúng như cùng một đối tượng.</p>
+
+<div class="callout note">
+  <span class="callout-label">Vì sao điều này quan trọng</span>
+  <p>Lập luận cost-of-carry là bánh xe tập đi cho mọi thứ phía trước. Cây nhị thức (Bài 3) và Black-Scholes (Bài 4) dùng logic y hệt - tái tạo payoff bằng tài sản cơ sở và một trái phiếu, rồi viện tới no-arbitrage - chỉ khác là với một phòng hộ động, tái cân bằng liên tục thay vì tĩnh.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Giá trị của phái sinh phái sinh từ tài sản cơ sở; <strong>nguyên lý no-arbitrage</strong> - payoff giống hệt phải có cùng chi phí - định giá tất cả.</li>
+    <li>Kỳ hạn được định giá bằng <strong>tái tạo</strong>: vay tiền, mua cổ phiếu, carry tới \(T\). Điều này cho \(F = S\,e^{(r-q)T}\).</li>
+    <li>Kỳ hạn là giá giao ngay gộp theo carry ròng \(r - q\); tài trợ đẩy lên, tỷ suất cổ tức kéo xuống.</li>
+    <li>Lợi suất kỳ vọng và biến động của cổ phiếu <strong>không bao giờ xuất hiện</strong> - dự báo bị loại bỏ, vì cả hai vế của kênh lợi cùng chia sẻ nó.</li>
+    <li>Tương lai là kỳ hạn đánh dấu theo thị trường hằng ngày; với lãi suất tất định giá của nó khớp với kỳ hạn.</li>
+  </ul>
+</div>

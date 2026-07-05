@@ -1,0 +1,65 @@
+<p>Ask a trader what the risk of a position is, and the first number out of their mouth is a <strong>volatility</strong>. Volatility is the single most-used risk statistic in finance, and it has a precise meaning: it is the standard deviation of returns. But a raw number like "1.5%" is meaningless until you know its <em>horizon</em> - per day, per month, per year? This lesson defines volatility, proves how it scales with time, and shows why that scaling rule is one of the most useful facts a quant knows.</p>
+
+<h2>Volatility is the standard deviation of returns</h2>
+
+<p>For a return series \(r_1, r_2, \dots, r_n\), volatility is the (sample) standard deviation, the square root of the variance:</p>
+
+\[ \sigma = \sqrt{\operatorname{Var}(r)} = \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}(r_t - \bar r)^2}. \]
+
+<p>We almost always compute this on <strong>log returns</strong>. From Module 1 you know log returns add across time, and that additivity is exactly what makes the scaling proof below work cleanly. Because mean daily returns are tiny (a few basis points) relative to daily swings, in practice \(\bar r\) is often dropped and volatility is computed as the root-mean-square of returns - a convention worth recognizing but not worrying about.</p>
+
+<div class="callout note">
+  <span class="callout-label">Variance versus volatility</span>
+  <p>Variance \(\sigma^2\) lives in units of return-squared and is the quantity that <em>adds</em>. Volatility \(\sigma\) lives in the same units as returns (percent) and is the quantity you <em>quote</em>. Every scaling headache below comes from moving between these two: the thing that adds is not the thing you report.</p>
+</div>
+
+<h2>The square-root-of-time rule</h2>
+
+<p>Here is the central result. Suppose daily log returns are independent and identically distributed (iid) with per-day variance \(\sigma_d^2\). The \(T\)-day return is the sum of \(T\) daily returns:</p>
+
+\[ r^{(T)} = r_1 + r_2 + \dots + r_T. \]
+
+<p>Take the variance of both sides. For independent variables, the variance of a sum is the sum of the variances - all the cross-covariance terms are zero because the increments are uncorrelated:</p>
+
+\[ \operatorname{Var}\!\big(r^{(T)}\big) = \sum_{t=1}^{T}\operatorname{Var}(r_t) = T\,\sigma_d^2. \]
+
+<p>So <strong>variance grows linearly with the horizon</strong>. Taking the square root of both sides gives volatility:</p>
+
+\[ \sigma^{(T)} = \sqrt{T}\;\sigma_d. \]
+
+<p>Volatility grows with the <em>square root</em> of the horizon. This is the square-root-of-time rule, and it is the reason risk grows more slowly than you might fear as you extend the horizon - but never disappears.</p>
+
+<div class="callout key">
+  <span class="callout-label">Annualizing volatility</span>
+  <p>With roughly 252 trading days in a year, daily volatility annualizes as \(\sigma_{\text{year}} = \sqrt{252}\,\sigma_d\). Since \(\sqrt{252}\approx 15.87\), a daily vol of \(1\%\) is an annual vol of about \(15.9\%\). Contrast this with the <em>mean</em>, which from Module 1 annualizes by multiplying by \(252\). Mean scales with \(T\); volatility scales with \(\sqrt{T}\). Confusing the two is a classic and expensive mistake.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example</span>
+  <p>A stock's daily log returns have standard deviation \(\sigma_d = 1.5\%\). What is its annualized volatility?</p>
+  <p>Apply the rule: \(\sigma_{\text{year}} = \sqrt{252}\times 0.015 \approx 15.87\times 0.015 \approx 0.238\), or about \(23.8\%\) per year. What is the volatility over a single week (5 trading days)? \(\sigma_{\text{week}} = \sqrt{5}\times 0.015 \approx 2.24\times 0.015 \approx 3.35\%\). Notice the weekly figure is far less than \(5\times 1.5\% = 7.5\%\): risk accumulates with the square root of time, not linearly.</p>
+</div>
+
+<h2>Why variance adds but simple returns do not</h2>
+
+<p>It is worth being explicit about why we insist on log returns and variance for this argument. The clean rule \(\operatorname{Var}(\sum r_t) = \sum \operatorname{Var}(r_t)\) requires two things: that we are <em>summing</em> the returns (true for log returns across time) and that the increments are uncorrelated (the iid assumption). Simple returns compound multiplicatively - \(1+R^{(T)} = \prod_t (1+R_t)\) - so they do not decompose into a tidy sum of variances. This is precisely why volatility work lives in log-return space.</p>
+
+<div class="callout warn">
+  <span class="callout-label">When the rule breaks</span>
+  <p>The square-root rule assumes zero autocorrelation. Real returns have near-zero autocorrelation in <em>direction</em> (good), but their <em>volatility clusters</em> - which the next lesson covers. If returns trend (positive autocorrelation), true multi-period variance exceeds \(T\sigma_d^2\) and \(\sqrt{T}\) understates risk; if they mean-revert (negative autocorrelation), \(\sqrt{T}\) overstates it. Treat \(\sqrt{T}\) scaling as a well-behaved baseline, not a law of nature.</p>
+</div>
+
+<h2>Realized versus implied volatility</h2>
+
+<p>Everything above is <strong>realized volatility</strong>: it is computed backward from historical returns, telling you how much the asset <em>did</em> move. There is a second, forward-looking kind: <strong>implied volatility</strong>, which is the volatility figure that, plugged into an option-pricing formula, reproduces the option's market price. It is the market's collective forecast of future volatility, backed out of what people will pay for optionality. We build implied volatility carefully in the Black-Scholes model of Module 6; for now, simply hold the distinction: realized looks back at what happened, implied looks forward at what the market expects.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Volatility is the standard deviation of returns, usually computed on log returns; variance is its square.</li>
+    <li>For iid returns, variance adds over time: \(\operatorname{Var}(r^{(T)}) = T\sigma_d^2\), because the variance of a sum of uncorrelated terms is the sum of the variances.</li>
+    <li>Volatility therefore scales with the square root of time: \(\sigma^{(T)} = \sqrt{T}\,\sigma_d\). Annualize daily vol by \(\sqrt{252}\approx 15.87\).</li>
+    <li>Mean returns scale with \(T\); volatility scales with \(\sqrt{T}\) - never confuse the two.</li>
+    <li>Realized volatility is measured from past returns; implied volatility is the market's forward forecast backed out of option prices (Module 6).</li>
+  </ul>
+</div>

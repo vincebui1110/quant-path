@@ -1,0 +1,75 @@
+<p>A <strong>backtest</strong> simulates a strategy on historical data: step through the past one bar at a time, generate the signal, size the positions, apply the trades, and record what the strategy <em>would</em> have earned. Done well it is the single most useful tool in quant research. Done badly it is a machine for manufacturing false confidence. This lesson is about the difference, because almost every seductive backtest is wrong for a reason that has a name.</p>
+
+<h2>How a backtest works</h2>
+
+<p>Conceptually, at each historical time \(t\) you compute a target position from information available strictly up to \(t\), then earn the next period's return on that position, net of costs:</p>
+
+\[ \text{PnL}_{t+1} = w_t \, r_{t+1} - c\,\lvert w_t - w_{t-1}\rvert, \]
+
+<p>where \(w_t\) is the position, \(r_{t+1}\) the forward return, and the second term the trading cost (Lesson 3). Accumulate the PnL series and you can compute the Sharpe ratio (Module 2), drawdowns (Module 2), and turnover. The italicised words above - <em>strictly up to \(t\)</em> - are where most backtests quietly break.</p>
+
+<h2>The big biases</h2>
+
+<div class="callout warn">
+  <span class="callout-label">Look-ahead bias</span>
+  <p>Using any information at time \(t\) that was not actually available until later. It creeps in through revised data, close prices used for open decisions, or a signal that peeks at the future. Look-ahead bias is the deadliest because it directly inflates returns and is easy to introduce by accident.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Survivorship bias</span>
+  <p>Testing only on the assets that <em>survived</em> to today. A universe of "current S&P 500 members" silently excludes every firm that went bankrupt or was delisted, so the backtest studies a population selected for success. Returns look far better than any investor could have earned in real time.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Data-snooping / overfitting</span>
+  <p>Tuning parameters, rules, and universe until the backtest looks great - which fits the strategy to the noise in <em>this</em> history rather than to any durable effect. The more knobs you turn, the more certainly you are modelling luck.</p>
+</div>
+
+<p>Two more deserve names. <strong>In-sample vs out-of-sample</strong>: any result on data used to build the strategy is contaminated; only untouched data tests it. And <strong>regime dependence</strong>: a strategy that thrived in the low-rate 2010s may be built for a world that no longer exists. History has regimes, and a backtest averages over whichever ones it happened to contain.</p>
+
+<h2>Defending yourself: splits and walk-forward</h2>
+
+<p>The standard discipline borrows from machine learning. Partition history into three disjoint pieces:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Split</th><th>Purpose</th><th>Rule</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Train</td><td>Fit and explore the strategy</td><td>Touch it as much as you like</td></tr>
+    <tr><td>Validation</td><td>Tune the few remaining choices</td><td>Touch sparingly</td></tr>
+    <tr><td>Test</td><td>Final honest estimate</td><td>Touch exactly once, ever</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Walk-forward analysis</strong> goes further and respects the arrow of time: fit on a rolling window, trade the next out-of-sample block, roll forward, repeat. The concatenated out-of-sample results mimic how the strategy would have been run live, never letting the future leak into the past. Lopez de Prado argues this is the only backtest worth trusting.</p>
+
+<div class="callout key">
+  <span class="callout-label">The parameter budget</span>
+  <p>Every free parameter is a chance to fit noise. With enough parameters you can fit <em>any</em> history perfectly and predict none of the future - the machine-learning bias-variance trade-off, here with money at stake. Prefer few parameters, economic justification for each, and stability of results as parameters vary. A strategy that only works at exactly one lookback of 37 days is fitted, not found.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example - a look-ahead trap</span>
+  <p>You build a mean-reversion strategy: each day, rank stocks by their return <em>that day</em>, then buy the biggest losers, expecting a bounce. The backtest shows a spectacular Sharpe of 4. Thrilling - and impossible.</p>
+  <p>The bug: to "buy the biggest losers of today" you must know today's full-day return, which is only known at today's close. But you are recording a position held <em>through</em> today, capturing part of the very move you sorted on. You have sorted stocks partly on the return you are about to earn - a textbook look-ahead loop.</p>
+  <p>Fix it by enforcing a strict lag: rank on returns through <em>yesterday's</em> close, trade at today's open, and earn from today's open forward. The Sharpe collapses from 4 to perhaps 0.3 - which is the honest number. The first version was not a great strategy; it was a clock that could see the future.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Callback to Module 1</span>
+  <p>Recall multiple testing from Module 1, Lesson 6: try 100 random signals and about 5 clear \(p &lt; 0.05\) by chance alone. A backtest engine that lets you try thousands of variants is a multiple-testing machine. The best backtest you find is selected for luck as much as skill - which is why Lesson 5 will deflate the Sharpe ratio for the number of trials before believing any of it.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>A backtest simulates the strategy bar by bar using only information available strictly before each trade; that word "strictly" is where most failures hide.</li>
+    <li>Look-ahead bias (peeking at the future), survivorship bias (testing only winners), and overfitting (fitting noise) are the three deadly errors.</li>
+    <li>In-sample results are contaminated; only untouched out-of-sample data - ideally via walk-forward analysis - gives an honest estimate.</li>
+    <li>Every extra parameter buys a better fit to the past and a worse forecast of the future; keep the parameter budget small.</li>
+    <li>A backtest engine is a multiple-testing machine (Module 1 l6); the best of many trials is usually luck, to be deflated in Lesson 5.</li>
+  </ul>
+</div>

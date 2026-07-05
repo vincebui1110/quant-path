@@ -1,0 +1,66 @@
+<p>Every measure so far - volatility, skewness, the Sharpe ratio - is a summary that ignores the <em>order</em> of returns. Shuffle a return series into any sequence and its mean, variance, and Sharpe are unchanged. But an investor does not live in a shuffled world; they live through the actual path, one day at a time, and the single question that keeps them awake is "how far down did it go, and for how long?" That question is answered by <strong>drawdown</strong> - the most psychologically real of all risk measures.</p>
+
+<h2>Drawdown and maximum drawdown</h2>
+
+<p>The <strong>drawdown</strong> at time \(t\) is the percentage decline from the highest cumulative value reached so far (the running peak) to the current value. If \(V_t\) is the cumulative equity of a strategy and \(M_t = \max_{s\le t} V_s\) is its running maximum, then</p>
+
+\[ \text{DD}_t = \frac{V_t - M_t}{M_t} \le 0. \]
+
+<p>Drawdown is zero at every new high-water mark and negative in between. The <strong>maximum drawdown</strong> (MDD) is the worst of these - the deepest peak-to-trough loss over the whole history:</p>
+
+\[ \text{MDD} = \min_t \text{DD}_t = \min_t \frac{V_t - M_t}{M_t}. \]
+
+<p>A maximum drawdown of \(-40\%\) means that at the worst moment, an investor who bought at the prior peak was down 40%. Crucially, recovering a 40% drawdown requires a \(+66.7\%\) gain, not \(+40\%\) - the arithmetic of losses is unforgiving, which is why deep drawdowns are so destructive.</p>
+
+<div class="callout note">
+  <span class="callout-label">Time under water</span>
+  <p>Depth is only half the pain. <strong>Time under water</strong> is how long the strategy stays below its previous peak before making a new high. A shallow drawdown that lasts three years can be more career-ending than a sharp 30% dip that recovers in two months - investors and their capital rarely have the patience to wait out a long, grinding recovery.</p>
+</div>
+
+<h2>Why the path matters: same mean and vol, different fate</h2>
+
+<p>Drawdown is <em>path-dependent</em>, and this is what makes it irreplaceable. Two strategies can share an identical mean, volatility, skewness, and Sharpe ratio, yet suffer wildly different maximum drawdowns, purely because of how their good and bad periods are ordered. If the losing months cluster together, they compound into a deep trough; if the same losing months are scattered among winners, the equity curve barely dips.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - clustering makes the drawdown</span>
+  <p>Consider six monthly returns, \(\{+5\%, +5\%, -10\%, -10\%, +5\%, +5\%\}\), and the exact same six values reordered as \(\{+5\%, -10\%, +5\%, -10\%, +5\%, +5\%\}\). Both have identical mean, volatility, and every moment-based statistic, because they are the same numbers. But the paths differ. In the first ordering, the two \(-10\%\) months hit back-to-back: starting from an equity of \(1.1025\) after two gains, the equity falls to \(1.1025\times0.9\times0.9 \approx 0.893\), a peak-to-trough drawdown of about \(-19\%\). In the second ordering the losses are separated by a \(+5\%\) recovery, so the running peak is repaired between them and the deepest drawdown is only about \(-10\%\). Same statistics, nearly double the drawdown - the ordering alone decided it.</p>
+</div>
+
+<h2>The Calmar ratio</h2>
+
+<p>Just as the Sharpe ratio divides return by volatility, the <strong>Calmar ratio</strong> divides return by the worst drawdown - reward per unit of maximum pain:</p>
+
+\[ \text{Calmar} = \frac{\text{annualized return}}{|\text{maximum drawdown}|}. \]
+
+<p>A strategy returning 12% a year with a 24% max drawdown has a Calmar of \(0.5\); one returning the same 12% but with only a 12% drawdown has a Calmar of \(1.0\) and is far more investable. Because it speaks in the language a capital allocator actually fears - worst-case loss, not abstract volatility - Calmar is a staple of the hedge-fund and managed-futures world.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Measure</th><th>What it captures</th><th>Path-dependent?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Volatility</td><td>Typical size of swings</td><td>No</td></tr>
+    <tr><td>Sharpe ratio</td><td>Reward per unit of volatility</td><td>No</td></tr>
+    <tr><td>Maximum drawdown</td><td>Worst peak-to-trough loss</td><td class="pos">Yes</td></tr>
+    <tr><td>Time under water</td><td>Longest recovery period</td><td class="pos">Yes</td></tr>
+    <tr><td>Calmar ratio</td><td>Return per unit of max drawdown</td><td class="pos">Yes</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Capital preservation is survival</span>
+  <p>Drawdown is where quantitative risk meets human psychology. A deep enough drawdown triggers redemptions, breaches risk limits, forces deleveraging at the worst possible time, and destroys the compounding that is an investor's only real edge. Two strategies with equal expected return are not equally good if one of them can put you 50% underwater for two years - you may not survive to collect the expected return. Managing the path, not just the average, is the essence of capital preservation.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Drawdown is the percentage decline from the running peak; maximum drawdown is the deepest such loss over the history.</li>
+    <li>Recovering a drawdown takes a larger percentage gain than the loss (a 40% fall needs a 66.7% rise), so depth compounds against you.</li>
+    <li>Time under water - the length of the recovery - is as punishing as the depth of the loss.</li>
+    <li>Drawdown is path-dependent: two strategies with identical mean, volatility, and Sharpe can have very different drawdowns depending on how losses cluster.</li>
+    <li>The Calmar ratio is annualized return over maximum drawdown, and capital preservation is ultimately about surviving the path, not just the average.</li>
+  </ul>
+</div>

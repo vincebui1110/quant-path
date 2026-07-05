@@ -1,0 +1,67 @@
+<p>Mọi thứ cho tới giờ mô tả cách lợi suất hành xử. Quản trị rủi ro hỏi một câu thẳng thừng hơn: <em>tôi có thể mất bao nhiêu, khả năng ra sao, và tôi có sống sót được không?</em> Câu trả lời chuẩn đầu tiên của ngành là <strong>Giá trị chịu rủi ro</strong> (VaR) - một con số duy nhất cố tóm tắt mặt tiêu cực của cả một danh mục. Nó không hoàn hảo, nhưng đó là nơi cuộc trò chuyện chuyên nghiệp về thua lỗ bắt đầu.</p>
+
+<h2>VaR thực sự nói gì</h2>
+
+<p>VaR cố định một mức tin cậy \(c\) (chẳng hạn 99%) và một chân trời \(h\) (chẳng hạn 1 ngày) rồi báo cáo khoản lỗ sẽ <em>không</em> bị vượt với xác suất \(c\). Chính thức, nếu \(L\) là khoản lỗ trong chân trời, VaR ở mức tin cậy \(c\) là ngưỡng nhỏ nhất \(\ell\) sao cho</p>
+
+\[ \mathbb{P}(L \le \ell) = c, \qquad \text{tương đương} \qquad \mathbb{P}(L > \text{VaR}) = 1 - c. \]
+
+<p>Vậy một <strong>VaR 1 ngày mức 99% bằng $1 triệu</strong> nghĩa là: vào một ngày điển hình khoản lỗ nên dưới $1 triệu, và chỉ khoảng 1 ngày trong 100 khoản lỗ mới vượt qua. VaR là một <em>phân vị</em> của phân phối lỗ, không hơn.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Điều VaR không cho bạn biết</span>
+  <p>VaR là một ngưỡng, không phải trường hợp xấu nhất. Nó im lặng về việc khoản lỗ <em>tệ đến đâu</em> vào 1% số ngày bị vượt - $1.1 triệu hay $50 triệu trông y hệt nhau dưới mắt VaR. Điểm mù đó chính là toàn bộ lý do cho Tổn thất kỳ vọng ở bài sau.</p>
+</div>
+
+<h2>Ba cách tính</h2>
+
+<p><strong>(a) VaR tham số (variance-covariance).</strong> Giả định lợi suất danh mục là chuẩn với trung bình \(\mu\) và biến động \(\sigma\) trong chân trời. Khi đó phân vị lỗ là một công thức đơn giản. Gọi \(z_{\alpha}\) là phân vị chuẩn tắc cho xác suất đuôi \(\alpha = 1-c\) (với \(z_{\alpha} > 0\) cho lỗ ở đuôi dưới). Với danh mục giá trị \(V\),</p>
+
+\[ \text{VaR}_c = -\left(\mu + z_{\alpha}\,\sigma\right)\cdot V, \qquad z_{0.01} \approx 2.33,\quad z_{0.05} \approx 1.645. \]
+
+<p>Con số nổi tiếng \(z = 2.33\) là phân vị chuẩn một phía mức 99%. Cách này nhanh và chỉ cần \(\mu\), \(\sigma\), và (với nhiều tài sản) ma trận hiệp phương sai \(\Sigma\) ở Chương 1 - nhưng nó thừa hưởng đuôi mỏng của phân phối chuẩn, nên đánh giá thấp rủi ro của các ngày cực đoan (Chương 1, Bài 4).</p>
+
+<p><strong>(b) Mô phỏng lịch sử.</strong> Không giả định phân phối nào. Lấy \(N\) ngày P&L thực gần nhất của danh mục, sắp xếp lại, và đọc phân vị thực nghiệm. VaR 99% đơn giản là khoản lỗ ở phân vị thứ 1 của mẫu lịch sử. Nó nắm bắt đuôi dày thực <em>đã xuất hiện trong cửa sổ</em> - nhưng mù với bất kỳ vụ sụp đổ nào tình cờ không nằm trong cửa sổ đó.</p>
+
+<p><strong>(c) Monte-Carlo.</strong> Mô phỏng hàng nghìn kịch bản từ một mô hình đã chọn (rút lợi suất tương quan qua thừa số Cholesky của \(\Sigma\)), định giá lại danh mục trong từng kịch bản, và lấy phân vị của phân phối lỗ mô phỏng. Cách này xử lý được quyền chọn và các khoản chi trả phi tuyến mà công thức tham số không làm được. Đó là chủ đề của Bài 3, và cũng chính là động cơ đứng sau bộ mô phỏng GBM trong Phòng thực hành (Practice Lab).</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Phương pháp</th><th>Giả định chuẩn?</th><th>Xử lý quyền chọn?</th><th>Điểm yếu chính</th></tr></thead>
+  <tbody>
+    <tr><td>Tham số</td><td>Có</td><td>Không (tuyến tính)</td><td>Đuôi mỏng, bỏ sót cực trị</td></tr>
+    <tr><td>Lịch sử</td><td>Không</td><td>Có (định giá lại đầy đủ)</td><td>Chỉ phong phú bằng cửa sổ mẫu</td></tr>
+    <tr><td>Monte-Carlo</td><td>Không (tuỳ bạn)</td><td>Có</td><td>Chi phí tính toán, rủi ro mô hình</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Co giãn VaR theo thời gian</h2>
+
+<p>Nếu lợi suất độc lập và cùng phân phối với trung bình xấp xỉ 0, biến động tăng theo căn bậc hai của chân trời (quy tắc \(\sqrt{t}\) ở Chương 2). VaR co giãn y hệt:</p>
+
+\[ \text{VaR}(h) = \text{VaR}(1)\cdot\sqrt{h}. \]
+
+<p>VaR 10 ngày bằng khoảng \(\sqrt{10} \approx 3.16\) lần VaR 1 ngày. Điều này tiện lợi - VaR rủi ro thị trường 10 ngày của Basel thường được tính theo cách này - nhưng nó mượn toàn bộ giả định của co giãn \(\sqrt{t}\) và hỏng khi lợi suất tự tương quan hoặc đuôi dày.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - VaR tham số 99%</span>
+  <p>Một danh mục $10 triệu có biến động ngày 2% và lợi suất ngày trung bình nhỏ tới mức ta lấy \(\mu \approx 0\). VaR 1 ngày mức 99% là</p>
+  \[ \text{VaR}_{0.99} = -\left(0 + 2.33 \times 0.02\right)\times \$10\text{tr} = 0.0466 \times \$10\text{tr} = \$466{.}000. \]
+  <p>Vậy vào khoảng 1 ngày trong 100 ta kỳ vọng mất hơn $466K. Để có VaR 10 ngày, co giãn theo \(\sqrt{10}\): \(466\text{K} \times 3.16 \approx \$1{.}47\text{tr}\). Lưu ý điều bị chôn ở đây - giả định chuẩn. Nếu lợi suất ngày thật có đuôi dày (chúng có), thì $466K này là một sàn <em>lạc quan</em>, và khoản lỗ 1-trong-100 thực tế nhiều khả năng tệ hơn.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Các mảnh ghép đến từ đâu</span>
+  <p>VaR tham số tái sử dụng Chương 1 (trung bình, biến động, ma trận hiệp phương sai \(\Sigma\)) và Chương 2 (co giãn biến động \(\sqrt{t}\)). VaR không phải một lý thuyết mới - nó là sự đóng gói lại phân phối lợi suất thành một con số mặt tiêu cực mà một hội đồng rủi ro có thể hành động dựa vào.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>VaR là khoản lỗ không bị vượt với xác suất \(c\) trong chân trời \(h\) - một phân vị của phân phối lỗ, ví dụ VaR 1 ngày mức 99%.</li>
+    <li>Ba phương pháp: tham số \(\text{VaR} = -(\mu + z_{\alpha}\sigma)V\) với \(z_{0.01}\approx 2.33\); lịch sử (phân vị thực nghiệm); Monte-Carlo (mô phỏng và định giá lại).</li>
+    <li>VaR co giãn theo căn bậc hai của thời gian: \(\text{VaR}(h) = \text{VaR}(1)\sqrt{h}\), thừa hưởng giả định \(\sqrt{t}\).</li>
+    <li>VaR không nói gì về các khoản lỗ <em>vượt</em> ngưỡng, và bản tham số đánh giá thấp rủi ro đuôi dày.</li>
+  </ul>
+</div>

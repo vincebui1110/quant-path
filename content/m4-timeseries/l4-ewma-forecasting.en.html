@@ -1,0 +1,51 @@
+<p>GARCH is the statistically principled way to model changing volatility, but fitting it means maximizing a likelihood over three parameters for every asset. On a trading desk with thousands of instruments updated nightly, that is a lot of machinery. In 1994 J.P. Morgan's <strong>RiskMetrics</strong> popularized a stripped-down alternative that needs no fitting at all - the exponentially weighted moving average. It is simpler, surprisingly effective, and, as we will see, a special case of GARCH hiding in plain sight.</p>
+
+<h2>From rolling window to exponential weights</h2>
+
+<p>The crudest volatility estimate is a rolling window: the variance of the last \(n\) returns, every one weighted equally at \(1/n\). It has two flaws. First, a return from \(n\) days ago counts exactly as much as yesterday's, even though it is far more stale. Second, when a single large move finally drops out of the window, the estimate lurches downward in one step - a phantom change driven by nothing that happened today. This is the notorious <strong>ghost feature</strong>.</p>
+
+<p>The <strong>exponentially weighted moving average</strong> (EWMA) fixes both by letting the weight on a past squared return decay geometrically as it recedes. The recursive form is compact:</p>
+
+\[ \sigma^2_t = (1-\lambda)\,\epsilon^2_{t-1} + \lambda\,\sigma^2_{t-1}, \qquad 0 < \lambda < 1. \]
+
+<p>Today's variance is a blend of yesterday's squared shock and yesterday's variance estimate. Unrolling it shows the exponential weighting explicitly:</p>
+
+\[ \sigma^2_t = (1-\lambda)\sum_{k=1}^{\infty}\lambda^{k-1}\,\epsilon^2_{t-k}. \]
+
+<p>The most recent shock gets weight \(1-\lambda\); the one before it \(\lambda(1-\lambda)\); and so on, decaying by a factor of \(\lambda\) each step back. Old shocks fade smoothly instead of being dropped off a cliff - no ghost feature - and the weights sum to exactly 1.</p>
+
+<div class="callout key">
+  <span class="callout-label">EWMA is GARCH with the anchor removed</span>
+  <p>Compare EWMA to GARCH(1,1), \(\sigma^2_t = \omega + \alpha\epsilon^2_{t-1} + \beta\sigma^2_{t-1}\). They are identical with \(\omega = 0\), \(\alpha = 1-\lambda\), and \(\beta = \lambda\). So \(\alpha + \beta = 1\) exactly: EWMA is an <strong>integrated GARCH</strong> with full persistence. The consequence is stark - with no constant term there is no finite long-run variance \(\omega/(1-\alpha-\beta)\) to revert to. EWMA does not mean-revert; its forecast simply holds at the current level.</p>
+</div>
+
+<h2>The RiskMetrics choice of lambda</h2>
+
+<p>The single parameter \(\lambda\) sets the memory. A high \(\lambda\) (near 1) means slow decay, a long memory, and a smooth but sluggish estimate; a low \(\lambda\) reacts fast but is jumpy. RiskMetrics found \(\lambda = 0.94\) worked well across many daily series and adopted it as a fixed convention, so no estimation is needed at all. With \(\lambda = 0.94\) the newest return gets weight \(0.06\), and it takes about 74 days for the cumulative weight to reach 99%, an effective memory of a few months.</p>
+
+<h2>Forecasting: the flat term structure</h2>
+
+<p>Because EWMA has no mean reversion, its multi-day forecast is trivial: the best forecast of variance for <em>every</em> future horizon is simply today's estimate, \(\sigma^2_{t+h} = \sigma^2_t\) for all \(h\). The forecast term structure is flat. GARCH, by contrast, forecasts a variance that glides from today's level toward the long-run \(\bar\sigma^2\) - an upward-sloping term structure when markets are calm, downward-sloping after a shock. That mean-reverting term structure is GARCH's main advantage for pricing longer-dated risk and options; EWMA's flatness is the price of its simplicity.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - one EWMA update</span>
+  <p>Use the RiskMetrics \(\lambda = 0.94\). Yesterday's volatility estimate was \(\sigma_{t-1} = 0.010\) (1.0% daily), so \(\sigma^2_{t-1} = 0.0001\). Today we observe a return shock of \(\epsilon_{t-1} = -0.025\) (a \(-2.5\%\) day), so \(\epsilon^2_{t-1} = 0.000625\). The update:</p>
+  \[ \sigma^2_t = (1-0.94)(0.000625) + 0.94(0.0001) = 0.0000375 + 0.000094 = 0.0001315. \]
+  <p>So \(\sigma_t = \sqrt{0.0001315} \approx 0.01147\), about 1.15% - the \(-2.5\%\) shock lifted the forecast from 1.0% to 1.15%. Note how little a single day moves it: 94% of the estimate is still carried by history. Tomorrow, absent a new shock, the term structure stays flat at 1.15% until fresh data arrives - EWMA never drifts back toward a long-run level the way GARCH would. (Coincidentally this lands near the GARCH answer from Lesson 3 on a similar shock; the two agree in the short run and diverge only in their multi-step forecasts.)</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">When to reach for which</span>
+  <p>EWMA is the pragmatic default for fast, robust, parameter-free volatility tracking across huge universes - which is why RiskMetrics built a global risk system on it. Full GARCH earns its extra cost when the mean-reverting term structure matters: forecasting volatility several days out, pricing options, or stress-testing how fast a spike should fade (Module 7). Both are far better than assuming the constant volatility of a naive model.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li><strong>EWMA</strong>: \(\sigma^2_t = (1-\lambda)\epsilon^2_{t-1} + \lambda\sigma^2_{t-1}\) weights recent squared returns more, with weights decaying geometrically by \(\lambda\).</li>
+    <li>It is a restricted GARCH(1,1) with \(\omega=0\), \(\alpha=1-\lambda\), \(\beta=\lambda\), so \(\alpha+\beta=1\) - <strong>no mean reversion</strong> and a flat forecast term structure.</li>
+    <li>RiskMetrics fixes \(\lambda \approx 0.94\) for daily data, so EWMA needs no fitting - its main practical appeal.</li>
+    <li>Versus an equal-weighted rolling window, EWMA reacts faster and avoids the <strong>ghost feature</strong> of a shock abruptly leaving the window.</li>
+    <li>Use EWMA for fast broad tracking; use GARCH when the mean-reverting term structure matters (multi-horizon forecasts, option pricing).</li>
+  </ul>
+</div>

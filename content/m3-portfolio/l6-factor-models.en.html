@@ -1,0 +1,75 @@
+<p>The CAPM is beautiful, and it is not quite true. Decades of data show that a single market factor leaves too much unexplained - persistent alphas that are really compensation for risks the CAPM never named. This closing lesson tells the story of what came next: Arbitrage Pricing Theory, the Fama-French factors, and the modern view that expected returns are paid for exposure to <em>several</em> systematic risks, not just one.</p>
+
+<h2>Where the CAPM breaks down</h2>
+
+<p>Empirically, sorting stocks by simple characteristics produces return differences the CAPM cannot account for. Two of the most durable:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Anomaly</th><th>Observation</th><th>CAPM's problem</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Size</td><td>Small-cap stocks have historically outreturned large-caps by more than their betas predict</td><td>Beta alone does not explain the gap</td></tr>
+    <tr><td>Value</td><td>High book-to-market (cheap) stocks beat low book-to-market (glamour) stocks</td><td>Positive alpha where CAPM says zero</td></tr>
+    <tr><td>Momentum</td><td>Recent winners keep winning over 3-12 months</td><td>Unexplained by market risk</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The CAPM predicts every one of these alphas should be zero. They are not, and they persist across decades and countries. Either investors are systematically irrational, or beta is not the whole story of systematic risk. The factor-model program takes the second view.</p>
+
+<h2>Arbitrage Pricing Theory: pricing without the market portfolio</h2>
+
+<p>Stephen Ross's <strong>Arbitrage Pricing Theory</strong> (APT, 1976) offers a more flexible foundation. Suppose returns are driven by several common factors \(F_1,\dots,F_k\):</p>
+
+\[ R_i = \mathbb{E}[R_i] + \beta_{i1}F_1 + \cdots + \beta_{ik}F_k + \varepsilon_i, \]
+
+<p>where each \(\beta_{ik}\) is the asset's loading on factor \(k\) and \(\varepsilon_i\) is diversifiable idiosyncratic noise. APT then argues from <strong>no-arbitrage</strong>: if a well-diversified portfolio had zero exposure to every factor but still earned a nonzero expected excess return, traders could build a riskless money-machine and would arbitrage the mispricing away. Ruling that out forces expected returns to be a linear combination of factor exposures:</p>
+
+\[ \mathbb{E}[R_i] - r_f = \beta_{i1}\lambda_1 + \cdots + \beta_{ik}\lambda_k, \]
+
+<p>where each \(\lambda_k\) is the risk premium for factor \(k\). The CAPM is just the special case with one factor - the market.</p>
+
+<div class="callout key">
+  <span class="callout-label">APT vs CAPM</span>
+  <p>The CAPM derives one factor from an equilibrium where everyone optimizes and holds the market. APT allows many factors and needs only that arbitrage opportunities do not persist - a far weaker, more robust assumption. It does not tell you <em>what</em> the factors are; that is an empirical question, which Fama and French answered.</p>
+</div>
+
+<h2>The Fama-French three-factor model</h2>
+
+<p>Eugene Fama and Kenneth French (1993) made the factors concrete. They added two to the market factor, each built as a long-short portfolio:</p>
+
+<ul>
+  <li><strong>SMB</strong> ("small minus big"): the return of small-cap stocks minus large-cap stocks - the <em>size</em> premium.</li>
+  <li><strong>HML</strong> ("high minus low"): the return of high book-to-market (value) stocks minus low book-to-market (growth) stocks - the <em>value</em> premium.</li>
+</ul>
+
+<p>The model regresses an asset's excess return on all three:</p>
+
+\[ \mathbb{E}[R_i] - r_f = \beta_i^{\text{mkt}}(\mathbb{E}[R_m]-r_f) + \beta_i^{\text{smb}}\,\text{SMB} + \beta_i^{\text{hml}}\,\text{HML}. \]
+
+<p>Adding size and value dramatically shrinks the unexplained alphas that plagued the CAPM. A fourth factor, <strong>momentum</strong> (Carhart, 1997), and later Fama-French's profitability and investment factors, extended the model further. Each factor is interpreted as a distinct systematic risk earning its own premium.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - decomposing a fund's return</span>
+  <p>A small-cap value fund earns 8% above the risk-free rate, and a naive CAPM fit with market beta 0.9 and a 6% market premium explains only \(0.9\times6\% = 5.4\%\), leaving an apparent alpha of 2.6%. Now add the other factors: the fund loads \(\beta^{\text{smb}}=0.6\) on a 2% size premium (+1.2%) and \(\beta^{\text{hml}}=0.5\) on a 3% value premium (+1.5%). The three-factor model explains \(5.4+1.2+1.5 = 8.1\%\) - essentially the whole return. What looked like manager "alpha" under the CAPM is really just paid-for exposure to the size and value factors, a sobering lesson for anyone buying a fund on its raw track record.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Factor investing today</span>
+  <p>Modern <strong>factor investing</strong> (or "smart beta") turns this theory into products: funds that deliberately tilt toward value, size, momentum, quality, or low-volatility to harvest the corresponding premia cheaply and systematically. Whether each premium is genuine compensation for risk, a behavioral mistake that persists, or a statistical artifact of data-mining remains actively debated - a fitting echo of Module 1's warning about being fooled by too little data.</p>
+</div>
+
+<p>That closes Module 3. You began with diversification cancelling idiosyncratic risk, built the efficient frontier, added a risk-free asset to reach the CML and the tangency portfolio, let equilibrium turn that portfolio into the market and give the CAPM, and finally generalized to a world of many priced risks. The through-line never changed: <strong>only systematic risk is rewarded</strong> - the models only argue about how many kinds there are.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>The CAPM fails empirically: size, value, and momentum produce returns a single market factor cannot explain.</li>
+    <li><strong>APT</strong> (Ross, 1976) prices assets as a linear combination of exposures to several systematic factors, justified by no-arbitrage rather than by everyone holding the market.</li>
+    <li>The <strong>Fama-French three-factor model</strong> adds <strong>SMB</strong> (size) and <strong>HML</strong> (value) to the market factor; momentum and others extend it.</li>
+    <li>Each factor is a distinct systematic risk premium; much apparent "alpha" is really factor exposure in disguise.</li>
+    <li><strong>Factor investing</strong> productizes these premia, though their true source (risk, behavior, or data-mining) is still debated.</li>
+  </ul>
+</div>

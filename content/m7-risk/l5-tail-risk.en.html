@@ -1,0 +1,53 @@
+<p>Every method in this module - parametric VaR, historical simulation, Monte-Carlo, backtesting - rests on a model of how returns behave. This final lesson is about where those models fail, and it fails in one specific place: the tail. The rare, extreme loss is both the hardest thing to measure and the only thing that can actually ruin you. Understanding that asymmetry is the difference between a risk manager and a spreadsheet.</p>
+
+<h2>Why normal-based risk underestimates tails</h2>
+
+<p>Module 1, Lesson 4 showed that real returns are <strong>fat-tailed</strong>: extreme moves happen far more often than a normal distribution predicts, with excess kurtosis routinely 5-10 for daily equities. A normal-based VaR inherits that flaw exactly where it hurts. Recall that a normal model treats a \(-5\sigma\) day as a once-in-14,000-years event - yet markets deliver them every few years. Any risk number built on \(z_{\alpha}\) and a normal \(\sigma\) is therefore <em>optimistic in the tail</em>, and the tail is the whole point.</p>
+
+<div class="callout warn">
+  <span class="callout-label">The core failure</span>
+  <p>Assuming normality does not make the tail small - it makes you <em>blind</em> to how large it is. The probability mass is really out there; the model just refuses to see it. Every major blow-up in the reading below has this same fingerprint.</p>
+</div>
+
+<h2>Extreme value theory: model the tail directly</h2>
+
+<p>The insight of <strong>extreme value theory</strong> (EVT) is to stop forcing one distribution onto the whole return series and instead fit <em>only the tail</em>, on its own terms. The <strong>peaks-over-threshold</strong> approach picks a high threshold \(u\) and studies only the exceedances \(L - u\) for losses beyond it. A deep result (the Pickands-Balkema-de Haan theorem) says those exceedances converge to a <strong>Generalized Pareto Distribution</strong> (GPD):</p>
+
+\[ G_{\xi,\beta}(y) = 1 - \left(1 + \frac{\xi\,y}{\beta}\right)^{-1/\xi}, \qquad y = L - u > 0. \]
+
+<p>The <strong>shape parameter</strong> \(\xi\) governs tail heaviness: \(\xi > 0\) is a genuine fat (power-law) tail, and the larger it is, the heavier the tail. Fitting the GPD to the exceedances gives VaR and ES estimates for the extreme quantiles that a normal would badly understate - because the fit is not diluted by thousands of ordinary days.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - why EVT changes the answer</span>
+  <p>Suppose daily losses truly follow a fat-tailed law with \(\xi \approx 0.3\). Fit a normal instead and the 99.9% VaR might read, say, \(3.1\sigma\). Fit the GPD to the tail exceedances and the same 99.9% quantile can come out materially higher - often 1.5 to 2 times the normal figure - because the power-law tail decays far more slowly than the normal's exponential-squared decay. The bulk of the data looks identical under both fits; only the extreme quantile, the one you actually hold capital against, diverges. That divergence is the difference between surviving a crisis and not.</p>
+</div>
+
+<h2>When correlations go to one and liquidity vanishes</h2>
+
+<p>Tail risk is not only about a single asset's fat tail. In a crisis, the <em>dependence</em> structure breaks too. The covariance matrix \(\Sigma\) estimated in calm markets (Module 1) understates how assets move together under stress: in a panic, cross-asset correlations spike toward \(+1\) as everything is sold at once for cash. The diversification that a portfolio was counting on evaporates <em>exactly</em> when it is needed most.</p>
+
+<p><strong>Liquidity risk</strong> compounds this. In the calm, you assume you can exit at the quoted price. In a crash, bid-ask spreads blow out, depth disappears, and forced selling into a falling market realizes losses far worse than any VaR computed on mid prices. Correlation breakdown and liquidity evaporation are the two mechanisms that turn a bad day into a catastrophe.</p>
+
+<div class="callout history">
+  <span class="callout-label">Two lessons written in losses</span>
+  <p><strong>LTCM (1998)</strong>: a fund run by Nobel laureates, leveraged on convergence trades whose correlations were estimated in calm markets. When Russia defaulted, those correlations went to 1, the diversification vanished, liquidity dried up, and a "6-sigma" event on their models nearly took down the financial system. <strong>2008</strong>: models assumed mortgage defaults were weakly correlated across regions; in the crash they correlated near 1, and instruments rated safe by Gaussian-copula models collapsed together. Both were failures of the model's tail and dependence assumptions, not merely bad luck.</p>
+</div>
+
+<h2>Model risk and the humility theme</h2>
+
+<p>This returns us to the very first idea of the course (Module 1, Lesson 1): <em>all models are wrong, but some are useful</em>. A VaR of $2M is not a fact about the world; it is the output of assumptions - the chosen distribution, the estimated \(\Sigma\), the sample window - any of which can be wrong precisely when it matters. <strong>Model risk</strong> is the risk that your risk model is itself mistaken, and no amount of decimal places removes it.</p>
+
+<div class="callout key">
+  <span class="callout-label">The professional's stance</span>
+  <p>Use the numbers, but hold them loosely. Treat VaR and ES as one input among several - alongside stress tests, EVT tail estimates, liquidity assessment, and hard limits on leverage. The manager who survives is not the one with the most precise model, but the one who never forgets the model can be wrong in the tail.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Normal-based risk underestimates the tail because real returns are fat-tailed (Module 1, Lesson 4) - the tail is exactly where capital is at stake.</li>
+    <li>Extreme value theory models the tail directly: fit a Generalized Pareto Distribution to exceedances over a threshold instead of one distribution for the whole series.</li>
+    <li>In crises, correlations spike toward 1 and liquidity vanishes, so diversification fails precisely when needed - the LTCM (1998) and 2008 lessons.</li>
+    <li>Model risk is unavoidable; the humility theme from Module 1 is the real risk-management skill - use VaR and ES as inputs, not oracles.</li>
+  </ul>
+</div>

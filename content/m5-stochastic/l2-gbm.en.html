@@ -1,0 +1,65 @@
+<p>Brownian motion is pure noise centered at zero - but stock prices are positive, they trend, and their shocks scale with the price level. <strong>Geometric Brownian motion (GBM)</strong> is the model that takes raw Brownian noise and turns it into a realistic price process. It is the assumption behind the Black-Scholes formula (Module 6) and the process simulated in the Practice Lab GBM simulator. This lesson builds it, solves it, and confronts the one term that trips everyone up: the Ito correction \(-\tfrac{1}{2}\sigma^2\).</p>
+
+<h2>The stochastic differential equation</h2>
+
+<p>GBM is defined by the SDE</p>
+
+\[ dS = \mu S\, dt + \sigma S\, dW, \]
+
+<p>where \(S = S_t\) is the price, \(\mu\) is the <strong>drift</strong> (expected growth rate), \(\sigma\) is the <strong>volatility</strong>, and \(dW\) is a Brownian increment. Read it as: over the next instant, the price changes by a deterministic piece \(\mu S\,dt\) plus a random piece \(\sigma S\,dW\).</p>
+
+<h2>Why multiply by \(S\)?</h2>
+
+<p>The crucial modelling choice is that both terms are proportional to \(S\). Divide through by the price:</p>
+
+\[ \frac{dS}{S} = \mu\, dt + \sigma\, dW. \]
+
+<p>The left side is the <em>instantaneous return</em>, and the equation says returns - not price levels - have constant drift \(\mu\) and constant volatility \(\sigma\). This matches reality: a \$1 move means a lot to a \$5 stock and nothing to a \$5000 one, but a 2% move means the same to both. Because a proportional shock can never push \(S\) through zero, GBM also guarantees the price stays positive - reconnecting to the log-normal prices of Module 1, Lesson 4.</p>
+
+<div class="callout note">
+  <span class="callout-label">Levels vs returns</span>
+  <p>If we had written \(dS = \mu\,dt + \sigma\,dW\) (no \(S\) multiplier), shocks would be absolute dollar amounts independent of price, and \(S\) could go negative - arithmetic Brownian motion, useful for spreads and rates but wrong for equity prices. The \(S\) in front is what makes it a <em>return</em> model.</p>
+</div>
+
+<h2>Solving the SDE</h2>
+
+<p>We cannot integrate \(dS = \mu S\,dt + \sigma S\,dW\) with ordinary calculus, because \(S\) contains a Brownian term. The trick is to work with \(\ln S\), whose dynamics we derive properly with Ito's lemma in Lesson 3. The result of that derivation is</p>
+
+\[ d(\ln S) = \left(\mu - \tfrac{1}{2}\sigma^2\right)dt + \sigma\, dW. \]
+
+<p>Now the right side has constant coefficients, so it integrates directly from \(0\) to \(t\): \(\ln S_t - \ln S_0 = (\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t\). Exponentiating gives the closed-form solution of GBM:</p>
+
+\[ S_t = S_0 \exp\!\left(\left(\mu - \tfrac{1}{2}\sigma^2\right)t + \sigma W_t\right). \]
+
+<p>Since \(W_t \sim \mathcal{N}(0, t)\), the exponent is normal, so \(S_t\) is <strong>log-normal</strong> - exactly the distribution promised for prices in Module 1. The model is internally consistent: assume proportional Gaussian shocks and you get log-normal prices.</p>
+
+<h2>The Ito correction: why the median lags the mean</h2>
+
+<p>That \(-\tfrac{1}{2}\sigma^2\) inside the exponent is the <strong>Ito correction</strong>, and it is not a typo. It says the typical (median) growth rate of the log price is \(\mu - \tfrac{1}{2}\sigma^2\), which is <em>less</em> than the drift \(\mu\). The gap is <strong>volatility drag</strong>: the more a price bounces around, the more its compounded, geometric growth falls short of its arithmetic drift. Yet - and this is the subtle part - the <em>expected</em> price still grows at exactly \(\mu\).</p>
+
+<div class="example">
+  <span class="example-label">Worked example - E[S_t] = S_0 e^{μt}</span>
+  <p>The exponent \(Y = (\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t\) is normal with mean \(m = (\mu - \tfrac{1}{2}\sigma^2)t\) and variance \(s^2 = \sigma^2 t\). For any normal \(Y\), the log-normal expectation formula gives \(\mathbb{E}[e^{Y}] = e^{\,m + s^2/2}\). Substituting,</p>
+  \[ \mathbb{E}[S_t] = S_0\, e^{\,m + s^2/2} = S_0\, \exp\!\left(\left(\mu - \tfrac{1}{2}\sigma^2\right)t + \tfrac{1}{2}\sigma^2 t\right) = S_0\, e^{\mu t}. \]
+  <p>The \(+\tfrac{1}{2}\sigma^2 t\) from the variance of the log-normal exactly cancels the \(-\tfrac{1}{2}\sigma^2 t\) from the Ito correction. So the <strong>mean</strong> price grows at \(\mu\), while the <strong>median</strong> price, \(S_0 e^{(\mu - \sigma^2/2)t}\), grows slower. The mean is dragged up by rare very large outcomes in the right tail of the log-normal, even though the typical path grows at the lower rate.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Mean vs median, in one line</span>
+  <p>\(\mathbb{E}[S_t] = S_0 e^{\mu t}\) (mean) but \(\operatorname{median}(S_t) = S_0 e^{(\mu - \sigma^2/2)t}\). Higher volatility widens the gap. This is why a fund can have a positive average return yet a typical investor still underperforms it - volatility drag is the difference between arithmetic and geometric growth.</p>
+</div>
+
+<h2>Try it in the Practice Lab</h2>
+
+<p>The <strong>Practice Lab GBM simulator</strong> lets you set \(S_0\), \(\mu\), \(\sigma\), and \(T\) and watch simulated paths. Turn \(\sigma\) up and you will see the cloud of paths fan out and the median path visibly fall below the average - the Ito correction made visible. Set \(\sigma = 0\) and every path collapses onto the smooth curve \(S_0 e^{\mu t}\), where mean and median coincide.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>GBM: \(dS = \mu S\,dt + \sigma S\,dW\); dividing by \(S\) shows returns (not levels) carry constant drift and volatility.</li>
+    <li>The \(S\) multiplier makes shocks proportional to price and keeps \(S > 0\), giving log-normal prices (Module 1).</li>
+    <li>Solution: \(S_t = S_0 \exp((\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t)\); the \(-\tfrac{1}{2}\sigma^2\) is the Ito correction.</li>
+    <li>\(\mathbb{E}[S_t] = S_0 e^{\mu t}\) (mean) but the median is \(S_0 e^{(\mu-\sigma^2/2)t}\) - volatility drag separates them.</li>
+    <li>The Practice Lab GBM simulator makes the mean-median gap visible as you raise \(\sigma\).</li>
+  </ul>
+</div>

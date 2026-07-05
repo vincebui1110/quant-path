@@ -1,0 +1,59 @@
+<p>A strategy that returned 30% last year is not obviously better than one that returned 15%. The 30% might have come from double the risk, or from a lucky bet that could just as easily have lost 30%. To compare investments honestly you must divide reward by risk. The family of <strong>risk-adjusted performance ratios</strong> does exactly that, and the Sharpe ratio is the one every practitioner quotes. This lesson defines it, annualizes it, extends it to Sortino and the information ratio, and catalogues the ways it can lie to you.</p>
+
+<h2>The Sharpe ratio</h2>
+
+<p>William Sharpe's ratio is excess return per unit of volatility. Let \(E[R]\) be a strategy's expected return, \(r_f\) the risk-free rate, and \(\sigma\) the volatility of its returns:</p>
+
+\[ S = \frac{\mathbb{E}[R] - r_f}{\sigma}. \]
+
+<p>The numerator is the <strong>excess return</strong> - what you earn above simply parking cash at the risk-free rate. The denominator is the volatility you endured to earn it. A Sharpe of \(1.0\) means one unit of excess return for each unit of risk; that is a respectable long-run number for a diversified strategy. Above \(2\) is excellent and rare; sustained figures above \(3\) invite scrutiny for hidden risks or data problems. The whole point is that Sharpe is <em>scale-free</em>: lever a strategy up or down and, ignoring financing costs, its Sharpe is unchanged - so it compares the quality of the engine, not the size of the bet.</p>
+
+<h2>Annualizing the Sharpe ratio</h2>
+
+<p>Sharpe ratios are quoted per year, but usually estimated from higher-frequency data. Under the iid assumption, the numerator (a mean) scales with \(T\) and the denominator (a volatility) scales with \(\sqrt{T}\), so the ratio scales with their quotient:</p>
+
+\[ S_{\text{ann}} = \frac{T\,(\text{mean per period})}{\sqrt{T}\,(\text{vol per period})} = \sqrt{T}\;S_{\text{period}}. \]
+
+<p>So a daily Sharpe annualizes by multiplying by \(\sqrt{252}\approx 15.87\). This is the same square-root-of-time engine as the volatility lesson, applied to a ratio.</p>
+
+<div class="callout key">
+  <span class="callout-label">The scaling assumes independence</span>
+  <p>The \(\sqrt{T}\) annualization holds only if returns are uncorrelated over time. If a strategy's returns are positively autocorrelated (common in illiquid or trend-following books, and anything marked to smoothed prices), true multi-period volatility is higher than \(\sqrt{T}\) implies, and naive annualization <em>overstates</em> the Sharpe. Slow strategies with autocorrelated P&L routinely report flattering Sharpes for exactly this reason.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example - computing a Sharpe</span>
+  <p>A strategy earns a mean daily return of \(0.05\%\) with daily volatility of \(0.80\%\). The risk-free rate is negligible at the daily scale, so the daily Sharpe is \(0.0005 / 0.008 = 0.0625\). Annualize: \(S_{\text{ann}} = \sqrt{252}\times 0.0625 \approx 15.87\times 0.0625 \approx 0.99\), just under \(1.0\). Now suppose a second strategy earns a mean of \(0.10\%\) daily but with \(2.0\%\) daily volatility. Its daily Sharpe is \(0.001/0.02 = 0.05\), annualizing to \(\approx 0.79\). The second strategy earns twice the raw return yet is the <em>worse</em> investment on a risk-adjusted basis - precisely the judgment raw returns cannot make.</p>
+</div>
+
+<h2>Sortino: penalizing only the downside</h2>
+
+<p>The Sharpe ratio's denominator punishes upside volatility as harshly as downside volatility, which is unfair to strategies whose swings are mostly favorable. The <strong>Sortino ratio</strong> keeps the same excess-return numerator but replaces total volatility with the <em>downside deviation</em> \(\sigma_d\) from the previous lesson:</p>
+
+\[ \text{Sortino} = \frac{\mathbb{E}[R] - \tau}{\sigma_{\text{down}}}, \qquad \sigma_{\text{down}} = \sqrt{\mathbb{E}\big[\min(R-\tau,0)^2\big]}. \]
+
+<p>Because it counts only harmful volatility, Sortino rewards positively skewed, convex payoffs that a plain Sharpe would unfairly downgrade, and it is the fairer yardstick whenever the return distribution is asymmetric.</p>
+
+<h2>The information ratio</h2>
+
+<p>Active managers are judged not against cash but against a <strong>benchmark</strong>. The <strong>information ratio</strong> (IR) replaces excess-over-cash with excess-over-benchmark (the <em>active return</em>) and volatility with the volatility of that active return (the <em>tracking error</em>):</p>
+
+\[ \text{IR} = \frac{\mathbb{E}[R_p - R_b]}{\sigma(R_p - R_b)} = \frac{\text{active return}}{\text{tracking error}}. \]
+
+<p>It answers the question a fund's investors actually ask: per unit of deviation from the benchmark, how much extra return did the manager add? An IR of \(0.5\) is good; above \(1.0\) is excellent and hard to sustain.</p>
+
+<div class="callout warn">
+  <span class="callout-label">How Sharpe lies</span>
+  <p>The Sharpe ratio has real pitfalls. (1) It <em>assumes returns are adequately described by mean and variance</em>, so it is blind to the negative skew and fat tails of the last two lessons - a strategy selling deep out-of-the-money options can post a gorgeous Sharpe right up until it blows up. (2) It can be <em>gamed</em>: smoothing marks, selling tail risk, or choosing the measurement window can all inflate it. (3) It is a <em>noisy estimate</em> - like any statistic built on a sample mean, its standard error is large, so small differences in reported Sharpe between managers are often not statistically real (recall the estimation lesson of Module 1). Always read a Sharpe alongside skew, kurtosis, and drawdown.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>The Sharpe ratio is excess return over volatility, \(S = (\mathbb{E}[R]-r_f)/\sigma\); it is scale-free and compares reward per unit of risk.</li>
+    <li>Under iid returns the Sharpe annualizes by \(\sqrt{T}\) (e.g. \(\sqrt{252}\) for daily data) - but autocorrelation breaks this and flatters slow strategies.</li>
+    <li>The Sortino ratio divides excess return by downside deviation, so it does not penalize upside volatility.</li>
+    <li>The information ratio is active return over tracking error - the benchmark-relative cousin of Sharpe.</li>
+    <li>Sharpe assumes normality, can be gamed, and is estimated with large error; never read it without skew, kurtosis, and drawdown.</li>
+  </ul>
+</div>

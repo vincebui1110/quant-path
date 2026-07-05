@@ -1,0 +1,57 @@
+<p>Cho tới giờ mọi danh mục đều được xây từ tài sản rủi ro, và những cái tốt nhất vạch ra một biên cong. Giờ ta thêm một thành phần nữa - một <strong>tài sản phi rủi ro</strong> như tín phiếu Kho bạc - và điều đáng chú ý xảy ra: biên cong bị thay bằng một đường thẳng duy nhất lấn át nó ở mọi nơi. Đường đó là Đường thị trường vốn, và nó tổ chức lại toàn bộ bài toán quanh một danh mục đặc biệt.</p>
+
+<h2>Trộn tài sản phi rủi ro với một danh mục rủi ro</h2>
+
+<p>Cho tài sản phi rủi ro kiếm một lợi suất chắc chắn \(r_f\) với biến động bằng 0. Kết hợp một tỷ lệ \(y\) tài sản của bạn vào một danh mục rủi ro \(P\) nào đó (với lợi suất \(\mu_P\), biến động \(\sigma_P\)) và \(1-y\) vào tài sản phi rủi ro. Vì chân phi rủi ro không có phương sai và không hiệp phương sai với bất cứ gì, đại số thu gọn tuyệt đẹp:</p>
+
+\[ \mathbb{E}[R_c] = r_f + y(\mu_P - r_f), \qquad \sigma_c = y\,\sigma_P. \]
+
+<p>Cả lợi suất kỳ vọng lẫn biến động giờ đều <em>tuyến tính</em> theo \(y\). Khử \(y = \sigma_c/\sigma_P\) và thế vào:</p>
+
+\[ \mathbb{E}[R_c] = r_f + \underbrace{\frac{\mu_P - r_f}{\sigma_P}}_{\text{tỷ số Sharpe của }P}\ \sigma_c. \]
+
+<p>Đây là một đường thẳng bắt đầu ở \(r_f\) trên trục lợi suất, với độ dốc bằng <strong>tỷ số Sharpe</strong> của danh mục rủi ro \(P\). Mỗi danh mục rủi ro bạn có thể chọn cho một đường riêng ra từ \(r_f\), và đường càng dốc càng tốt - nhiều lợi suất kỳ vọng hơn trên mỗi đơn vị rủi ro.</p>
+
+<h2>Danh mục tiếp tuyến</h2>
+
+<p>Nên kết hợp danh mục rủi ro nào với tài sản phi rủi ro? Cái có đường dốc nhất - nghĩa là cái có <strong>tỷ số Sharpe cao nhất</strong>. Về hình học, xoay một đường tại \(r_f\) và quay nó lên tới khi nó vừa chạm biên hiệu quả. Điểm tiếp xúc duy nhất đó là <strong>danh mục tiếp tuyến</strong> \(T\).</p>
+
+<div class="callout key">
+  <span class="callout-label">Vì sao tiếp tuyến thắng</span>
+  <p>Bất kỳ đường nào từ \(r_f\) qua một danh mục biên <em>không phải</em> điểm tiếp tuyến hoặc cắt xuyên vùng khả thi (nên tồn tại đường dốc hơn) hoặc nằm dưới nó. Đường tiếp tuyến là đường dốc nhất từ \(r_f\) mà vẫn chạm tập đạt được - nên danh mục tiếp tuyến có tỷ số Sharpe lớn nhất đạt được. Không danh mục rủi ro nào tốt hơn trên mỗi đơn vị rủi ro.</p>
+</div>
+
+<h2>Đường thị trường vốn</h2>
+
+<p>Dùng danh mục tiếp tuyến trong đường ở trên cho <strong>Đường thị trường vốn</strong> (CML):</p>
+
+\[ \mathbb{E}[R_c] = r_f + \frac{\mu_T - r_f}{\sigma_T}\,\sigma_c = r_f + \text{Sharpe}_T\cdot\sigma_c. \]
+
+<p>CML là biên hiệu quả mới một khi tồn tại tài sản phi rủi ro. Nó nằm hoàn toàn trên biên cong cũ (chỉ chạm nó tại \(T\)), nên mọi nhà đầu tư có thể làm tốt hơn hẳn bằng cách giữ một hỗn hợp tài sản phi rủi ro và \(T\) so với giữ bất kỳ danh mục thuần rủi ro nào - trừ đúng một điểm nơi chúng trùng nhau.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - cho vay và đi vay trên CML</span>
+  <p>Giả sử \(r_f = 3\%\), và danh mục tiếp tuyến có \(\mu_T = 11\%\) với \(\sigma_T = 16\%\), nên \(\text{Sharpe}_T = (0.11-0.03)/0.16 = 0.5\). Nhà đầu tư thận trọng bỏ \(y=0.5\) vào \(T\) và một nửa vào tín phiếu: \(\mathbb{E}[R]=0.03+0.5(0.08)=7\%\), \(\sigma = 0.5\times16\% = 8\%\). Nhà đầu tư quyết liệt <em>vay</em> ở \(r_f\) để đầu tư \(y=1.5\): \(\mathbb{E}[R]=0.03+1.5(0.08)=15\%\), \(\sigma=1.5\times16\%=24\%\). Cả hai nằm trên cùng CML - cùng tỷ số Sharpe 0.5 - chỉ ở điểm khác nhau. Đòn bẩy đưa bạn lên dọc đường; nó không cải thiện sự đánh đổi.</p>
+</div>
+
+<h2>Phân tách hai quỹ</h2>
+
+<p>Để ý điều vừa xảy ra: việc chọn <em>tài sản rủi ro nào</em> để giữ (danh mục tiếp tuyến) hoàn toàn tách khỏi việc chọn <em>gánh bao nhiêu</em> rủi ro (tỷ lệ chia \(y\) giữa \(T\) và \(r_f\)). Đây là <strong>định lý phân tách hai quỹ</strong>: mọi nhà đầu tư, bất kể khẩu vị rủi ro, chỉ giữ hai quỹ - tài sản phi rủi ro và danh mục tiếp tuyến duy nhất - và chỉ khác nhau ở tỷ lệ giữa chúng.</p>
+
+<div class="callout note">
+  <span class="callout-label">Vì sao điều này sâu sắc</span>
+  <p>Mức chịu rủi ro cá nhân của bạn quyết định <em>bạn ngồi ở đâu trên đường</em>, không phải <em>bạn sở hữu danh mục rủi ro nào</em>. Một người về hưu và một quỹ đầu cơ giữ cùng hỗn hợp tài sản rủi ro; người về hưu chỉ giữ nhiều tiền mặt hơn còn quỹ vay để dùng đòn bẩy. Ở bài sau ta hỏi: nếu <em>mọi người</em> đều giữ cùng danh mục tiếp tuyến, thì danh mục đó phải là gì? Câu trả lời - toàn bộ thị trường - là hạt giống của CAPM.</p>
+</div>
+
+<p>Phòng thực hành vẽ tất cả những điều này: biên hiệu quả, điểm phi rủi ro trên trục tung, và CML xoay lên tới tiếp tuyến của nó. Kéo lãi suất phi rủi ro và xem danh mục tiếp tuyến trượt dọc biên cùng tỷ số Sharpe lớn nhất thay đổi - hình học của bài này, được làm sống.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Kết hợp tài sản phi rủi ro với một danh mục rủi ro cho một đường thẳng: \(\mathbb{E}[R_c] = r_f + \text{Sharpe}_P\cdot\sigma_c\), vì cả lợi suất lẫn rủi ro đều tuyến tính theo trọng số phi rủi ro.</li>
+    <li>Đường tốt nhất là đường dốc nhất, chạm biên hiệu quả tại <strong>danh mục tiếp tuyến</strong> - danh mục rủi ro Sharpe cực đại.</li>
+    <li><strong>Đường thị trường vốn</strong> \(\mathbb{E}[R]=r_f+\text{Sharpe}_T\,\sigma\) là biên hiệu quả mới, lấn át biên cong cũ ở mọi nơi trừ tại \(T\).</li>
+    <li>Cho vay (giữ tiền mặt) hoặc đi vay (đòn bẩy) đưa bạn dọc CML ở cùng tỷ số Sharpe - đòn bẩy không cải thiện sự đánh đổi.</li>
+    <li><strong>Phân tách hai quỹ</strong>: mọi người chỉ giữ tài sản phi rủi ro và danh mục tiếp tuyến; khẩu vị rủi ro chỉ đặt tỷ lệ chia giữa chúng.</li>
+  </ul>
+</div>

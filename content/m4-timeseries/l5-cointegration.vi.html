@@ -1,0 +1,69 @@
+<p>Chương này bắt đầu bằng việc khẳng định rằng giá không dừng và chỉ lợi suất mới mô hình hoá được. Bài cuối này cho thấy ngoại lệ mạnh mẽ: đôi khi hai giá không dừng bị buộc chặt vào nhau đến mức một tổ hợp của chúng <em>lại</em> dừng. Quan hệ đó - <strong>đồng tích hợp</strong> - là nền tảng thống kê của giao dịch cặp và phần lớn thế giới giá trị tương đối. Nhưng nó đi kèm một cái bẫy nổi tiếng, nên ta bắt đầu từ đó.</p>
+
+<h2>Cảnh báo hồi quy giả tạo</h2>
+
+<p>Lấy hai bước ngẫu nhiên <em>độc lập</em> - hai chuỗi chẳng liên quan gì tới nhau. Hồi quy cái này lên cái kia và bạn sẽ rất thường nhận được \(R^2\) lớn và một t-statistic gào lên rằng có ý nghĩa. Đó là ảo giác. Vì mỗi chuỗi lang thang với phương sai tăng dần (Bài 1), bất kỳ hai chuỗi có xu hướng nào cũng sẽ trông có liên hệ trên một mẫu hữu hạn ngay cả khi chúng không liên kết nhân quả. Đây là <strong>hồi quy giả tạo</strong>, và đó là lý do bạn không thể ngây thơ chạy hồi quy thông thường trên mức giá.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Mối nguy cốt lõi</span>
+  <p>Lý thuyết hồi quy chuẩn giả định các biến dừng. Áp dụng cho giá không dừng, nó tạo ra những quan hệ trông tự tin nhưng vô nghĩa. Dấu hiệu kinh điển: \(R^2\) cao nhưng phần dư tự tương quan mạnh. Tương quan của <em>mức</em> giá gần như vô dụng; câu hỏi đúng là liệu một tổ hợp cụ thể của các giá có dừng hay không.</p>
+</div>
+
+<h2>Đồng tích hợp: một tổ hợp dừng của các chuỗi không dừng</h2>
+
+<p>Hai chuỗi giá \(y_t\) và \(x_t\) là <strong>đồng tích hợp</strong> nếu mỗi cái riêng lẻ không dừng (một bước ngẫu nhiên, tích hợp bậc 1) nhưng tồn tại một hệ số \(\gamma\) sao cho tổ hợp tuyến tính</p>
+
+\[ s_t = y_t - \gamma\, x_t \]
+
+<p>là dừng. Tổ hợp \(s_t\) là <strong>spread</strong>, và \(\gamma\) là tỷ lệ phòng hộ. Về mặt kinh tế, hai tài sản chia sẻ một xu hướng ngẫu nhiên chung - chúng lang thang, nhưng chúng lang thang <em>cùng nhau</em>, và spread giữa chúng bị buộc dây. Mỗi khi spread căng ra khỏi trung bình, sợi dây kéo nó lại. Đây là quan hệ sâu hơn nhiều so với tương quan: tương quan là về sự đồng biến của lợi suất qua các khoảng ngắn, còn đồng tích hợp là một cân bằng dài hạn ở các mức.</p>
+
+<div class="callout key">
+  <span class="callout-label">Tương quan và đồng tích hợp</span>
+  <p>Hai tài sản có thể tương quan cao theo ngày nhưng trôi xa nhau mãi mãi (không có cân bằng). Hai tài sản khác có thể tương quan ngày thấp nhưng đồng tích hợp vững chắc (luôn bị kéo về hàng). Giao dịch cặp cần tính chất thứ hai, không phải thứ nhất. Tương quan là phát biểu về lợi suất; đồng tích hợp là phát biểu về quan hệ dài hạn của giá.</p>
+</div>
+
+<h2>Spread như một chuỗi hồi quy về trung bình</h2>
+
+<p>Nếu \(s_t\) dừng, nó hành xử như AR(1) hồi quy về trung bình của Bài 2: giá trị cao được nối tiếp bởi các đợt giảm, giá trị thấp bởi các đợt tăng, kéo về trung bình dài hạn \(\mu_s\). Đó là một tín hiệu giao dịch được. Ta chuẩn hoá spread thành một <strong>z-score</strong> cho biết nó hiện cách trung bình bao nhiêu độ lệch chuẩn:</p>
+
+\[ z_t = \frac{s_t - \mu_s}{\sigma_s}. \]
+
+<p>Z-score là bảng điều khiển giao dịch. \(z\) dương lớn nghĩa là spread rộng bất thường (\(y\) đắt so với \(x\)); \(z\) âm lớn nghĩa là nó hẹp bất thường.</p>
+
+<h2>Giao dịch cặp: giao dịch theo z-score</h2>
+
+<p>Một giao dịch cặp là cược rằng spread hồi quy, thực hiện trung tính thị trường sao cho hướng của thị trường chung triệt tiêu. Cơ chế đối xứng quanh z-score:</p>
+
+<ul>
+  <li><strong>Vào lệnh, \(z \ge +2\):</strong> spread căng cao, nên bán khống nó - bán 1 đơn vị \(y\), mua \(\gamma\) đơn vị \(x\) - kỳ vọng nó rơi.</li>
+  <li><strong>Vào lệnh, \(z \le -2\):</strong> spread căng thấp, nên mua nó - mua 1 đơn vị \(y\), bán khống \(\gamma\) đơn vị \(x\).</li>
+  <li><strong>Thoát lệnh, \(z \to 0\):</strong> spread đã hồi quy về trung bình; đóng cả hai chân và thu lợi từ sự hội tụ.</li>
+  <li><strong>Cắt lỗ, \(|z|\) tiếp tục tăng (chẳng hạn vượt 3-4):</strong> quan hệ có thể đã vỡ; cắt lỗ.</li>
+</ul>
+
+<div class="example">
+  <span class="example-label">Ví dụ - một tín hiệu z-score của spread</span>
+  <p>Hai nhà lọc dầu, A và B, đồng tích hợp với tỷ lệ phòng hộ \(\gamma = 1.5\): trong lịch sử \(s_t = P^A_t - 1.5\,P^B_t\) là dừng với trung bình \(\mu_s = \$2.00\) và độ lệch chuẩn \(\sigma_s = \$0.80\). Hôm nay \(P^A = \$52\) và \(P^B = \$32\), nên spread là \(s_t = 52 - 1.5(32) = 52 - 48 = \$4.00\). Z-score là</p>
+  \[ z_t = \frac{4.00 - 2.00}{0.80} = \frac{2.00}{0.80} = 2.5. \]
+  <p>Tại \(z = 2.5\) spread đắt 2.5 độ lệch chuẩn. Tín hiệu là <strong>bán khống spread</strong>: bán khống 1 cổ phiếu A và mua 1.5 cổ phiếu B. Nếu cặp hồi quy về trung bình \$2.00, spread rơi \$2.00 mỗi đơn vị và vị thế có lời bất kể cả ngành tăng hay giảm - độ phơi nhiễm thị trường đã được phòng hộ. Nhà giao dịch thoát khi \(z\) quay về 0, và giữ một điểm cắt lỗ phòng khi sợi dây đã đứt.</p>
+</div>
+
+<h2>Người anh em thời gian liên tục và rủi ro thường trực</h2>
+
+<p>Mô hình thời gian liên tục tự nhiên của một spread hồi quy về trung bình là <strong>quá trình Ornstein-Uhlenbeck</strong>, \(ds_t = \kappa(\mu_s - s_t)\,dt + \sigma\,dW_t\), trong đó \(\kappa\) đặt tốc độ hồi quy (bán chu kỳ của nó là \(\ln 2 / \kappa\)) và \(dW_t\) là cú sốc ngẫu nhiên. Nó là giới hạn khuếch tán của AR(1) và là đối tượng hình thức đứng sau các chiến lược này - ta sẽ xây dựng nó đầy đủ ở Chương 5 về quá trình ngẫu nhiên.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Đồng tích hợp có thể vỡ</span>
+  <p>Toàn bộ giao dịch dựa vào quan hệ được giữ vững, và nó được ước lượng từ lịch sử - không phải một định luật tự nhiên. Một vụ sáp nhập, một thay đổi quy định, một chuỗi cung ứng đứt gãy, hay một thay đổi cấu trúc có thể cắt đứt đồng tích hợp, và khi đó spread không hồi quy; nó trôi đi và giao dịch "hồi quy về trung bình" trở thành một khoản lỗ định hướng không được phòng hộ. Đó là lý do giao dịch cặp thực chiến ghép z-score với các điểm cắt lỗ, kiểm định lại đồng tích hợp liên tục, và kỷ luật định cỡ vị thế của Chương 7. Một backtest giả định quan hệ là vĩnh viễn đúng là kiểu quá khớp mà Chương 1 đã cảnh báo.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li><strong>Hồi quy giả tạo</strong>: hồi quy một giá không dừng lên một giá khác cho kết quả có ý nghĩa giả; tương quan của mức giá gần như vô nghĩa.</li>
+    <li><strong>Đồng tích hợp</strong>: hai chuỗi không dừng mà tổ hợp tuyến tính \(s_t = y_t - \gamma x_t\) (spread) là dừng và hồi quy về trung bình - một cân bằng dài hạn, mạnh hơn tương quan.</li>
+    <li>Chuẩn hoá spread cho một <strong>z-score</strong>; giao dịch cặp bán khống spread khi \(z\) cao, mua khi \(z\) thấp, và thoát khi \(z \to 0\), trung tính thị trường xuyên suốt.</li>
+    <li>Quá trình <strong>Ornstein-Uhlenbeck</strong> là người anh em thời gian liên tục của spread hồi quy về trung bình (Chương 5).</li>
+    <li>Rủi ro chính là <strong>đồng tích hợp vỡ</strong>; cắt lỗ có kỷ luật, kiểm định lại, và định cỡ rủi ro (Chương 7) là thiết yếu.</li>
+  </ul>
+</div>

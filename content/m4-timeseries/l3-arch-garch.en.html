@@ -1,0 +1,69 @@
+<p>Lesson 1 left us with a puzzle: returns themselves are nearly uncorrelated, yet their <em>magnitudes</em> are not. Big moves cluster - a turbulent day is likely to be followed by another turbulent day, and calm begets calm. This is the <strong>volatility clustering</strong> catalogued as a stylized fact in Module 2. ARMA models the mean and cannot touch it, because they assume constant variance. ARCH and GARCH are the models that let variance itself evolve through time, and they are among the most important tools in all of quantitative finance.</p>
+
+<h2>The empirical fact, restated</h2>
+
+<p>Plot the ACF of daily returns: essentially flat, no structure (Lesson 1). Now plot the ACF of <em>squared</em> returns \(r_t^2\), a proxy for that day's variance: it is strongly positive and decays only slowly over many lags. So while the sign of tomorrow's return is unpredictable, its <strong>size</strong> is highly predictable from recent sizes. Any honest model of returns must make the conditional variance depend on the past.</p>
+
+<h2>ARCH(1): variance driven by recent shocks</h2>
+
+<p>Engle's 1982 <strong>ARCH</strong> (Autoregressive Conditional Heteroskedasticity) model writes the return as a shock scaled by a time-varying volatility, \(\epsilon_t = \sigma_t z_t\) with \(z_t\) standard white noise, and makes today's variance a function of yesterday's squared shock:</p>
+
+\[ \sigma^2_t = \omega + \alpha\, \epsilon^2_{t-1}, \qquad \omega > 0,\ \alpha \ge 0. \]
+
+<p>The logic is direct: a large shock yesterday (\(\epsilon^2_{t-1}\) big) raises today's variance, so large moves breed large moves - clustering, captured in one line. But pure ARCH needs many lags to match the slow decay of the squared-return ACF, which makes it unwieldy. The fix is to give variance its own memory.</p>
+
+<h2>GARCH(1,1): the workhorse</h2>
+
+<p>Bollerslev's 1986 <strong>GARCH</strong> (Generalized ARCH) adds a term for yesterday's <em>variance</em>, not just yesterday's shock:</p>
+
+\[ \sigma^2_t = \omega + \alpha\, \epsilon^2_{t-1} + \beta\, \sigma^2_{t-1}. \]
+
+<p>Three parameters carry clear meaning, and this single specification fits an astonishing range of assets:</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Term</th><th>Name</th><th>Interpretation</th></tr></thead>
+  <tbody>
+    <tr><td>\(\omega\)</td><td>Constant</td><td>Anchors the long-run variance level</td></tr>
+    <tr><td>\(\alpha\)</td><td>Reaction (ARCH term)</td><td>How sharply variance jumps to a new shock</td></tr>
+    <tr><td>\(\beta\)</td><td>Persistence (GARCH term)</td><td>How long a high-variance regime lingers</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Typical daily equity estimates are \(\alpha \approx 0.05\text{-}0.10\) and \(\beta \approx 0.85\text{-}0.92\). The small \(\alpha\) says each single shock nudges volatility only a little; the large \(\beta\) says the effect then persists for a long time. Together they reproduce the slowly-decaying squared-return ACF that pure ARCH struggled with.</p>
+
+<div class="callout key">
+  <span class="callout-label">The stationarity condition and long-run variance</span>
+  <p>For the variance process to be stationary - to have a finite long-run level it returns to - the persistence must satisfy \(\alpha + \beta < 1\). When it does, taking expectations of both sides (\(\mathbb{E}[\epsilon^2_{t-1}]=\mathbb{E}[\sigma^2_{t-1}]=\bar\sigma^2\)) gives the <strong>unconditional (long-run) variance</strong>:</p>
+  \[ \bar\sigma^2 = \frac{\omega}{1 - \alpha - \beta}. \]
+  <p>GARCH forecasts always pull back toward this level - the model has built-in mean reversion <em>in volatility</em>, which EWMA in Lesson 4 deliberately drops.</p>
+</div>
+
+<h2>Why the sum \(\alpha + \beta\) matters</h2>
+
+<p>The quantity \(\alpha + \beta\) is the <strong>persistence</strong> of a volatility shock. Close to 1 (0.98-0.99 is common for equities) means shocks to volatility die out very slowly: a spike in realized volatility today is still elevating your forecast weeks later. This is exactly why calm and stormy periods each last a while rather than resetting daily. As \(\alpha+\beta \to 1\) the long-run variance \(\omega/(1-\alpha-\beta)\) blows up, and the process approaches the non-mean-reverting EWMA of the next lesson.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - a GARCH variance update</span>
+  <p>Fit an equity GARCH(1,1) with \(\omega = 0.000002\), \(\alpha = 0.08\), \(\beta = 0.90\). First the long-run level: \(\bar\sigma^2 = 0.000002 / (1 - 0.08 - 0.90) = 0.000002/0.02 = 0.0001\), so \(\bar\sigma = 0.01\) - a long-run daily volatility of 1% (about \(0.01\sqrt{252}\approx 16\%\) annualized).</p>
+  <p>Now suppose yesterday was calm, with \(\sigma_{t-1} = 0.008\) (0.8%), but a shock hit of \(\epsilon_{t-1} = -0.03\) (a \(-3\%\) day). Today's variance:</p>
+  \[ \sigma^2_t = 0.000002 + 0.08(0.03)^2 + 0.90(0.008)^2 = 0.000002 + 0.000072 + 0.0000576 = 0.0001316. \]
+  <p>So \(\sigma_t = \sqrt{0.0001316} \approx 0.0115\), i.e. today's volatility forecast jumps to about 1.15% - lifted above both yesterday's 0.8% and the 1% long-run level by the large shock. Over the following quiet days it will decay geometrically back toward 1%, at rate \(\alpha+\beta = 0.98\) per day. That slow glide down is volatility clustering in action.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Where GARCH is used downstream</span>
+  <p>A time-varying variance forecast is the input to serious risk management - VaR and Expected Shortfall that breathe with the market rather than assuming a flat volatility (Module 7). It also feeds option pricing: models with stochastic volatility (Module 6) generalize the constant-volatility Black-Scholes precisely because GARCH proved volatility is anything but constant. Extensions like GJR-GARCH and EGARCH add the <em>leverage effect</em> - volatility rising more after down moves than up moves.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Returns are nearly uncorrelated but their squares are strongly autocorrelated - <strong>volatility clusters</strong>, and ARMA (constant variance) cannot model it.</li>
+    <li><strong>ARCH(1)</strong>: \(\sigma^2_t = \omega + \alpha\epsilon^2_{t-1}\) makes variance react to recent shocks; it needs many lags to fit real data.</li>
+    <li><strong>GARCH(1,1)</strong>: \(\sigma^2_t = \omega + \alpha\epsilon^2_{t-1} + \beta\sigma^2_{t-1}\); \(\alpha\) is reaction, \(\beta\) is persistence, and one specification fits most assets.</li>
+    <li>Stationarity needs \(\alpha+\beta<1\); the long-run variance is \(\omega/(1-\alpha-\beta)\), and forecasts mean-revert to it.</li>
+    <li>GARCH volatility forecasts feed risk models (Module 7) and stochastic-volatility option pricing (Module 6).</li>
+  </ul>
+</div>

@@ -1,0 +1,55 @@
+<p>A backtest that ignores costs is measuring a strategy that does not exist. Every trade pays a toll, and the toll compounds with how often you trade. This lesson takes the beautiful <em>gross</em> alpha of the previous lessons and subjects it to the friction of the real world, where many gorgeous strategies quietly die. The distinction between <strong>gross</strong> and <strong>net</strong> performance is the difference between a paper and a real edge.</p>
+
+<h2>The three layers of cost</h2>
+
+<p><strong>Commissions</strong> are the explicit fees paid to brokers and exchanges - small and shrinking, but real. <strong>The bid-ask spread</strong> is the gap between the best buy and sell quotes: a taker who buys at the ask and later sells at the bid loses the full spread on the round trip, even if the mid-price never moved. <strong>Slippage</strong> is the difference between the price you expected when you decided to trade and the price you actually got. Together these are the visible costs; the subtle one is impact.</p>
+
+<div class="callout note">
+  <span class="callout-label">Market impact</span>
+  <p>Your own trading moves the price against you. Buying pushes the price up as you consume the liquidity resting in the book; the bigger the order relative to available volume, the worse the average fill. Impact is not a fee anyone charges you - it is the market repricing in response to your demand.</p>
+</div>
+
+<h2>The square-root law of impact</h2>
+
+<p>A widely used rule of thumb is that market impact grows roughly with the <em>square root</em> of order size relative to daily volume:</p>
+
+\[ \text{impact} \;\approx\; \kappa\,\sigma\,\sqrt{\frac{Q}{V}}, \]
+
+<p>where \(Q\) is the quantity traded, \(V\) the daily volume, \(\sigma\) the volatility, and \(\kappa\) a constant of order one. The \(\sqrt{\text{size}}\) shape matters: doubling your order does not double the impact, but impact still rises without bound as you scale up. This concavity is what ultimately caps how much money a strategy can run - its <strong>capacity</strong>.</p>
+
+<h2>Turnover erodes gross alpha</h2>
+
+<p><strong>Turnover</strong> measures how much of the portfolio you replace per period. The cost drag is turnover times cost per unit traded, and it comes straight out of the gross return:</p>
+
+\[ r_{\text{net}} \;=\; r_{\text{gross}} \;-\; (\text{turnover}) \times (\text{cost per trade}). \]
+
+<p>Because the Sharpe ratio (Module 2) is return divided by volatility, and costs cut the numerator while barely touching the denominator, the <strong>net Sharpe</strong> can be dramatically lower than the gross Sharpe. A high-frequency signal with a heavenly gross Sharpe and monstrous turnover often nets to nothing.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - gross vs net</span>
+  <p>A strategy earns a gross return of \(12\%\) per year with volatility \(6\%\), a gorgeous gross Sharpe of \(12/6 = 2.0\). But it rebalances fully every week - about \(50\) times a year - and each round-trip trade costs \(10\) basis points (\(0.10\%\)) in spread and impact combined.</p>
+  <p>Annual turnover is roughly \(50 \times 100\% = 5000\%\), i.e. \(50\) round trips. The cost drag is</p>
+  <p>\[ 50 \times 0.10\% = 5.0\% \text{ per year.} \]</p>
+  <p>So \(r_{\text{net}} = 12\% - 5\% = 7\%\), and if volatility is unchanged the net Sharpe falls to \(7/6 \approx 1.17\). Still tradable - but nearly half the apparent edge was an illusion. Push turnover to daily (250 round trips) and the drag becomes \(25\%\), turning a \(+12\%\) gross strategy into a \(-13\%\) net loss. The exact same signal is a winner or a disaster depending only on how hard you trade it.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Capacity: the size ceiling</span>
+  <p>Because impact grows with \(\sqrt{Q/V}\), costs rise as you deploy more capital. Every strategy has a <strong>capacity</strong> - the assets under management beyond which the marginal dollar costs more to trade than the alpha it earns. Small, nimble strategies can post huge percentage returns precisely because they are too small to move the market; scale them up and the same edge dies. Capacity is why a brilliant idea and a brilliant <em>business</em> are not the same thing.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Why a beautiful gross backtest can be worthless</span>
+  <p>Gross performance flatters the fastest, highest-turnover signals - exactly the ones costs punish hardest. A backtester who reports gross Sharpe is reporting a fantasy. Always model realistic spreads, commissions, and impact, and always judge on net. If a strategy only works before costs, it does not work.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Real trading pays commissions, the bid-ask spread, slippage, and market impact; impact is the market repricing against your own demand.</li>
+    <li>Market impact grows roughly as \(\sqrt{\text{size}}\) - the square-root law - so cost per dollar rises as you scale, capping a strategy's capacity.</li>
+    <li>Net return equals gross return minus turnover times cost per trade; high turnover can erase even a large gross alpha.</li>
+    <li>Net Sharpe (Module 2) is the honest number; the same signal can be a winner or a loser depending only on turnover.</li>
+    <li>A beautiful gross backtest that ignores costs is worthless - if it only works before costs, it does not work.</li>
+  </ul>
+</div>

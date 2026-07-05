@@ -1,0 +1,77 @@
+<p>A forward <em>obliges</em> you to trade. An <strong>option</strong> gives you the <em>right</em> but not the obligation - and that asymmetry is what makes options rich, non-linear, and the centrepiece of this module. This lesson defines calls and puts, reads their payoff diagrams, and then derives the single most important relationship between them: <strong>put-call parity</strong>, another pure no-arbitrage identity.</p>
+
+<h2>Calls, puts, and payoffs</h2>
+
+<p>A <strong>call</strong> gives the holder the right to <em>buy</em> the underlying at a fixed <strong>strike</strong> \(K\). A <strong>put</strong> gives the right to <em>sell</em> at \(K\). A <strong>European</strong> option can be exercised only at expiry \(T\); an <strong>American</strong> option can be exercised any time up to \(T\). We focus on European options, which the formulas of this module price exactly.</p>
+
+<p>At expiry the holder exercises only when it pays, so the payoffs are kinked:</p>
+
+\[ \text{Call payoff} = \max(S_T - K,\, 0), \qquad \text{Put payoff} = \max(K - S_T,\, 0). \]
+
+<p>The call profits when the stock rises above \(K\); the put profits when it falls below \(K\). Below the strike the call expires worthless; above it the put does. That <strong>kink</strong> - the \(\max\) - is the source of every non-linearity and every Greek in the lessons ahead.</p>
+
+<h2>Moneyness, intrinsic value, and time value</h2>
+
+<p><strong>Moneyness</strong> describes where the spot sits relative to the strike. For a call: <strong>in-the-money (ITM)</strong> when \(S > K\), <strong>at-the-money (ATM)</strong> when \(S \approx K\), <strong>out-of-the-money (OTM)</strong> when \(S < K\) (reversed for a put). Before expiry an option's premium splits cleanly into two parts:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Component</th><th>Call</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Intrinsic value</td><td>\(\max(S - K, 0)\)</td><td>Value if exercised right now</td></tr>
+    <tr><td>Time value</td><td>Premium − intrinsic</td><td>Paid for the chance of further favourable moves</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Intrinsic value</strong> is what you would collect exercising immediately; <strong>time value</strong> is the extra premium buying you optionality - the remaining chance the option moves further into the money. Time value is greatest at-the-money and decays to zero at expiry, where only intrinsic value remains. In Lesson 5 this decay gets a name: <strong>Theta</strong>.</p>
+
+<h2>Put-call parity by replication</h2>
+
+<p>Calls and puts on the same strike and expiry are not independent - no-arbitrage locks their prices together. Consider two portfolios, using the replication logic from Lesson 1:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Portfolio</th><th>Holdings</th><th>Value at expiry if \(S_T > K\)</th><th>Value if \(S_T \le K\)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A</td><td>One call + cash \(Ke^{-rT}\)</td><td>\((S_T - K) + K = S_T\)</td><td>\(0 + K = K\)</td></tr>
+    <tr><td>B</td><td>One put + one share</td><td>\(0 + S_T = S_T\)</td><td>\((K - S_T) + S_T = K\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>In <em>every</em> future state the two portfolios pay identically: \(\max(S_T, K)\). By no-arbitrage they must cost the same today. Writing \(C\) and \(P\) for the call and put prices and \(S\) for the spot:</p>
+
+\[ C + Ke^{-rT} = P + S \quad\Longleftrightarrow\quad \boxed{\,C - P = S - Ke^{-rT}\,}. \]
+
+<p>That is <strong>put-call parity</strong>. Note the strike is discounted at the risk-free rate, \(Ke^{-rT}\) - the same present-value logic as the forward. The relation holds for European options regardless of any model; it needs no assumption about volatility or the stock's distribution.</p>
+
+<div class="callout key">
+  <span class="callout-label">Why parity is powerful</span>
+  <p>Parity means you never have to price a put and a call separately. Price one, and parity gives the other for free. It also links options to the forward: since \(F = Se^{rT}\), an ATM-forward call and put (strike \(K = F\)) must have <strong>equal</strong> prices, because \(Ke^{-rT} = Se^{rT}e^{-rT} = S\), so \(C - P = S - S = 0\). Any violation is a riskless arbitrage.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example - spotting a parity arbitrage</span>
+  <p>A stock trades at \(S = 100\), a 1-year call and put share strike \(K = 100\), and \(r = 5\%\), so \(Ke^{-rT} = 100e^{-0.05} \approx 95.12\). Parity requires \(C - P = 100 - 95.12 = 4.88\). Suppose the market shows \(C = 9\) and \(P = 3\), so \(C - P = 6 > 4.88\). The call is overpriced relative to the put. You <strong>sell the call, buy the put, buy the share, and borrow</strong> \(95.12\): net cash in today is \(9 - 3 - 100 + 95.12 = 1.12\). At expiry the option legs plus share are worth exactly \(K = 100\), which repays the loan of \(95.12 \times e^{0.05} = 100\). You keep the \(1.12\) risk-free. You can verify all of this live in the <strong>Practice Lab's Black-Scholes pricer</strong>, which reports \(C\), \(P\), and confirms the parity identity as you move the inputs.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Toward a model</span>
+  <p>Parity relates a call to a put, but it does not tell you the <em>level</em> of either - for that we need a model of how the stock moves. The next two lessons build exactly that: the binomial tree, then Black-Scholes. Both price the option by dynamic replication, the grown-up version of the static replication that gave us parity here.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>A call is the right to buy at \(K\), a put the right to sell at \(K\); payoffs are \(\max(S_T-K,0)\) and \(\max(K-S_T,0)\).</li>
+    <li>European options exercise only at expiry; American options exercise any time. This module prices European options.</li>
+    <li>Premium = <strong>intrinsic value</strong> \(\max(S-K,0)\) + <strong>time value</strong>; time value is largest ATM and decays to zero at expiry.</li>
+    <li><strong>Put-call parity</strong>: \(C - P = S - Ke^{-rT}\), a pure no-arbitrage identity that needs no volatility assumption.</li>
+    <li>Parity prices one option from the other and is verified live in the Practice Lab's Black-Scholes pricer.</li>
+  </ul>
+</div>

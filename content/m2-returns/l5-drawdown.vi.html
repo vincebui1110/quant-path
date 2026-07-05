@@ -1,0 +1,66 @@
+<p>Mọi thước đo cho tới giờ - biến động, độ lệch, tỷ số Sharpe - đều là tóm tắt bỏ qua <em>thứ tự</em> của lợi suất. Xáo trộn một chuỗi lợi suất thành bất kỳ trình tự nào, trung bình, phương sai và Sharpe của nó vẫn không đổi. Nhưng nhà đầu tư không sống trong một thế giới đã xáo trộn; họ sống qua đường đi thực, từng ngày một, và câu hỏi duy nhất khiến họ mất ngủ là "nó tụt xuống sâu bao nhiêu, và trong bao lâu?" Câu hỏi đó được trả lời bởi <strong>sụt giảm</strong> (drawdown) - thước đo rủi ro thật về mặt tâm lý nhất trong tất cả.</p>
+
+<h2>Sụt giảm và sụt giảm tối đa</h2>
+
+<p><strong>Sụt giảm</strong> tại thời điểm \(t\) là mức giảm phần trăm từ giá trị lũy kế cao nhất đạt được cho tới lúc đó (đỉnh chạy) xuống giá trị hiện tại. Nếu \(V_t\) là vốn lũy kế của một chiến lược và \(M_t = \max_{s\le t} V_s\) là cực đại chạy của nó, thì</p>
+
+\[ \text{DD}_t = \frac{V_t - M_t}{M_t} \le 0. \]
+
+<p>Sụt giảm bằng 0 tại mỗi mốc đỉnh mới và âm ở khoảng giữa. <strong>Sụt giảm tối đa</strong> (MDD) là cái tệ nhất trong số này - khoản lỗ đỉnh-tới-đáy sâu nhất trên toàn bộ lịch sử:</p>
+
+\[ \text{MDD} = \min_t \text{DD}_t = \min_t \frac{V_t - M_t}{M_t}. \]
+
+<p>Sụt giảm tối đa \(-40\%\) nghĩa là ở khoảnh khắc tệ nhất, một nhà đầu tư mua ở đỉnh trước đó đã lỗ 40%. Điều quan trọng: hồi phục một sụt giảm 40% cần một mức lãi \(+66.7\%\), không phải \(+40\%\) - số học của thua lỗ không khoan nhượng, đó là lý do các sụt giảm sâu tàn phá đến vậy.</p>
+
+<div class="callout note">
+  <span class="callout-label">Thời gian dưới mặt nước</span>
+  <p>Độ sâu chỉ là một nửa nỗi đau. <strong>Thời gian dưới mặt nước</strong> (time under water) là khoảng thời gian chiến lược nằm dưới đỉnh trước đó trước khi lập đỉnh mới. Một sụt giảm nông kéo dài ba năm có thể chấm dứt sự nghiệp hơn cả một cú lao dốc 30% sắc bén rồi hồi phục trong hai tháng - nhà đầu tư và vốn của họ hiếm khi đủ kiên nhẫn chờ qua một cuộc hồi phục dài, lê thê.</p>
+</div>
+
+<h2>Vì sao đường đi quan trọng: cùng trung bình và biến động, số phận khác nhau</h2>
+
+<p>Sụt giảm <em>phụ thuộc đường đi</em>, và đây là điều khiến nó không thể thay thế. Hai chiến lược có thể chung y hệt trung bình, biến động, độ lệch và tỷ số Sharpe, nhưng chịu sụt giảm tối đa khác nhau một trời một vực, thuần túy vì cách các giai đoạn tốt và xấu của chúng được sắp xếp. Nếu các tháng thua lỗ tụ lại với nhau, chúng gộp thành một đáy sâu; nếu cùng các tháng thua lỗ đó rải rác giữa các tháng thắng, đường vốn hầu như không lún.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - sự tụ cụm tạo ra sụt giảm</span>
+  <p>Xét sáu lợi suất tháng, \(\{+5\%, +5\%, -10\%, -10\%, +5\%, +5\%\}\), và đúng sáu giá trị đó sắp lại thành \(\{+5\%, -10\%, +5\%, -10\%, +5\%, +5\%\}\). Cả hai có y hệt trung bình, biến động, và mọi thống kê dựa trên mô-men, vì chúng là cùng những con số. Nhưng đường đi khác nhau. Ở cách sắp thứ nhất, hai tháng \(-10\%\) ập tới liền kề: xuất phát từ vốn \(1.1025\) sau hai lần lãi, vốn rơi xuống \(1.1025\times0.9\times0.9 \approx 0.893\), một sụt giảm đỉnh-tới-đáy khoảng \(-19\%\). Ở cách sắp thứ hai các khoản lỗ bị ngăn cách bởi một lần hồi \(+5\%\), nên đỉnh chạy được vá lại giữa chúng và sụt giảm sâu nhất chỉ khoảng \(-10\%\). Cùng thống kê, sụt giảm gần gấp đôi - chỉ riêng thứ tự đã quyết định điều đó.</p>
+</div>
+
+<h2>Tỷ số Calmar</h2>
+
+<p>Cũng như Sharpe chia lợi suất cho biến động, <strong>tỷ số Calmar</strong> chia lợi suất cho sụt giảm tệ nhất - phần thưởng trên mỗi đơn vị đau đớn tối đa:</p>
+
+\[ \text{Calmar} = \frac{\text{lợi suất năm}}{|\text{sụt giảm tối đa}|}. \]
+
+<p>Một chiến lược lãi 12% một năm với sụt giảm tối đa 24% có Calmar \(0.5\); một chiến lược cũng lãi 12% nhưng chỉ với sụt giảm 12% có Calmar \(1.0\) và đáng đầu tư hơn nhiều. Vì nó nói bằng ngôn ngữ mà người phân bổ vốn thực sự sợ - khoản lỗ tệ nhất, không phải biến động trừu tượng - Calmar là món chủ lực trong thế giới quỹ đầu cơ và managed futures.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Thước đo</th><th>Nắm bắt điều gì</th><th>Phụ thuộc đường đi?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Biến động</td><td>Độ lớn điển hình của dao động</td><td>Không</td></tr>
+    <tr><td>Tỷ số Sharpe</td><td>Phần thưởng trên mỗi đơn vị biến động</td><td>Không</td></tr>
+    <tr><td>Sụt giảm tối đa</td><td>Khoản lỗ đỉnh-tới-đáy tệ nhất</td><td class="pos">Có</td></tr>
+    <tr><td>Thời gian dưới mặt nước</td><td>Giai đoạn hồi phục dài nhất</td><td class="pos">Có</td></tr>
+    <tr><td>Tỷ số Calmar</td><td>Lợi suất trên mỗi đơn vị sụt giảm tối đa</td><td class="pos">Có</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Bảo toàn vốn là sống sót</span>
+  <p>Sụt giảm là nơi rủi ro định lượng gặp tâm lý con người. Một sụt giảm đủ sâu kích hoạt rút vốn, vượt giới hạn rủi ro, buộc giảm đòn bẩy vào đúng thời điểm tệ nhất, và phá hủy sự gộp lãi - lợi thế thực duy nhất của nhà đầu tư. Hai chiến lược cùng lợi suất kỳ vọng không tốt ngang nhau nếu một trong hai có thể dìm bạn 50% dưới mặt nước trong hai năm - bạn có thể không sống sót để thu về lợi suất kỳ vọng đó. Quản lý đường đi, không chỉ mức trung bình, là tinh túy của bảo toàn vốn.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Sụt giảm là mức giảm phần trăm từ đỉnh chạy; sụt giảm tối đa là khoản lỗ sâu nhất như vậy trên toàn lịch sử.</li>
+    <li>Hồi phục một sụt giảm cần mức lãi phần trăm lớn hơn khoản lỗ (giảm 40% cần tăng 66.7%), nên độ sâu gộp lại chống lại bạn.</li>
+    <li>Thời gian dưới mặt nước - độ dài của cuộc hồi phục - trừng phạt ngang với độ sâu của khoản lỗ.</li>
+    <li>Sụt giảm phụ thuộc đường đi: hai chiến lược cùng trung bình, biến động và Sharpe có thể có sụt giảm rất khác nhau tùy cách các khoản lỗ tụ cụm.</li>
+    <li>Tỷ số Calmar là lợi suất năm trên sụt giảm tối đa, và bảo toàn vốn rốt cuộc là sống sót qua đường đi, không chỉ mức trung bình.</li>
+  </ul>
+</div>

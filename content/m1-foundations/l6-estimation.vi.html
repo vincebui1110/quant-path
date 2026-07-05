@@ -1,0 +1,51 @@
+<p>Mọi đại lượng cho tới giờ - trung bình, phương sai, tương quan - đều là thuộc tính của một phân phối <em>thật</em> chưa biết. Trong thực tế bạn không bao giờ thấy nó; bạn thấy một <strong>mẫu</strong> hữu hạn và phải ước lượng. Bài này nói về việc làm điều đó một cách trung thực, vì những sai lầm đắt giá nhất trong tài chính đến từ việc tin vào một ước lượng nhiều hơn mức dữ liệu cho phép.</p>
+
+<h2>Ước lượng: từ mẫu tới phỏng đoán</h2>
+
+<p>Cho \(n\) quan sát \(x_1, \dots, x_n\), ước lượng tự nhiên của trung bình và phương sai là</p>
+
+\[ \bar x = \frac{1}{n}\sum_{i=1}^{n} x_i, \qquad s^2 = \frac{1}{n-1}\sum_{i=1}^{n} (x_i - \bar x)^2. \]
+
+<p>Mẫu số \(n-1\) (không phải \(n\)) là <strong>hiệu chỉnh Bessel</strong>: vì bản thân \(\bar x\) được ước lượng từ chính dữ liệu đó, chia cho \(n\) sẽ đánh giá thấp phương sai một cách hệ thống. Dùng \(n-1\) làm \(s^2\) không chệch. Một <strong>hàm ước lượng (estimator)</strong> chỉ là một công thức áp lên mẫu; con số nó sinh ra là một <strong>ước lượng (estimate)</strong>, và nó đi kèm sự bất định.</p>
+
+<h2>Định lý Giới hạn Trung tâm và sai số chuẩn</h2>
+
+<p><strong>Định lý Giới hạn Trung tâm</strong> (CLT) là lý do phân phối chuẩn có mặt khắp nơi: trung bình mẫu của nhiều lần rút độc lập xấp xỉ chuẩn, <em>bất kể</em> hình dạng của phân phối gốc, với</p>
+
+\[ \bar x \approx \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{n}\right), \qquad \text{nên}\qquad \operatorname{SE}(\bar x) = \frac{\sigma}{\sqrt{n}}. \]
+
+<p><strong>Sai số chuẩn (standard error)</strong> định lượng ước lượng trung bình của bạn sẽ dao động bao nhiêu qua các mẫu khác nhau. Đặc điểm then chốt của nó là \(\sqrt{n}\): độ chính xác chỉ cải thiện theo <em>căn bậc hai</em> của dữ liệu.</p>
+
+<div class="callout key">
+  <span class="callout-label">Thuế \(\sqrt{n}\)</span>
+  <p>Để giảm một nửa bất định về một trung bình, bạn cần <strong>gấp bốn lần</strong> dữ liệu. Trong tài chính, tín hiệu thật (lợi suất kỳ vọng) rất nhỏ so với nhiễu (biến động), nên ước lượng tốt lợi suất kỳ vọng cần mẫu khổng lồ - lớn hơn nhiều so với ước lượng biến động. Sự bất đối xứng này định hình những gì chiến lược quant có thể và không thể dựa vào.</p>
+</div>
+
+<h2>Kiểm định giả thuyết: lợi thế có thật không?</h2>
+
+<p>Giả sử lợi suất ngày trung bình của một chiến lược là \(\bar x\). Nó thực sự dương, hay chỉ là nhiễu? <strong>t-statistic</strong> so sánh ước lượng với sai số chuẩn của nó:</p>
+
+\[ t = \frac{\bar x - 0}{s/\sqrt{n}}. \]
+
+<p>Dưới giả thuyết không "trung bình thật bằng 0," \(t\) tuân theo (xấp xỉ) một phân phối chuẩn. Một quy ước thô: \(|t| \gtrsim 2\) tương ứng <strong>p-value</strong> hai phía dưới \(0.05\) - "có ý nghĩa" theo các ngưỡng chuẩn. P-value là xác suất thấy một kết quả cực đoan đến vậy <em>nếu giả thuyết không đúng</em>; p-value nhỏ khiến giải thích "chỉ do may mắn" trở nên khó chịu.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - chưa đủ bằng chứng</span>
+  <p>Bạn backtest một tín hiệu trong 60 ngày và được t-stat 1.2. Nó tương ứng p-value hai phía quanh 0.23 - còn xa mức ý nghĩa. Với 60 ngày nhiều nhiễu, trung bình đơn giản là không thể phân biệt với 0. Rót vốn ở đây không phải "hành động dựa trên lợi thế"; đó là hành động dựa trên nhiễu được khoác áo lợi thế. Bạn sẽ cần hoặc một mẫu lớn hơn nhiều hoặc một hiệu ứng lớn hơn nhiều trước khi t-stat vượt 2.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Nơi kiểm định đi chệch: so sánh bội</span>
+  <p>Nếu bạn thử 100 tín hiệu ngẫu nhiên, khoảng 5 cái sẽ cho p &lt; 0.05 <em>chỉ do ngẫu nhiên</em>. Đây là vấn đề kiểm định bội (hay đào dữ liệu), và đó là cách phần lớn các backtest trông ấn tượng ra đời. Chương 8 sẽ quay lại với tỷ số Sharpe đã khử phóng đại (deflated Sharpe) và kỷ luật backtest trung thực. Bây giờ: một p-value thấp từ một kiểm định đơn lẻ có ý nghĩa; cái tốt nhất trong nhiều kiểm định thường chẳng có ý nghĩa gì.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Bạn ước lượng tham số thật từ một mẫu hữu hạn; \(\bar x\) và \(s^2\) (với hiệu chỉnh \(n-1\)) là các ước lượng chuẩn.</li>
+    <li>CLT làm trung bình mẫu xấp xỉ chuẩn với sai số chuẩn \(\operatorname{SE} = \sigma/\sqrt{n}\).</li>
+    <li>\(\sqrt{n}\) nghĩa là giảm một nửa bất định cần gấp 4 lần dữ liệu - và lợi suất kỳ vọng khó ước lượng hơn biến động nhiều.</li>
+    <li>t-statistic gần hoặc trên 2 (p &lt; 0.05) là ngưỡng thô cho "có ý nghĩa"; mẫu nhỏ không vượt được.</li>
+    <li>Kiểm định nhiều tín hiệu chắc chắn tạo dương tính giả - cái tốt nhất trong nhiều backtest thường là nhiễu, không phải kỹ năng.</li>
+  </ul>
+</div>

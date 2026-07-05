@@ -1,0 +1,77 @@
+<p>Kỳ hạn <em>bắt buộc</em> bạn phải giao dịch. Một <strong>quyền chọn (option)</strong> cho bạn <em>quyền</em> nhưng không phải nghĩa vụ - và sự bất đối xứng đó khiến quyền chọn phong phú, phi tuyến, và là tâm điểm của chương này. Bài này định nghĩa quyền chọn mua (call) và bán (put), đọc biểu đồ payoff của chúng, rồi suy ra quan hệ quan trọng nhất giữa chúng: <strong>chẵn lẻ call-put (put-call parity)</strong>, một đẳng thức no-arbitrage thuần tuý khác.</p>
+
+<h2>Call, put, và payoff</h2>
+
+<p>Một <strong>quyền chọn mua (call)</strong> cho người nắm quyền <em>mua</em> tài sản cơ sở tại một <strong>giá thực hiện (strike)</strong> cố định \(K\). Một <strong>quyền chọn bán (put)</strong> cho quyền <em>bán</em> tại \(K\). Quyền chọn <strong>châu Âu (European)</strong> chỉ có thể thực hiện lúc đáo hạn \(T\); quyền chọn <strong>kiểu Mỹ (American)</strong> có thể thực hiện bất cứ lúc nào tới \(T\). Ta tập trung vào quyền chọn châu Âu, thứ mà các công thức của chương này định giá chính xác.</p>
+
+<p>Lúc đáo hạn người nắm quyền chỉ thực hiện khi có lời, nên payoff bị gãy khúc:</p>
+
+\[ \text{Payoff call} = \max(S_T - K,\, 0), \qquad \text{Payoff put} = \max(K - S_T,\, 0). \]
+
+<p>Call có lời khi cổ phiếu tăng trên \(K\); put có lời khi nó rơi dưới \(K\). Dưới giá thực hiện call hết giá trị; trên nó thì put hết giá trị. Cái <strong>khúc gãy</strong> đó - hàm \(\max\) - là nguồn gốc của mọi tính phi tuyến và mọi Greek trong các bài phía trước.</p>
+
+<h2>Trạng thái giá (moneyness), giá trị nội tại, và giá trị thời gian</h2>
+
+<p><strong>Moneyness</strong> mô tả giá giao ngay nằm ở đâu so với giá thực hiện. Với một call: <strong>có lời (ITM)</strong> khi \(S > K\), <strong>ngang giá (ATM)</strong> khi \(S \approx K\), <strong>ngoài giá (OTM)</strong> khi \(S < K\) (ngược lại với put). Trước đáo hạn, phí quyền chọn tách gọn thành hai phần:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Thành phần</th><th>Call</th><th>Ý nghĩa</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Giá trị nội tại</td><td>\(\max(S - K, 0)\)</td><td>Giá trị nếu thực hiện ngay lúc này</td></tr>
+    <tr><td>Giá trị thời gian</td><td>Phí − nội tại</td><td>Trả cho khả năng có thêm các biến động thuận lợi</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Giá trị nội tại</strong> là thứ bạn thu được khi thực hiện ngay; <strong>giá trị thời gian</strong> là phần phí trả thêm mua tính tuỳ chọn - khả năng còn lại rằng quyền chọn tiến sâu hơn vào vùng có lời. Giá trị thời gian lớn nhất khi ngang giá và suy giảm về 0 lúc đáo hạn, khi chỉ còn giá trị nội tại. Ở Bài 5 sự suy giảm này có một cái tên: <strong>Theta</strong>.</p>
+
+<h2>Chẵn lẻ call-put bằng tái tạo</h2>
+
+<p>Call và put cùng giá thực hiện và ngày đáo hạn không độc lập - no-arbitrage khoá giá của chúng lại với nhau. Xét hai danh mục, dùng logic tái tạo từ Bài 1:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Danh mục</th><th>Nắm giữ</th><th>Giá trị lúc đáo hạn nếu \(S_T > K\)</th><th>Giá trị nếu \(S_T \le K\)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A</td><td>Một call + tiền mặt \(Ke^{-rT}\)</td><td>\((S_T - K) + K = S_T\)</td><td>\(0 + K = K\)</td></tr>
+    <tr><td>B</td><td>Một put + một cổ phiếu</td><td>\(0 + S_T = S_T\)</td><td>\((K - S_T) + S_T = K\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Trong <em>mọi</em> trạng thái tương lai hai danh mục trả giống hệt nhau: \(\max(S_T, K)\). Theo no-arbitrage chúng phải có cùng chi phí hôm nay. Viết \(C\) và \(P\) cho giá call và put, \(S\) cho giá giao ngay:</p>
+
+\[ C + Ke^{-rT} = P + S \quad\Longleftrightarrow\quad \boxed{\,C - P = S - Ke^{-rT}\,}. \]
+
+<p>Đó là <strong>chẵn lẻ call-put</strong>. Chú ý giá thực hiện được chiết khấu theo lãi suất phi rủi ro, \(Ke^{-rT}\) - cùng logic giá trị hiện tại như kỳ hạn. Quan hệ này đúng với quyền chọn châu Âu bất kể mô hình nào; nó không cần giả định gì về biến động hay phân phối của cổ phiếu.</p>
+
+<div class="callout key">
+  <span class="callout-label">Vì sao chẵn lẻ mạnh mẽ</span>
+  <p>Chẵn lẻ nghĩa là bạn không bao giờ phải định giá put và call riêng rẽ. Định giá một cái, và chẵn lẻ cho cái kia miễn phí. Nó cũng nối quyền chọn với kỳ hạn: vì \(F = Se^{rT}\), một call và put ngang-giá-kỳ-hạn (strike \(K = F\)) phải có giá <strong>bằng nhau</strong>, vì \(Ke^{-rT} = Se^{rT}e^{-rT} = S\), nên \(C - P = S - S = 0\). Bất kỳ vi phạm nào cũng là kênh lợi phi rủi ro.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ - phát hiện kênh lợi chẵn lẻ</span>
+  <p>Một cổ phiếu giao dịch ở \(S = 100\), một call và put 1-năm cùng strike \(K = 100\), và \(r = 5\%\), nên \(Ke^{-rT} = 100e^{-0.05} \approx 95.12\). Chẵn lẻ đòi \(C - P = 100 - 95.12 = 4.88\). Giả sử thị trường cho \(C = 9\) và \(P = 3\), nên \(C - P = 6 > 4.88\). Call bị định giá cao tương đối so với put. Bạn <strong>bán call, mua put, mua cổ phiếu, và vay</strong> \(95.12\): tiền mặt ròng thu hôm nay là \(9 - 3 - 100 + 95.12 = 1.12\). Lúc đáo hạn các vế quyền chọn cộng cổ phiếu đáng đúng \(K = 100\), vừa hoàn khoản vay \(95.12 \times e^{0.05} = 100\). Bạn giữ lại \(1.12\) phi rủi ro. Bạn có thể kiểm chứng tất cả điều này trực tiếp trong <strong>bộ định giá Black-Scholes ở Phòng thực hành (Practice Lab)</strong>, nơi báo cáo \(C\), \(P\), và xác nhận đẳng thức chẵn lẻ khi bạn di chuyển các đầu vào.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Hướng tới một mô hình</span>
+  <p>Chẵn lẻ liên hệ một call với một put, nhưng không cho bạn biết <em>mức</em> của cái nào - muốn vậy ta cần một mô hình về cách cổ phiếu di chuyển. Hai bài tiếp theo xây đúng điều đó: cây nhị thức, rồi Black-Scholes. Cả hai định giá quyền chọn bằng tái tạo động, phiên bản trưởng thành của tái tạo tĩnh đã cho ta chẵn lẻ ở đây.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Call là quyền mua tại \(K\), put là quyền bán tại \(K\); payoff là \(\max(S_T-K,0)\) và \(\max(K-S_T,0)\).</li>
+    <li>Quyền chọn châu Âu chỉ thực hiện lúc đáo hạn; kiểu Mỹ thực hiện bất cứ lúc nào. Chương này định giá quyền chọn châu Âu.</li>
+    <li>Phí = <strong>giá trị nội tại</strong> \(\max(S-K,0)\) + <strong>giá trị thời gian</strong>; giá trị thời gian lớn nhất khi ATM và suy giảm về 0 lúc đáo hạn.</li>
+    <li><strong>Chẵn lẻ call-put</strong>: \(C - P = S - Ke^{-rT}\), một đẳng thức no-arbitrage thuần tuý không cần giả định biến động.</li>
+    <li>Chẵn lẻ định giá một quyền chọn từ cái kia và được kiểm chứng trực tiếp trong bộ định giá Black-Scholes ở Phòng thực hành.</li>
+  </ul>
+</div>

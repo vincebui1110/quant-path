@@ -1,0 +1,58 @@
+<p>Trước mọi công thức toán, sẽ hữu ích nếu biết tài chính định lượng thực sự dùng để <em>làm gì</em>. Một <strong>quant</strong> - nhà phân tích định lượng - dùng toán học, thống kê và lập trình để trả lời ba câu hỏi lặp đi lặp lại: <strong>cái này đáng giá bao nhiêu</strong>, <strong>nó rủi ro thế nào</strong>, và <strong>tôi nên đặt vị thế ra sao</strong>. Khoá học này xây dựng từ gốc bộ công cụ cần để trả lời cả ba.</p>
+
+<h2>Ý tưởng nền tảng: đối tượng nghiên cứu là sự bất định</h2>
+
+<p>Một nhà vật lý thường dự đoán được quả bóng rơi ở đâu. Một quant gần như không bao giờ dự đoán giá sẽ dừng ở đâu - và, quan trọng là, không cố làm vậy. Toàn bộ ngành này được xây trên việc coi giá hay lợi suất tương lai là một <strong>biến ngẫu nhiên</strong>: một đối tượng mà ta mô tả bằng <em>phân phối</em> các giá trị có thể, chứ không bằng một dự báo đơn lẻ.</p>
+
+<p>Sự tái định khung này là cả cuộc chơi. Một khi lợi suất là một phân phối chứ không phải một con số, những câu hỏi tưởng bất khả thi lại trở nên trả lời được:</p>
+
+<ul>
+  <li><strong>Định giá</strong> - đâu là giá công bằng cho một hợp đồng có khoản chi trả phụ thuộc vào giá tương lai bất định? (Chương 5-6.)</li>
+  <li><strong>Rủi ro</strong> - tôi nên sẵn sàng cho khoản lỗ lớn cỡ nào, và bao lâu một lần? (Chương 7.)</li>
+  <li><strong>Phân bổ</strong> - với nhiều tài sản bất định, cách pha trộn nào cho lợi suất tốt nhất trên mức rủi ro chấp nhận? (Chương 3.)</li>
+</ul>
+
+<div class="callout key">
+  <span class="callout-label">Ý tưởng cốt lõi</span>
+  <p>Tài chính định lượng không loại bỏ sự bất định; nó <em>đo lường</em> sự bất định và đưa ra quyết định tối ưu dựa trên đó. Kết quả của một mô hình hiếm khi là "giá sẽ là X" - mà là "phân phối các kết cục trông như thế này, nên đây là giá công bằng / một hạn mức rủi ro thận trọng / một cách phân bổ hiệu quả."</p>
+</div>
+
+<h2>Bức tranh nghề: quant đứng ở đâu</h2>
+
+<p>Từ "quant" bao trùm nhiều công việc khác nhau. Biết chúng giúp bạn thấy mỗi phần khoá học hướng tới đâu.</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Vai trò</th><th>Câu hỏi trung tâm</th><th>Chương liên quan</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Quant định giá phái sinh</strong></td><td>Quyền chọn hay sản phẩm cấu trúc này đáng giá bao nhiêu, và tôi phòng hộ ra sao?</td><td>5, 6</td></tr>
+    <tr><td><strong>Quant rủi ro</strong></td><td>Sổ giao dịch có thể lỗ bao nhiêu, và có nằm trong hạn mức không?</td><td>2, 7</td></tr>
+    <tr><td><strong>Nhà giao dịch hệ thống (buy-side)</strong></td><td>Tín hiệu nào dự báo lợi suất, và tôi cân trọng số & kiểm định nó thế nào?</td><td>3, 4, 8</td></tr>
+    <tr><td><strong>Quản lý danh mục / tài sản</strong></td><td>Tôi kết hợp tài sản ra sao để tối đa lợi suất trên mỗi đơn vị rủi ro?</td><td>3</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Thói quen nghề nghiệp: khiêm tốn với mô hình</h2>
+
+<p>Mọi mô hình trong khoá học đều là sự đơn giản hoá có chủ đích một thực tại rối rắm hơn. Nhà thống kê George Box nói hay nhất: <em>mọi mô hình đều sai, nhưng vài mô hình hữu ích</em>. Giá trị của một mô hình không nằm ở chỗ nó đúng, mà ở chỗ nó là cách suy luận có kỷ luật, kiểm chứng được - và các giả định của nó được nêu rõ đủ để bạn biết khi nào nên ngừng tin nó.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - đọc một lợi thế nhỏ</span>
+  <p>Mô hình của bạn định giá quyền chọn ở $5.00; thị trường yết $5.02. Đó có phải khoản lời 0.4% đang chờ được lấy? Gần như chắc chắn là không. Trước khi tin thị trường "sai," một quant kiểm tra: tôi đã dùng đúng biến động chưa? Đã tính cổ tức và chi phí vốn chưa? Mức yết đó có khớp được với khối lượng lớn không? Chín trên mười lần, một chênh lệch nhỏ là khiếm khuyết trong giả định của <em>bạn</em>, không phải tiền cho không. Phản xạ nghi ngờ chính mô hình của mình trước là điều phân biệt một người chuyên nghiệp với một con bạc.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Điều tiếp theo</span>
+  <p>Phần còn lại của Chương 1 xây dựng ngôn ngữ của sự bất định một cách chính xác: cách đo lợi suất (Bài 2), cách biến ngẫu nhiên mã hoá kỳ vọng và độ phân tán (Bài 3), những phân phối nào mô tả thị trường và chúng đánh lừa ra sao (Bài 4), cách các tài sản cùng dịch chuyển (Bài 5), và cách ước lượng mọi thứ đó từ dữ liệu hạn chế mà không tự đánh lừa mình (Bài 6).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Quant mô hình hoá <strong>phân phối</strong> của lợi suất tương lai thay vì dự đoán một giá trị đơn lẻ.</li>
+    <li>Sự tái định khung đó biến định giá, rủi ro và phân bổ thành các câu hỏi định lượng trả lời được.</li>
+    <li>"Quant" trải rộng từ định giá, rủi ro, giao dịch hệ thống tới quản lý danh mục - khoá học chạm tới cả bốn.</li>
+    <li>Khiêm tốn với mô hình - nghi ngờ giả định của chính mình trước - là kỹ năng nghề nghiệp cốt lõi.</li>
+  </ul>
+</div>

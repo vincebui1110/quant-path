@@ -1,0 +1,69 @@
+<p>The module began by insisting that prices are non-stationary and only returns can be modeled. This final lesson shows the powerful exception: sometimes two non-stationary prices are tied together so tightly that a combination of them <em>is</em> stationary. That relationship - <strong>cointegration</strong> - is the statistical bedrock of pairs trading and much of the relative-value world. But it comes wrapped in a famous trap, so we start there.</p>
+
+<h2>The spurious regression warning</h2>
+
+<p>Take two <em>independent</em> random walks - two series that have nothing to do with each other. Regress one on the other and you will very often get a large \(R^2\) and a t-statistic that screams significance. It is an illusion. Because each series wanders with a growing variance (Lesson 1), any two trending series will appear related over a finite sample even when they are causally unconnected. This is <strong>spurious regression</strong>, and it is why you cannot naively run ordinary regressions on price levels.</p>
+
+<div class="callout warn">
+  <span class="callout-label">The core danger</span>
+  <p>Standard regression theory assumes stationary variables. Applied to non-stationary prices it produces confident-looking but meaningless relationships. The classic tell: high \(R^2\) but strongly autocorrelated residuals. Correlation of price <em>levels</em> is nearly worthless; the right question is whether a specific combination of the prices is stationary.</p>
+</div>
+
+<h2>Cointegration: a stationary combination of non-stationary series</h2>
+
+<p>Two price series \(y_t\) and \(x_t\) are <strong>cointegrated</strong> if each is individually non-stationary (a random walk, integrated of order 1) but there exists a coefficient \(\gamma\) such that the linear combination</p>
+
+\[ s_t = y_t - \gamma\, x_t \]
+
+<p>is stationary. The combination \(s_t\) is the <strong>spread</strong>, and \(\gamma\) is the hedge ratio. Economically, the two assets share a common stochastic trend - they wander, but they wander <em>together</em>, and the spread between them is tethered. Whenever the spread stretches away from its mean, the tether pulls it back. This is a far deeper relationship than correlation: correlation is about the co-movement of returns over short intervals, while cointegration is a long-run equilibrium in the levels.</p>
+
+<div class="callout key">
+  <span class="callout-label">Correlation vs cointegration</span>
+  <p>Two assets can be highly correlated day-to-day yet drift apart forever (no equilibrium). Two others can have low daily correlation yet be firmly cointegrated (always dragged back into line). Pairs trading needs the second property, not the first. Correlation is a statement about returns; cointegration is a statement about the long-run relationship of prices.</p>
+</div>
+
+<h2>The spread as a mean-reverting series</h2>
+
+<p>If \(s_t\) is stationary, it behaves like the mean-reverting AR(1) of Lesson 2: high values are followed by declines, low values by rises, pulling back toward a long-run mean \(\mu_s\). That is a tradable signal. We standardize the spread into a <strong>z-score</strong> that says how many standard deviations it currently sits from its mean:</p>
+
+\[ z_t = \frac{s_t - \mu_s}{\sigma_s}. \]
+
+<p>The z-score is the trading dashboard. A large positive \(z\) means the spread is unusually wide (\(y\) rich relative to \(x\)); a large negative \(z\) means it is unusually narrow.</p>
+
+<h2>Pairs trading: trading the z-score</h2>
+
+<p>A pairs trade is a bet that the spread reverts, taken market-neutral so that the broad market's direction cancels out. The mechanics are symmetric around the z-score:</p>
+
+<ul>
+  <li><strong>Entry, \(z \ge +2\):</strong> the spread is stretched high, so short it - short 1 unit of \(y\), long \(\gamma\) units of \(x\) - expecting it to fall.</li>
+  <li><strong>Entry, \(z \le -2\):</strong> the spread is stretched low, so buy it - long 1 unit of \(y\), short \(\gamma\) units of \(x\).</li>
+  <li><strong>Exit, \(z \to 0\):</strong> the spread has reverted to its mean; close both legs and bank the convergence.</li>
+  <li><strong>Stop, \(|z|\) keeps growing (say beyond 3-4):</strong> the relationship may have broken; cut the loss.</li>
+</ul>
+
+<div class="example">
+  <span class="example-label">Worked example - a spread z-score signal</span>
+  <p>Two refiners, A and B, are cointegrated with hedge ratio \(\gamma = 1.5\): historically \(s_t = P^A_t - 1.5\,P^B_t\) is stationary with mean \(\mu_s = \$2.00\) and standard deviation \(\sigma_s = \$0.80\). Today \(P^A = \$52\) and \(P^B = \$32\), so the spread is \(s_t = 52 - 1.5(32) = 52 - 48 = \$4.00\). The z-score is</p>
+  \[ z_t = \frac{4.00 - 2.00}{0.80} = \frac{2.00}{0.80} = 2.5. \]
+  <p>At \(z = 2.5\) the spread is 2.5 standard deviations rich. The signal is to <strong>short the spread</strong>: short 1 share of A and long 1.5 shares of B. If the pair reverts to its mean of \$2.00, the spread falls by \$2.00 per unit and the position profits regardless of whether the whole sector rose or fell - the market exposure is hedged out. The trader exits as \(z\) returns toward 0, and holds a stop in case the tether has snapped.</p>
+</div>
+
+<h2>The continuous-time analog and the standing risk</h2>
+
+<p>The natural continuous-time model of a mean-reverting spread is the <strong>Ornstein-Uhlenbeck process</strong>, \(ds_t = \kappa(\mu_s - s_t)\,dt + \sigma\,dW_t\), where \(\kappa\) sets the speed of reversion (its half-life is \(\ln 2 / \kappa\)) and \(dW_t\) is the random shock. It is the diffusion limit of the AR(1) and the formal object behind these strategies - we build it properly in Module 5 on stochastic processes.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Cointegration can break</span>
+  <p>The entire trade rests on the relationship holding, and it is estimated from history - it is not a law of nature. A merger, a regulatory shift, a broken supply link, or a structural change can sever the cointegration, and then the spread does not revert; it trends away and the "mean-reversion" trade becomes an unhedged directional loss. This is why live pairs trading pairs the z-score with stop-losses, ongoing re-testing of the cointegration, and the position-sizing discipline of Module 7. A backtest that assumes the relationship is permanent is exactly the kind of overfitting Module 1 warned against.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li><strong>Spurious regression</strong>: regressing one non-stationary price on another gives falsely significant results; correlation of price levels is nearly meaningless.</li>
+    <li><strong>Cointegration</strong>: two non-stationary series whose linear combination \(s_t = y_t - \gamma x_t\) (the spread) is stationary and mean-reverting - a long-run equilibrium, stronger than correlation.</li>
+    <li>Standardizing the spread gives a <strong>z-score</strong>; pairs trading shorts the spread when \(z\) is high, buys it when \(z\) is low, and exits as \(z \to 0\), market-neutral throughout.</li>
+    <li>The <strong>Ornstein-Uhlenbeck</strong> process is the continuous-time analog of the mean-reverting spread (Module 5).</li>
+    <li>The key risk is that <strong>cointegration breaks</strong>; disciplined stops, re-testing, and risk sizing (Module 7) are essential.</li>
+  </ul>
+</div>

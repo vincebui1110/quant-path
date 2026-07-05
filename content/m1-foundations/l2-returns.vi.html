@@ -1,0 +1,55 @@
+<p>Mọi thứ trong khoá học được biểu diễn bằng <strong>lợi suất</strong>, không phải giá. Giá $340 tự nó không nói lên gì; lợi suất +2.1% thì so sánh được giữa các cổ phiếu, các ngày và các loại tiền tệ. Nhưng có hai cách khác nhau để định nghĩa lợi suất, và chọn sai cách sẽ âm thầm làm hỏng các tính toán. Bài này xác định rõ cả hai.</p>
+
+<h2>Lợi suất đơn (số học)</h2>
+
+<p><strong>Lợi suất đơn</strong> trong một kỳ là tỷ lệ thay đổi giá, gồm cả thu nhập như cổ tức \(D\):</p>
+
+\[ R_t = \frac{P_t - P_{t-1} + D_t}{P_{t-1}} = \frac{P_t + D_t}{P_{t-1}} - 1. \]
+
+<p>Nếu một cổ phiếu đi từ \(100\) lên \(110\) không có cổ tức, \(R = 110/100 - 1 = 0.10\), tức 10%. Lợi suất đơn có một tính chất không thể thiếu: <strong>chúng cộng được theo tài sản</strong>. Lợi suất danh mục là bình quân gia quyền lợi suất đơn của các khoản nắm giữ, \(R_p = \sum_i w_i R_i\). Đó là lý do toán danh mục (Chương 3) luôn dùng chúng.</p>
+
+<h2>Log return (gộp lãi liên tục)</h2>
+
+<p><strong>Log return</strong> là logarit tự nhiên của tỷ số giá:</p>
+
+\[ r_t = \ln\!\left(\frac{P_t}{P_{t-1}}\right) = \ln(1 + R_t). \]
+
+<p>Log return có tính chất bổ sung: <strong>chúng cộng được theo thời gian</strong>. Log return hai ngày đúng bằng tổng hai log return từng ngày, vì logarit biến phép nhân các tỷ số giá thành phép cộng:</p>
+
+\[ \ln\!\left(\frac{P_2}{P_0}\right) = \ln\!\left(\frac{P_2}{P_1}\cdot\frac{P_1}{P_0}\right) = \ln\!\frac{P_2}{P_1} + \ln\!\frac{P_1}{P_0}. \]
+
+<div class="callout key">
+  <span class="callout-label">Quy tắc thực dụng</span>
+  <p>Dùng <strong>lợi suất đơn để cộng theo tài sản</strong> (danh mục), và <strong>log return để cộng theo thời gian</strong> (tăng trưởng nhiều kỳ, và các mô hình ở Chương 4-6). Với lợi suất nhỏ, hai cách gần bằng nhau, vì \(\ln(1+R)\approx R\) khi \(R\) nhỏ.</p>
+</div>
+
+<h2>Vì sao khác biệt này quan trọng: vòng khứ hồi</h2>
+
+<div class="example">
+  <span class="example-label">Ví dụ</span>
+  <p>Một cổ phiếu tăng từ \(100\) lên \(110\), rồi rơi về \(100\). Hai lợi suất đơn là \(+10\%\) và \(-9.09\%\) (mức rơi là \(10/110\)). Tổng của chúng là \(+0.91\%\) - <em>dương</em>, dù giá không đổi! Lợi suất đơn không cộng lại bằng 0 sau một vòng khứ hồi.</p>
+  <p>Log return hành xử đúng: \(\ln(110/100) + \ln(100/110) = \ln(110/100) - \ln(110/100) = 0\). Giá trở về điểm xuất phát, và tổng log return cũng vậy.</p>
+</div>
+
+<h2>Cộng theo thời gian và quy đổi ra năm</h2>
+
+<p>Vì log return cộng được theo thời gian, trung bình co giãn <em>tuyến tính</em> theo số kỳ. Nếu log return ngày trung bình là \(\bar r\), log return năm kỳ vọng qua \(252\) ngày giao dịch là</p>
+
+\[ \bar r_{\text{năm}} \approx 252\,\bar r. \]
+
+<p>Vậy trung bình ngày \(0.0004\) quy đổi ra khoảng \(252 \times 0.0004 \approx 0.101\), tức chừng 10% một năm. Nhớ "nhân 252" cho <em>trung bình</em>. Biến động thì khác - nó co giãn theo \(\sqrt{252}\), điều ta sẽ chứng minh ở chương sau và dùng khắp nơi về sau.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Bẫy thường gặp</span>
+  <p>Đừng lấy trung bình các lợi suất đơn rồi gộp lãi như thể đó là tăng trưởng thực. Qua nhiều kỳ, tăng trưởng thực là <em>tích</em> các lợi suất gộp \(\prod_t (1+R_t)\), mà trung bình số học sẽ phóng đại (chênh lệch này chính là khác biệt giữa trung bình số học và trung bình hình học). Log return né được bẫy vì cộng chúng rồi lấy mũ e sẽ khôi phục đúng tăng trưởng gộp: \(P_T/P_0 = \exp(\sum_t r_t)\).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Lợi suất đơn là \(R_t = P_t/P_{t-1} - 1\); log return là \(r_t = \ln(P_t/P_{t-1}) = \ln(1+R_t)\).</li>
+    <li>Lợi suất đơn <strong>cộng theo tài sản</strong> (danh mục); log return <strong>cộng theo thời gian</strong> (gộp lãi).</li>
+    <li>Sau một vòng khứ hồi, tổng lợi suất đơn không bằng 0, nhưng tổng log return thì bằng 0 - một lý do công việc chuỗi thời gian dùng log.</li>
+    <li>Trung bình log return quy đổi năm bằng cách nhân với số kỳ (vd \(\times 252\)); biến động thì co giãn theo \(\sqrt{252}\).</li>
+  </ul>
+</div>

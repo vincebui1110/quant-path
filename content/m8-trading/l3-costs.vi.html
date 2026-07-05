@@ -1,0 +1,55 @@
+<p>Một backtest bỏ qua chi phí là đang đo một chiến lược không tồn tại. Mỗi giao dịch trả một khoản phí cầu đường, và khoản phí đó dồn lại theo mức độ bạn giao dịch thường xuyên. Bài này lấy alpha <em>gộp (gross)</em> đẹp đẽ của các bài trước và bắt nó chịu ma sát của thế giới thật, nơi nhiều chiến lược lộng lẫy âm thầm chết. Phân biệt giữa hiệu quả <strong>gộp (gross)</strong> và <strong>ròng (net)</strong> chính là khác biệt giữa một lợi thế trên giấy và một lợi thế thật.</p>
+
+<h2>Ba tầng chi phí</h2>
+
+<p><strong>Hoa hồng (commission)</strong> là phí tường minh trả cho môi giới và sàn - nhỏ và đang giảm, nhưng có thật. <strong>Chênh lệch mua-bán (bid-ask spread)</strong> là khoảng cách giữa giá mua và giá bán tốt nhất: một taker mua ở giá bán (ask) rồi sau đó bán ở giá mua (bid) mất trọn spread trong một vòng khứ hồi, dù giá giữa (mid) không hề đổi. <strong>Trượt giá (slippage)</strong> là chênh lệch giữa giá bạn kỳ vọng khi quyết định giao dịch và giá bạn thực sự nhận. Cùng nhau đây là các chi phí thấy được; cái tinh vi là tác động thị trường.</p>
+
+<div class="callout note">
+  <span class="callout-label">Tác động thị trường (market impact)</span>
+  <p>Chính việc giao dịch của bạn đẩy giá đi ngược lại bạn. Mua đẩy giá lên khi bạn tiêu thụ thanh khoản đang nằm trong sổ lệnh; lệnh càng lớn so với khối lượng có sẵn, giá khớp trung bình càng tệ. Tác động không phải một khoản phí ai đó thu của bạn - nó là thị trường định giá lại để đáp lại nhu cầu của bạn.</p>
+</div>
+
+<h2>Định luật căn bậc hai của tác động</h2>
+
+<p>Một quy tắc ngón tay cái dùng rộng rãi là tác động thị trường tăng xấp xỉ theo <em>căn bậc hai</em> của kích thước lệnh so với khối lượng ngày:</p>
+
+\[ \text{impact} \;\approx\; \kappa\,\sigma\,\sqrt{\frac{Q}{V}}, \]
+
+<p>với \(Q\) là lượng giao dịch, \(V\) là khối lượng ngày, \(\sigma\) là biến động, và \(\kappa\) là hằng số cỡ đơn vị. Dạng \(\sqrt{\text{size}}\) rất quan trọng: nhân đôi lệnh không làm nhân đôi tác động, nhưng tác động vẫn tăng không giới hạn khi bạn phóng to quy mô. Chính tính lõm này cuối cùng đặt trần cho lượng tiền một chiến lược có thể vận hành - <strong>năng lực hấp thụ (capacity)</strong> của nó.</p>
+
+<h2>Vòng quay bào mòn alpha gộp</h2>
+
+<p><strong>Vòng quay (turnover)</strong> đo bạn thay bao nhiêu phần danh mục mỗi kỳ. Lực cản chi phí bằng vòng quay nhân chi phí mỗi đơn vị giao dịch, và nó trừ thẳng vào lợi suất gộp:</p>
+
+\[ r_{\text{net}} \;=\; r_{\text{gross}} \;-\; (\text{vòng quay}) \times (\text{chi phí mỗi giao dịch}). \]
+
+<p>Vì tỷ số Sharpe (Chương 2) là lợi suất chia biến động, và chi phí cắt tử số trong khi hầu như không đụng mẫu số, nên <strong>Sharpe ròng</strong> có thể thấp hơn Sharpe gộp một cách kịch tính. Một tín hiệu tần suất cao với Sharpe gộp thiên đường và vòng quay khổng lồ thường ròng lại thành số không.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - gộp đối lại ròng</span>
+  <p>Một chiến lược kiếm lợi suất gộp \(12\%\) mỗi năm với biến động \(6\%\), một Sharpe gộp lộng lẫy \(12/6 = 2.0\). Nhưng nó tái cân bằng toàn bộ mỗi tuần - khoảng \(50\) lần một năm - và mỗi giao dịch khứ hồi tốn \(10\) điểm cơ bản (\(0.10\%\)) gộp cả spread và tác động.</p>
+  <p>Vòng quay năm khoảng \(50 \times 100\% = 5000\%\), tức \(50\) vòng khứ hồi. Lực cản chi phí là</p>
+  <p>\[ 50 \times 0.10\% = 5.0\% \text{ mỗi năm.} \]</p>
+  <p>Vậy \(r_{\text{net}} = 12\% - 5\% = 7\%\), và nếu biến động không đổi thì Sharpe ròng rơi xuống \(7/6 \approx 1.17\). Vẫn giao dịch được - nhưng gần một nửa lợi thế biểu kiến là ảo ảnh. Đẩy vòng quay lên hàng ngày (250 vòng khứ hồi) thì lực cản thành \(25\%\), biến một chiến lược gộp \(+12\%\) thành lỗ ròng \(-13\%\). Cùng đúng một tín hiệu là kẻ thắng hay thảm hoạ chỉ tuỳ vào việc bạn giao dịch nó mạnh tay đến đâu.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Năng lực hấp thụ: trần quy mô</span>
+  <p>Vì tác động tăng theo \(\sqrt{Q/V}\), chi phí tăng khi bạn triển khai nhiều vốn hơn. Mọi chiến lược có một <strong>năng lực hấp thụ (capacity)</strong> - lượng tài sản quản lý mà vượt qua đó, đồng vốn biên tốn nhiều chi phí giao dịch hơn alpha nó kiếm. Chiến lược nhỏ, nhanh nhẹn có thể đăng lợi suất phần trăm khổng lồ chính vì chúng quá nhỏ để làm động thị trường; phóng to lên thì cùng lợi thế đó chết. Năng lực hấp thụ là lý do một ý tưởng xuất sắc và một <em>doanh nghiệp</em> xuất sắc không phải là một.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Vì sao backtest gộp đẹp có thể vô giá trị</span>
+  <p>Hiệu quả gộp tâng bốc các tín hiệu nhanh nhất, vòng quay cao nhất - đúng những cái mà chi phí trừng phạt nặng nhất. Một người backtest báo cáo Sharpe gộp là đang báo cáo một điều viển vông. Luôn mô hình hoá spread, hoa hồng, và tác động thực tế, và luôn phán xét trên số ròng. Nếu một chiến lược chỉ chạy được trước chi phí, thì nó không chạy được.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Giao dịch thật trả hoa hồng, chênh lệch mua-bán, trượt giá, và tác động thị trường; tác động là thị trường định giá lại ngược nhu cầu của chính bạn.</li>
+    <li>Tác động thị trường tăng xấp xỉ theo \(\sqrt{\text{size}}\) - định luật căn bậc hai - nên chi phí mỗi đồng tăng khi bạn phóng to, đặt trần năng lực hấp thụ của chiến lược.</li>
+    <li>Lợi suất ròng bằng lợi suất gộp trừ vòng quay nhân chi phí mỗi giao dịch; vòng quay cao có thể xoá sạch cả một alpha gộp lớn.</li>
+    <li>Sharpe ròng (Chương 2) là con số trung thực; cùng một tín hiệu có thể thắng hay thua chỉ tuỳ vào vòng quay.</li>
+    <li>Một backtest gộp đẹp mà bỏ qua chi phí là vô giá trị - nếu nó chỉ chạy được trước chi phí, thì nó không chạy được.</li>
+  </ul>
+</div>

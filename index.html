@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quant Path - Learn Quantitative Finance Seriously</title>
+  <meta name="description" content="An open, self-paced, bilingual (English / Tiếng Việt) course on quantitative finance - from the probability and statistics of returns to portfolio theory, stochastic calculus, derivatives pricing, risk, and an interactive practice lab.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 27 H28' fill='none' stroke='%230E8F86' stroke-width='1.4' stroke-linecap='round' opacity='0.4'/%3E%3Cpath d='M5 22 L11 15 L15 19 L20 9 L27 5' fill='none' stroke='%230E8F86' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27' cy='5' r='2.4' fill='%230E8F86'/%3E%3C/svg%3E">
+
+  <!-- Vendored KaTeX (offline, no CDN) -->
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <header class="site-header" id="app-header"></header>
+
+  <main id="app"></main>
+
+  <footer class="site-footer" id="app-footer"></footer>
+
+  <!-- Engine first: defines QP.registerModule, then boots on DOMContentLoaded (after all sync scripts below have registered their modules). -->
+  <script src="assets/app.js"></script>
+
+  <!-- Interactive practice lab (defines QP_LAB, used at route time) -->
+  <script src="assets/lab.js"></script>
+
+  <!-- Content modules (each self-registers via QP.registerModule). Order here does not matter; module.order sorts. -->
+  <script src="content/m1-foundations/module.js"></script>
+  <script src="content/m2-returns/module.js"></script>
+  <script src="content/m3-portfolio/module.js"></script>
+  <script src="content/m4-timeseries/module.js"></script>
+  <script src="content/m5-stochastic/module.js"></script>
+  <script src="content/m6-derivatives/module.js"></script>
+  <script src="content/m7-risk/module.js"></script>
+  <script src="content/m8-trading/module.js"></script>
+</body>
+</html>

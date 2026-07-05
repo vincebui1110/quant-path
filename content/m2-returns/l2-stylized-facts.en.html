@@ -1,0 +1,54 @@
+<p>If you download decades of returns for almost any liquid asset - a stock, an index, a currency, a commodity - and study their statistics, you keep finding the same handful of patterns. They show up across markets, across eras, and across asset classes, which is why they are called the <strong>stylized facts</strong> of returns. Rama Cont's classic survey catalogues them; any model of returns that fails to reproduce them is suspect. This lesson walks through the essential five.</p>
+
+<h2>1. Returns have almost no autocorrelation</h2>
+
+<p>The linear autocorrelation of returns - the correlation of \(r_t\) with \(r_{t-k}\) - is statistically indistinguishable from zero beyond very short lags. In plain terms, you cannot forecast the <em>direction</em> of tomorrow's return from the past sequence of returns. This is the empirical face of <strong>weak-form efficiency</strong>: prices already reflect the information in past prices, so simple trend rules have no reliable linear edge.</p>
+
+<div class="callout note">
+  <span class="callout-label">"Unpredictable" is narrower than it sounds</span>
+  <p>Zero autocorrelation of returns does <em>not</em> mean returns are independent, and it does not mean nothing about them is predictable. It is a statement about the <em>sign and level</em> of returns being linearly unforecastable. As we are about to see, the <em>magnitude</em> of returns is highly predictable - a crucial distinction.</p>
+</div>
+
+<h2>2. Volatility clustering</h2>
+
+<p>Look at a price chart during a crisis and you see turbulent days bunched together; look at a calm stretch and quiet days bunch together too. Formally: while returns themselves are uncorrelated, <strong>squared and absolute returns are strongly and persistently autocorrelated</strong>. A large move today - up or down - makes a large move tomorrow more likely. Mandelbrot noted this in 1963: "large changes tend to be followed by large changes, of either sign, and small changes by small changes."</p>
+
+<p>This is <strong>volatility clustering</strong>, and it is the single most important departure from the naive iid picture. It means volatility is itself a time-varying, forecastable quantity. Capturing it is the entire purpose of the <strong>GARCH family of models in Module 4</strong>, which let today's variance depend on recent squared returns and recent variance.</p>
+
+<div class="callout key">
+  <span class="callout-label">Sign versus size</span>
+  <p>The two facts together are the heart of return behavior: the <em>sign</em> of the next return is unpredictable (near-zero return autocorrelation), but the <em>size</em> of the next return is quite predictable (positive autocorrelation in \(|r_t|\) and \(r_t^2\)). Direction is efficient; magnitude is not.</p>
+</div>
+
+<h2>3. Fat tails (leptokurtosis)</h2>
+
+<p>Daily returns have far more probability in their tails than a normal distribution allows. Extreme moves - the crashes and the melt-ups - occur much more often than a bell curve predicts. Statistically this shows up as <strong>excess kurtosis</strong> well above zero (the normal's kurtosis is 3, so excess kurtosis is 0; equity returns routinely show excess kurtosis of 3 to 10 or more at the daily frequency). A "six-sigma" daily move should be a once-in-millennia event under normality; in real markets they arrive every few years. This is why the normal distribution is a dangerous default for risk, a theme from Module 1 that recurs throughout.</p>
+
+<h2>4. Negative skew and the leverage effect</h2>
+
+<p>Equity returns are typically <strong>negatively skewed</strong>: the left tail is fatter and longer than the right. Markets tend to "take the stairs up and the elevator down" - grinding gains are interrupted by sharp, violent declines. A closely related regularity is the <strong>leverage effect</strong>: volatility tends to rise when prices fall more than when they rise, so downside and volatility are entangled. One story is mechanical - as a firm's equity falls, its debt-to-equity (leverage) rises, making the equity riskier - though the effect is stronger than leverage alone can explain, and part of it is simply fear-driven selling. Either way, the asymmetry means downside risk deserves its own treatment, which the next lesson provides.</p>
+
+<h2>5. Aggregational Gaussianity</h2>
+
+<p>Here is the reassuring counterpoint to fat tails. As you aggregate returns to longer horizons - daily to weekly to monthly to annual - their distribution looks <strong>progressively more normal</strong>. The sharp peak and fat tails of daily returns soften; monthly returns are much closer to Gaussian. This is a central-limit-like effect: summing many weakly dependent shocks pulls the distribution toward normality, even though the dependence (volatility clustering) slows the convergence.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - reading the facts together</span>
+  <p>Suppose a daily equity return series shows: return autocorrelation at lag 1 of \(0.01\) (essentially zero), squared-return autocorrelation at lag 1 of \(0.25\) (large and positive), sample skewness of \(-0.6\), and excess kurtosis of \(+7\). Read as a whole: direction is unpredictable (fact 1), but volatility clusters strongly (fact 2), crashes are more likely and more severe than gains (fact 4), and extreme days of either sign are far more common than a normal predicts (fact 3). This profile is utterly typical - and no single Gaussian iid model can produce it. That gap is what the rest of this course exists to fill.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Modeling consequence</span>
+  <p>A model that assumes normal, iid returns will simultaneously understate tail risk, miss the clustering that makes risk forecastable, and ignore the downside asymmetry investors care most about. The stylized facts are the checklist any serious return model - GARCH, jump-diffusion, stochastic volatility - is built to satisfy.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Returns have near-zero autocorrelation: direction is linearly unforecastable (weak-form efficiency).</li>
+    <li>Volatility clusters: squared and absolute returns are strongly autocorrelated, so magnitude is predictable - the motivation for GARCH in Module 4.</li>
+    <li>Returns are fat-tailed (leptokurtic): extreme moves are far more common than the normal distribution allows.</li>
+    <li>Equity returns are negatively skewed, and the leverage effect ties falling prices to rising volatility.</li>
+    <li>Aggregational Gaussianity: returns look more normal at longer horizons, so normality is safer for monthly/annual than daily data.</li>
+  </ul>
+</div>

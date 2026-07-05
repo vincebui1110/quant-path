@@ -1,0 +1,75 @@
+<p>CAPM đẹp, và nó không hẳn đúng. Nhiều thập kỷ dữ liệu cho thấy một nhân tố thị trường duy nhất để lại quá nhiều thứ không giải thích được - những alpha dai dẳng thực chất là đền bù cho các rủi ro mà CAPM chưa bao giờ gọi tên. Bài kết này kể câu chuyện về những gì đến tiếp theo: Lý thuyết định giá kinh doanh chênh lệch, các nhân tố Fama-French, và quan điểm hiện đại rằng lợi suất kỳ vọng được trả cho mức phơi nhiễm với <em>nhiều</em> rủi ro hệ thống, không chỉ một.</p>
+
+<h2>Nơi CAPM đổ vỡ</h2>
+
+<p>Về thực nghiệm, phân loại cổ phiếu theo các đặc điểm đơn giản tạo ra khác biệt lợi suất mà CAPM không giải thích nổi. Hai trong số bền bỉ nhất:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Bất thường</th><th>Quan sát</th><th>Vấn đề của CAPM</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Quy mô</td><td>Cổ phiếu vốn hoá nhỏ trong lịch sử vượt lợi suất vốn hoá lớn nhiều hơn mức beta dự đoán</td><td>Riêng beta không giải thích được khoảng cách</td></tr>
+    <tr><td>Giá trị</td><td>Cổ phiếu book-to-market cao (rẻ) thắng cổ phiếu book-to-market thấp (hào nhoáng)</td><td>Alpha dương nơi CAPM nói bằng 0</td></tr>
+    <tr><td>Động lượng</td><td>Kẻ thắng gần đây tiếp tục thắng trong 3-12 tháng</td><td>Không giải thích được bằng rủi ro thị trường</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>CAPM dự đoán mọi alpha này đều phải bằng 0. Chúng không bằng 0, và dai dẳng qua nhiều thập kỷ và nhiều quốc gia. Hoặc nhà đầu tư phi lý một cách hệ thống, hoặc beta không phải toàn bộ câu chuyện về rủi ro hệ thống. Chương trình mô hình nhân tố chọn quan điểm thứ hai.</p>
+
+<h2>Lý thuyết định giá kinh doanh chênh lệch: định giá không cần danh mục thị trường</h2>
+
+<p><strong>Lý thuyết định giá kinh doanh chênh lệch</strong> (APT, 1976) của Stephen Ross đưa ra một nền tảng linh hoạt hơn. Giả sử lợi suất bị chi phối bởi nhiều nhân tố chung \(F_1,\dots,F_k\):</p>
+
+\[ R_i = \mathbb{E}[R_i] + \beta_{i1}F_1 + \cdots + \beta_{ik}F_k + \varepsilon_i, \]
+
+<p>trong đó mỗi \(\beta_{ik}\) là mức tải của tài sản lên nhân tố \(k\) và \(\varepsilon_i\) là nhiễu riêng lẻ đa dạng hoá được. APT sau đó lập luận từ <strong>không kinh doanh chênh lệch</strong>: nếu một danh mục đa dạng hoá tốt có phơi nhiễm bằng 0 với mọi nhân tố nhưng vẫn kiếm được lợi suất vượt trội kỳ vọng khác 0, giới giao dịch có thể dựng một cỗ máy in tiền không rủi ro và sẽ chênh lệch cái định giá sai đó về 0. Loại bỏ điều đó buộc lợi suất kỳ vọng phải là tổ hợp tuyến tính của các mức phơi nhiễm nhân tố:</p>
+
+\[ \mathbb{E}[R_i] - r_f = \beta_{i1}\lambda_1 + \cdots + \beta_{ik}\lambda_k, \]
+
+<p>trong đó mỗi \(\lambda_k\) là phần bù rủi ro cho nhân tố \(k\). CAPM chỉ là trường hợp đặc biệt với một nhân tố - thị trường.</p>
+
+<div class="callout key">
+  <span class="callout-label">APT và CAPM</span>
+  <p>CAPM suy ra một nhân tố từ một trạng thái cân bằng nơi mọi người tối ưu và giữ thị trường. APT cho phép nhiều nhân tố và chỉ cần rằng cơ hội kinh doanh chênh lệch không dai dẳng - một giả định yếu hơn nhiều, bền vững hơn nhiều. Nó không cho bạn biết các nhân tố <em>là gì</em>; đó là câu hỏi thực nghiệm, mà Fama và French trả lời.</p>
+</div>
+
+<h2>Mô hình ba nhân tố Fama-French</h2>
+
+<p>Eugene Fama và Kenneth French (1993) làm các nhân tố trở nên cụ thể. Họ thêm hai nhân tố vào nhân tố thị trường, mỗi cái được xây như một danh mục mua-bán khống:</p>
+
+<ul>
+  <li><strong>SMB</strong> ("small minus big", nhỏ trừ lớn): lợi suất cổ phiếu vốn hoá nhỏ trừ vốn hoá lớn - phần bù <em>quy mô</em>.</li>
+  <li><strong>HML</strong> ("high minus low", cao trừ thấp): lợi suất cổ phiếu book-to-market cao (giá trị) trừ book-to-market thấp (tăng trưởng) - phần bù <em>giá trị</em>.</li>
+</ul>
+
+<p>Mô hình hồi quy lợi suất vượt trội của một tài sản trên cả ba:</p>
+
+\[ \mathbb{E}[R_i] - r_f = \beta_i^{\text{mkt}}(\mathbb{E}[R_m]-r_f) + \beta_i^{\text{smb}}\,\text{SMB} + \beta_i^{\text{hml}}\,\text{HML}. \]
+
+<p>Thêm quy mô và giá trị làm co mạnh các alpha không giải thích được từng hành hạ CAPM. Một nhân tố thứ tư, <strong>động lượng</strong> (Carhart, 1997), và sau đó các nhân tố lợi nhuận và đầu tư của Fama-French, mở rộng mô hình thêm nữa. Mỗi nhân tố được diễn giải như một rủi ro hệ thống riêng biệt kiếm phần bù của riêng nó.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - phân rã lợi suất của một quỹ</span>
+  <p>Một quỹ giá trị vốn hoá nhỏ kiếm 8% trên lãi suất phi rủi ro, và một khớp CAPM ngây thơ với beta thị trường 0.9 và phần bù thị trường 6% chỉ giải thích \(0.9\times6\% = 5.4\%\), để lại alpha biểu kiến 2.6%. Giờ thêm các nhân tố khác: quỹ tải \(\beta^{\text{smb}}=0.6\) trên phần bù quy mô 2% (+1.2%) và \(\beta^{\text{hml}}=0.5\) trên phần bù giá trị 3% (+1.5%). Mô hình ba nhân tố giải thích \(5.4+1.2+1.5 = 8.1\%\) - về cơ bản là toàn bộ lợi suất. Cái trông như "alpha" của nhà quản lý dưới CAPM thực ra chỉ là mức phơi nhiễm được trả tiền với các nhân tố quy mô và giá trị, một bài học tỉnh táo cho bất cứ ai mua quỹ dựa trên thành tích thô của nó.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Đầu tư theo nhân tố ngày nay</span>
+  <p><strong>Đầu tư theo nhân tố</strong> hiện đại (hay "smart beta") biến lý thuyết này thành sản phẩm: các quỹ cố ý nghiêng về giá trị, quy mô, động lượng, chất lượng, hoặc biến động thấp để thu hoạch phần bù tương ứng một cách rẻ và có hệ thống. Việc mỗi phần bù là đền bù thực cho rủi ro, một sai lầm hành vi dai dẳng, hay một sản phẩm thống kê của đào mỏ dữ liệu vẫn đang được tranh luận sôi nổi - một tiếng vọng hợp cảnh của lời cảnh báo ở Chương 1 về việc bị đánh lừa bởi quá ít dữ liệu.</p>
+</div>
+
+<p>Điều đó khép lại Chương 3. Bạn bắt đầu với đa dạng hoá triệt tiêu rủi ro riêng lẻ, xây biên hiệu quả, thêm một tài sản phi rủi ro để đạt CML và danh mục tiếp tuyến, để trạng thái cân bằng biến danh mục đó thành thị trường và cho ra CAPM, và cuối cùng tổng quát hoá lên một thế giới nhiều rủi ro được định giá. Mạch xuyên suốt không bao giờ đổi: <strong>chỉ rủi ro hệ thống được đền bù</strong> - các mô hình chỉ tranh luận về việc có bao nhiêu loại.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>CAPM thất bại về thực nghiệm: quy mô, giá trị, và động lượng tạo ra lợi suất mà một nhân tố thị trường duy nhất không giải thích được.</li>
+    <li><strong>APT</strong> (Ross, 1976) định giá tài sản như tổ hợp tuyến tính của các mức phơi nhiễm với nhiều nhân tố hệ thống, biện minh bằng không kinh doanh chênh lệch chứ không phải bằng việc mọi người giữ thị trường.</li>
+    <li><strong>Mô hình ba nhân tố Fama-French</strong> thêm <strong>SMB</strong> (quy mô) và <strong>HML</strong> (giá trị) vào nhân tố thị trường; động lượng và các nhân tố khác mở rộng nó.</li>
+    <li>Mỗi nhân tố là một phần bù rủi ro hệ thống riêng biệt; phần lớn "alpha" biểu kiến thực ra là phơi nhiễm nhân tố trá hình.</li>
+    <li><strong>Đầu tư theo nhân tố</strong> biến các phần bù này thành sản phẩm, dù nguồn gốc thật của chúng (rủi ro, hành vi, hay đào mỏ dữ liệu) vẫn còn tranh luận.</li>
+  </ul>
+</div>

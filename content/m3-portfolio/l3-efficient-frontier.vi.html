@@ -1,0 +1,55 @@
+<p>Với hai tài sản, tập danh mục là một đường cong đơn lẻ. Với \(n\) tài sản nó lấp đầy cả một vùng, và những danh mục thú vị sống ở biên của nó. Bài này tổng quát hoá sự đánh đổi hai tài sản lên nhiều tài sản, định nghĩa <strong>biên hiệu quả</strong>, phát biểu bài toán tối ưu tạo ra nó, và kết thúc bằng lời cảnh báo tỉnh táo mà mọi người hành nghề đều học được theo cách khó nhọc: biên chỉ đáng tin cậy bằng đúng các con số bạn nạp vào.</p>
+
+<h2>Từ hai tài sản tới tập khả thi</h2>
+
+<p>Với \(n\) tài sản, một danh mục là vector trọng số \(\mathbf{w}=(w_1,\dots,w_n)\) với \(\sum_i w_i = 1\). Lợi suất kỳ vọng và phương sai của nó dùng các đối tượng từ Chương 1:</p>
+
+\[ \mathbb{E}[R_p] = \mathbf{w}^\top\boldsymbol{\mu}, \qquad \sigma_p^2 = \mathbf{w}^\top\Sigma\,\mathbf{w}, \]
+
+<p>trong đó \(\boldsymbol\mu\) là vector lợi suất kỳ vọng và \(\Sigma\) là ma trận hiệp phương sai. Khi bạn thay đổi trọng số qua mọi tổ hợp được phép, các điểm \((\sigma_p,\ \mathbb{E}[R_p])\) quét ra một vùng đặc trong không gian rủi ro - lợi suất - <strong>tập khả thi</strong>. Biên trái của nó là một đường cong hình viên đạn; mọi thứ bên phải biên đó đều đạt được, mọi thứ bên trái là bất khả.</p>
+
+<h2>Biên hiệu quả</h2>
+
+<p>Phần lớn tập khả thi là rác. Nếu hai danh mục có cùng rủi ro nhưng một cái có lợi suất kỳ vọng cao hơn, không nhà đầu tư hợp lý nào giữ cái thấp - nó bị <strong>lấn át</strong>. Loại bỏ mọi danh mục bị lấn át và cái còn lại là <strong>biên hiệu quả</strong>: cạnh trên của viên đạn khả thi.</p>
+
+<div class="callout key">
+  <span class="callout-label">Định nghĩa</span>
+  <p>Một danh mục là <strong>hiệu quả</strong> nếu không danh mục khả thi nào khác cho lợi suất kỳ vọng cao hơn ở cùng rủi ro (tương đương, rủi ro thấp hơn ở cùng lợi suất kỳ vọng). Biên hiệu quả là tập tất cả danh mục như vậy - biên trên - trái của vùng khả thi.</p>
+</div>
+
+<p>Đầu cực trái của viên đạn là <strong>danh mục phương sai nhỏ nhất toàn cục</strong> (GMVP): danh mục duy nhất có phương sai thấp nhất có thể trong mọi tổ hợp của \(n\) tài sản. Nó đánh dấu nơi biên hiệu quả bắt đầu - các danh mục dưới nó trên cạnh dưới của viên đạn là không hiệu quả, vì bạn có thể đạt cùng rủi ro với lợi suất cao hơn bằng cách đi thẳng lên.</p>
+
+<h2>Bài toán tối ưu đằng sau đường cong</h2>
+
+<p>Mỗi điểm trên biên giải một bài toán tối ưu có ràng buộc: cực tiểu phương sai với một lợi suất mục tiêu \(\mu^\ast\) đã chọn. Chính thức,</p>
+
+\[ \min_{\mathbf{w}}\ \tfrac12\,\mathbf{w}^\top\Sigma\,\mathbf{w} \quad\text{với}\quad \mathbf{w}^\top\boldsymbol\mu = \mu^\ast,\ \ \mathbf{w}^\top\mathbf{1} = 1. \]
+
+<p>Ràng buộc đầu ghim lợi suất kỳ vọng vào mục tiêu; ràng buộc thứ hai buộc tổng trọng số bằng một (đầu tư toàn phần). Đây là hàm mục tiêu toàn phương với ràng buộc tuyến tính, nên nó được giải bằng <strong>Lagrangian</strong>: gắn một nhân tử vào mỗi ràng buộc, lấy đạo hàm, và giải một hệ tuyến tính. Quét mục tiêu \(\mu^\ast\) qua khoảng của nó sẽ vạch ra toàn bộ biên - mỗi điểm một lần giải. (GMVP là trường hợp đặc biệt khi bạn bỏ ràng buộc lợi suất và chỉ cực tiểu phương sai.)</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - đọc Lagrangian</span>
+  <p>Lagrangian là \(\mathcal{L} = \tfrac12\mathbf{w}^\top\Sigma\mathbf{w} - \lambda(\mathbf{w}^\top\boldsymbol\mu - \mu^\ast) - \gamma(\mathbf{w}^\top\mathbf{1} - 1)\). Cho \(\partial\mathcal{L}/\partial\mathbf{w}=\mathbf{0}\) được \(\Sigma\mathbf{w} = \lambda\boldsymbol\mu + \gamma\mathbf{1}\), nên \(\mathbf{w} = \Sigma^{-1}(\lambda\boldsymbol\mu + \gamma\mathbf{1})\). Bạn không cần thuộc dạng đóng - điểm mấu chốt mang tính cấu trúc: trọng số tối ưu là ma trận hiệp phương sai nghịch đảo \(\Sigma^{-1}\) áp lên một hỗn hợp của lợi suất kỳ vọng và một hằng số. Chính \(\Sigma^{-1}\) đó là lý do câu trả lời nhạy đến vậy với đầu vào, như ta thấy tiếp theo.</p>
+</div>
+
+<h2>Lời cảnh báo về sai số ước lượng</h2>
+
+<p>Trên giấy, biên thanh lịch. Trong thực tế nó nguy hiểm, và lý do là \(\Sigma^{-1}\) ở trên. Tối ưu Markowitz coi ước lượng \(\boldsymbol\mu\) và \(\Sigma\) của bạn như thể chúng là sự thật - nhưng chúng là thống kê mẫu đầy nhiễu. Lợi suất kỳ vọng đặc biệt được ước lượng với sai số chuẩn khổng lồ (Chương 1: \(\text{SE}=\sigma/\sqrt{n}\)). Bộ tối ưu không phân biệt được tín hiệu với nhiễu, nên nó dồn trọng số vào bất cứ tài sản nào chỉ <em>trông</em> đẹp nhất trong mẫu, thường lấy vị thế mua và bán lớn đảo ngược hoàn toàn khi bạn ước lượng lại trên dữ liệu mới.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Cỗ máy phóng đại sai số</span>
+  <p>Vì nó quyết liệt khai thác các ước lượng cực đoan nhất (và kém tin cậy nhất), bộ tối ưu kỳ vọng - phương sai được gọi là "cỗ máy phóng đại sai số." Thay đổi đầu vào nhỏ có thể làm trọng số tối ưu xê dịch dữ dội. Đó là lý do người hành nghề áp ràng buộc không bán khống, co ngót ước lượng về một tiên nghiệm, dùng phương pháp bền vững hoặc Bayes, hoặc quay về danh mục trọng số bằng nhau (\(1/n\)) và phương sai nhỏ nhất khiêm tốn - những cái, không cần ước lượng lợi suất kỳ vọng, thường thắng cái "tối ưu" ngoài mẫu.</p>
+</div>
+
+<p>Không điều nào trong đây nghĩa là lý thuyết sai; nó nghĩa là biên là một tấm bản đồ vẽ bằng cây bút bất định. Markowitz (1952) đoạt giải Nobel cho khung này, và nó vẫn là ngôn ngữ của xây dựng danh mục - nhưng người hành nghề được tôn trọng coi đầu ra của nó là điểm khởi đầu để ràng buộc và kiểm định áp lực, không phải một lời sấm. Tiếp theo ta thêm một tài sản phi rủi ro và phát hiện toàn bộ biên có thể được cải thiện bằng một đường thẳng duy nhất.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Với \(n\) tài sản, \(\mathbb{E}[R_p]=\mathbf{w}^\top\boldsymbol\mu\) và \(\sigma_p^2=\mathbf{w}^\top\Sigma\mathbf{w}\); mọi danh mục khả thi lấp đầy một vùng hình viên đạn.</li>
+    <li><strong>Biên hiệu quả</strong> là cạnh trên - trái của nó: lợi suất kỳ vọng lớn nhất với mỗi mức rủi ro. Các danh mục bị lấn át dưới nó bị bỏ qua.</li>
+    <li><strong>Danh mục phương sai nhỏ nhất toàn cục</strong> là đầu cực trái, nơi biên hiệu quả bắt đầu.</li>
+    <li>Mỗi điểm trên biên giải \(\min \mathbf{w}^\top\Sigma\mathbf{w}\) với ràng buộc lợi suất mục tiêu và \(\mathbf{w}^\top\mathbf{1}=1\), qua Lagrangian; lời giải chứa \(\Sigma^{-1}\).</li>
+    <li>Tối ưu Markowitz cực nhạy với sai số ước lượng - một "cỗ máy phóng đại sai số" - nên ràng buộc, co ngót, và quy tắc \(1/n\) đơn giản được dùng để thuần hoá nó.</li>
+  </ul>
+</div>

@@ -1,0 +1,62 @@
+<p>Mọi thứ trong chương này đều dựa trên một đối tượng: <strong>chuyển động Brown</strong>, còn gọi là <strong>quá trình Wiener</strong>. Nó là giới hạn thời gian liên tục của bước đi ngẫu nhiên ở Chương 4, và là mô hình toán học của nhiễu thuần tuý, không drift - sự ngẫu nhiên thô mà ta sẽ khoác lên thành giá, lợi suất, và giá trị quyền chọn về sau. Nắm đúng quy luật co giãn của nó thì phần còn lại của chương gần như tự chảy ra.</p>
+
+<h2>Quá trình Wiener, định nghĩa</h2>
+
+<p>Một quá trình \(W_t\) (với thời gian \(t \ge 0\)) là <strong>chuyển động Brown chuẩn</strong> nếu nó thoả bốn tính chất:</p>
+
+<ul>
+  <li><strong>Bắt đầu tại 0:</strong> \(W_0 = 0\).</li>
+  <li><strong>Số gia độc lập:</strong> với các khoảng không chồng lấn, các thay đổi của \(W\) độc lập với nhau. Biến động tương lai không phụ thuộc đường đi quá khứ.</li>
+  <li><strong>Số gia Gauss:</strong> \(W_t - W_s \sim \mathcal{N}(0,\, t-s)\) với \(s < t\). Số gia có trung bình 0 và phương sai bằng <em>độ dài của khoảng thời gian</em>.</li>
+  <li><strong>Đường đi liên tục:</strong> \(t \mapsto W_t\) liên tục - không bao giờ nhảy.</li>
+</ul>
+
+<p>Tính chất thứ ba là cốt lõi. Trên một khoảng độ dài \(t-s\), độ lệch chuẩn của biến động là \(\sqrt{t-s}\), không phải \(t-s\). Đây chính là <strong>quy luật căn-thời-gian</strong> bạn đã gặp khi quy đổi biến động ra năm (Chương 2): nhiễu tích luỹ theo căn bậc hai của thời gian.</p>
+
+<div class="callout key">
+  <span class="callout-label">Quy luật căn-thời-gian, một lần nữa</span>
+  <p>Trên một bước nhỏ \(dt\), số gia \(dW\) có trung bình \(0\) và độ lệch chuẩn \(\sqrt{dt}\). Ta viết không chính thức là \(dW \sim \sqrt{dt}\cdot Z\) với \(Z \sim \mathcal{N}(0,1)\). Phương sai co giãn theo \(dt\); <em>độ lớn</em> điển hình của một biến động co giãn theo \(\sqrt{dt}\). Gần như mọi kết quả gây bất ngờ phía trước đều là hệ quả của \(\sqrt{dt} \gg dt\) khi \(dt\) nhỏ.</p>
+</div>
+
+<h2>Từ bước đi ngẫu nhiên tới chuyển động Brown</h2>
+
+<p>Nhớ lại bước đi ngẫu nhiên đối xứng của Chương 4: tại mỗi bước trong \(n\) bước bạn cộng \(\pm 1\) với xác suất bằng nhau. Sau \(n\) bước, vị trí có trung bình \(0\) và phương sai \(n\), nên độ lệch chuẩn \(\sqrt{n}\). Bây giờ thu nhỏ các bước: lấy \(N\) bước trong thời gian \(t\), mỗi bước cỡ \(\sqrt{t/N}\) và kéo dài \(t/N\). Phương sai sau thời gian \(t\) giữ cố định ở \(t\) bất kể \(N\), và theo Định lý Giới hạn Trung tâm (Chương 1) tổng hội tụ về một biến chuẩn. Cho \(N \to \infty\) cho đúng \(W_t \sim \mathcal{N}(0, t)\). Chuyển động Brown <em>chính là</em> bước đi ngẫu nhiên đưa về giới hạn liên tục, với cỡ bước được chỉnh theo quy luật căn-thời-gian.</p>
+
+<h2>Liên tục nhưng không đâu khả vi</h2>
+
+<p>Đường đi Brown rất kỳ lạ. Chúng liên tục - không nhảy - nhưng <strong>không đâu khả vi</strong>. Không có vận tốc \(dW/dt\) xác định tại bất kỳ điểm nào. Lý do là quy luật co giãn: trên một khoảng bé xíu \(dt\), biến động cỡ \(\sqrt{dt}\), nên tỉ số sai phân hành xử như</p>
+
+\[ \frac{\Delta W}{\Delta t} \sim \frac{\sqrt{dt}}{dt} = \frac{1}{\sqrt{dt}} \to \infty. \]
+
+<p>Đường đi rung lắc mịn tới vô hạn; phóng to lên nó không bao giờ mượt lại thành một đường thẳng. Đó là lý do ta không thể làm giải tích thông thường với \(W_t\) mà phải xây một cái mới - giải tích ngẫu nhiên - mà công cụ trung tâm, bổ đề Ito, sẽ đến ở Bài 3.</p>
+
+<h2>Biến phân bậc hai: \((dW)^2 = dt\)</h2>
+
+<p>Đây là sự thật tính toán quan trọng nhất về chuyển động Brown. Lấy một khoảng \([0,t]\), chia thành \(n\) mảnh bằng nhau, và cộng các số gia <em>bình phương</em>. Với một hàm trơn thông thường, tổng này tiến về 0 khi các mảnh thu nhỏ. Với chuyển động Brown thì không - nó hội tụ về \(t\):</p>
+
+\[ \sum_{i=1}^{n} \big(W_{t_i} - W_{t_{i-1}}\big)^2 \; \longrightarrow \; t \qquad \text{khi } n \to \infty. \]
+
+<p>Giới hạn này gọi là <strong>biến phân bậc hai</strong>, và nó là tất định: sự ngẫu nhiên trung bình hoá triệt tiêu khỏi các số gia bình phương dù từng cái đều ngẫu nhiên. Viết theo lối vi phân, ta có quy tắc sẽ gánh hết việc nặng:</p>
+
+\[ (dW)^2 = dt, \qquad dW\,dt = 0, \qquad (dt)^2 = 0. \]
+
+<div class="example">
+  <span class="example-label">Ví dụ - vì sao tổng các số gia bình phương bằng \(t\)</span>
+  <p>Mỗi số gia \(\Delta W_i = W_{t_i} - W_{t_{i-1}}\) có phương sai \(\Delta t = t/n\), nên \(\mathbb{E}[(\Delta W_i)^2] = \Delta t\). Cộng qua \(n\) mảnh cho tổng kỳ vọng \(n \cdot \Delta t = n \cdot (t/n) = t\). <em>Phương sai</em> của mỗi số hạng bình phương cỡ \((\Delta t)^2\), và cộng \(n\) cái cho cỡ \(n(\Delta t)^2 = t^2/n \to 0\). Vậy tổng dồn về trung bình \(t\) của nó với độ phân tán tiến về 0 - nó trở thành điều chắc chắn. Đó là lý do \((dW)^2\) có thể xem như đại lượng tất định \(dt\).</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Vì sao bạn nên quan tâm</span>
+  <p>Quy tắc \((dW)^2 = dt\) chính là thứ khiến giải tích ngẫu nhiên khác giải tích thông thường. Khi ta khai triển Taylor một hàm của quá trình Brown, số hạng bậc hai \(\tfrac{1}{2}f''(dW)^2\) <em>không</em> triệt tiêu - nó trở thành số hạng bậc nhất \(\tfrac{1}{2}f''\,dt\). Số hạng còn sống sót đó là hiệu chỉnh Ito, nguồn gốc của \(-\tfrac{1}{2}\sigma^2\) trong mô hình giá (Bài 2) và số hạng phụ trong bổ đề Ito (Bài 3).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Chuyển động Brown \(W_t\) bắt đầu tại \(0\), có số gia độc lập, \(W_t - W_s \sim \mathcal{N}(0, t-s)\), và đường đi liên tục.</li>
+    <li>Quy luật căn-thời-gian: trên \(dt\), số gia \(dW\) có độ lệch chuẩn \(\sqrt{dt}\) (phương sai \(dt\)) - nhiễu tăng theo căn bậc hai của thời gian.</li>
+    <li>Nó là giới hạn liên tục của bước đi ngẫu nhiên Chương 4 với cỡ bước được chỉnh sao cho phương sai bằng thời gian đã trôi.</li>
+    <li>Đường đi liên tục nhưng không đâu khả vi, vì \(\Delta W/\Delta t \sim 1/\sqrt{dt} \to \infty\).</li>
+    <li>Biến phân bậc hai cho quy tắc chủ đạo \((dW)^2 = dt\) - động cơ của bổ đề Ito và cả chương.</li>
+  </ul>
+</div>

@@ -1,0 +1,51 @@
+<p>GARCH là cách có nguyên lý thống kê để mô hình hoá biến động thay đổi, nhưng ước lượng nó nghĩa là tối đa hoá một hàm khả năng trên ba tham số cho mỗi tài sản. Trên một bàn giao dịch với hàng nghìn công cụ cập nhật mỗi đêm, đó là rất nhiều bộ máy. Năm 1994, <strong>RiskMetrics</strong> của J.P. Morgan phổ biến một lựa chọn thay thế tối giản hoàn toàn không cần ước lượng - trung bình trượt có trọng số suy giảm cấp số nhân. Nó đơn giản hơn, hiệu quả bất ngờ, và như ta sẽ thấy, là một trường hợp riêng của GARCH ẩn ngay trước mắt.</p>
+
+<h2>Từ cửa sổ trượt tới trọng số cấp số nhân</h2>
+
+<p>Ước lượng biến động thô sơ nhất là cửa sổ trượt: phương sai của \(n\) lợi suất gần nhất, mỗi cái có trọng số bằng nhau \(1/n\). Nó có hai khiếm khuyết. Thứ nhất, một lợi suất từ \(n\) ngày trước tính đúng bằng lợi suất hôm qua, dù nó cũ hơn nhiều. Thứ hai, khi một biến động lớn cuối cùng rơi khỏi cửa sổ, ước lượng chao đảo xuống trong một bước - một thay đổi ma quái không do bất cứ điều gì xảy ra hôm nay. Đây là <strong>bóng ma</strong> (ghost feature) khét tiếng.</p>
+
+<p><strong>Trung bình trượt trọng số cấp số nhân</strong> (EWMA) khắc phục cả hai bằng cách cho trọng số của một bình phương lợi suất quá khứ suy giảm theo cấp số nhân khi nó lùi xa. Dạng đệ quy gọn gàng:</p>
+
+\[ \sigma^2_t = (1-\lambda)\,\epsilon^2_{t-1} + \lambda\,\sigma^2_{t-1}, \qquad 0 < \lambda < 1. \]
+
+<p>Phương sai hôm nay là pha trộn giữa bình phương cú sốc hôm qua và ước lượng phương sai hôm qua. Khai triển cho thấy trọng số cấp số nhân một cách tường minh:</p>
+
+\[ \sigma^2_t = (1-\lambda)\sum_{k=1}^{\infty}\lambda^{k-1}\,\epsilon^2_{t-k}. \]
+
+<p>Cú sốc gần nhất nhận trọng số \(1-\lambda\); cú trước đó \(\lambda(1-\lambda)\); và cứ thế, suy giảm theo hệ số \(\lambda\) mỗi bước lùi. Cú sốc cũ mờ dần mượt mà thay vì bị rớt khỏi vách đá - không có bóng ma - và các trọng số cộng lại đúng bằng 1.</p>
+
+<div class="callout key">
+  <span class="callout-label">EWMA là GARCH bỏ đi cái neo</span>
+  <p>So EWMA với GARCH(1,1), \(\sigma^2_t = \omega + \alpha\epsilon^2_{t-1} + \beta\sigma^2_{t-1}\). Chúng giống hệt với \(\omega = 0\), \(\alpha = 1-\lambda\), và \(\beta = \lambda\). Nên \(\alpha + \beta = 1\) chính xác: EWMA là một <strong>GARCH tích hợp</strong> với tính dai dẳng đầy đủ. Hệ quả rất rõ - không có hằng số thì không có phương sai dài hạn hữu hạn \(\omega/(1-\alpha-\beta)\) để hồi quy về. EWMA không hồi quy về trung bình; dự báo của nó đơn giản giữ nguyên ở mức hiện tại.</p>
+</div>
+
+<h2>Lựa chọn lambda của RiskMetrics</h2>
+
+<p>Tham số duy nhất \(\lambda\) đặt ra trí nhớ. \(\lambda\) cao (gần 1) nghĩa là suy giảm chậm, trí nhớ dài, và ước lượng mượt nhưng chậm chạp; \(\lambda\) thấp phản ứng nhanh nhưng giật cục. RiskMetrics thấy \(\lambda = 0.94\) hoạt động tốt trên nhiều chuỗi theo ngày và chọn nó làm quy ước cố định, nên hoàn toàn không cần ước lượng. Với \(\lambda = 0.94\), lợi suất mới nhất nhận trọng số \(0.06\), và mất khoảng 74 ngày để trọng số tích luỹ đạt 99%, một trí nhớ hiệu dụng vài tháng.</p>
+
+<h2>Dự báo: cấu trúc kỳ hạn phẳng</h2>
+
+<p>Vì EWMA không hồi quy về trung bình, dự báo nhiều ngày của nó tầm thường: dự báo phương sai tốt nhất cho <em>mọi</em> kỳ hạn tương lai đơn giản là ước lượng hôm nay, \(\sigma^2_{t+h} = \sigma^2_t\) với mọi \(h\). Cấu trúc kỳ hạn dự báo phẳng. Ngược lại, GARCH dự báo một phương sai trượt từ mức hôm nay về mức dài hạn \(\bar\sigma^2\) - cấu trúc kỳ hạn dốc lên khi thị trường yên tĩnh, dốc xuống sau một cú sốc. Cấu trúc kỳ hạn hồi quy về trung bình đó là lợi thế chính của GARCH khi định giá rủi ro và quyền chọn kỳ hạn dài hơn; sự phẳng của EWMA là cái giá cho sự đơn giản của nó.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - một bước cập nhật EWMA</span>
+  <p>Dùng \(\lambda = 0.94\) của RiskMetrics. Ước lượng biến động hôm qua là \(\sigma_{t-1} = 0.010\) (1.0% mỗi ngày), nên \(\sigma^2_{t-1} = 0.0001\). Hôm nay ta quan sát một cú sốc lợi suất \(\epsilon_{t-1} = -0.025\) (một ngày \(-2.5\%\)), nên \(\epsilon^2_{t-1} = 0.000625\). Cập nhật:</p>
+  \[ \sigma^2_t = (1-0.94)(0.000625) + 0.94(0.0001) = 0.0000375 + 0.000094 = 0.0001315. \]
+  <p>Vậy \(\sigma_t = \sqrt{0.0001315} \approx 0.01147\), khoảng 1.15% - cú sốc \(-2.5\%\) nâng dự báo từ 1.0% lên 1.15%. Chú ý một ngày đơn lẻ dịch chuyển nó ít đến thế nào: 94% ước lượng vẫn do lịch sử gánh. Ngày mai, nếu không có cú sốc mới, cấu trúc kỳ hạn giữ phẳng ở 1.15% cho tới khi dữ liệu mới đến - EWMA không bao giờ trôi về mức dài hạn như GARCH sẽ làm. (Trùng hợp là kết quả này gần với đáp án GARCH ở Bài 3 với một cú sốc tương tự; hai bên đồng thuận trong ngắn hạn và chỉ phân kỳ ở dự báo nhiều bước.)</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Khi nào dùng cái nào</span>
+  <p>EWMA là mặc định thực dụng để theo dõi biến động nhanh, bền, không tham số trên các vũ trụ khổng lồ - đó là lý do RiskMetrics xây một hệ rủi ro toàn cầu trên nó. GARCH đầy đủ xứng đáng với chi phí thêm khi cấu trúc kỳ hạn hồi quy về trung bình quan trọng: dự báo biến động vài ngày tới, định giá quyền chọn, hay kiểm tra căng thẳng xem một đợt tăng vọt nên mờ nhanh ra sao (Chương 7). Cả hai đều tốt hơn nhiều so với giả định biến động không đổi của một mô hình ngây thơ.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li><strong>EWMA</strong>: \(\sigma^2_t = (1-\lambda)\epsilon^2_{t-1} + \lambda\sigma^2_{t-1}\) gán trọng số cao hơn cho bình phương lợi suất gần đây, với trọng số suy giảm cấp số nhân theo \(\lambda\).</li>
+    <li>Nó là GARCH(1,1) bị ràng buộc với \(\omega=0\), \(\alpha=1-\lambda\), \(\beta=\lambda\), nên \(\alpha+\beta=1\) - <strong>không hồi quy về trung bình</strong> và cấu trúc kỳ hạn dự báo phẳng.</li>
+    <li>RiskMetrics cố định \(\lambda \approx 0.94\) cho dữ liệu ngày, nên EWMA không cần ước lượng - sức hấp dẫn thực dụng chính của nó.</li>
+    <li>So với cửa sổ trượt trọng số bằng nhau, EWMA phản ứng nhanh hơn và tránh <strong>bóng ma</strong> khi một cú sốc đột ngột rời cửa sổ.</li>
+    <li>Dùng EWMA để theo dõi nhanh trên diện rộng; dùng GARCH khi cấu trúc kỳ hạn hồi quy về trung bình quan trọng (dự báo nhiều kỳ hạn, định giá quyền chọn).</li>
+  </ul>
+</div>

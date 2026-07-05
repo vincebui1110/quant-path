@@ -1,0 +1,81 @@
+<p>Lesson 1 established that returns are close to white noise but not exactly - there can be faint, exploitable structure. The classical toolkit for describing that structure in a stationary series is the family of <strong>ARMA</strong> models, built from two elementary ideas: a series can depend on its own past values (autoregression) and on its own past shocks (moving average). Nearly every linear time-series model in finance is a special case of ARMA.</p>
+
+<h2>AR(1): the autoregressive building block</h2>
+
+<p>The first-order <strong>autoregressive</strong> model says today's value is a fraction of yesterday's plus a fresh shock:</p>
+
+\[ x_t = \phi\, x_{t-1} + \epsilon_t, \qquad \epsilon_t \sim \text{white noise}. \]
+
+<p>The single coefficient \(\phi\) controls everything. Unrolling the recursion, \(x_t = \sum_{k=0}^{\infty} \phi^k \epsilon_{t-k}\): the value today is a weighted sum of all past shocks, with weights decaying like \(\phi^k\). The behavior splits cleanly on the size of \(\phi\):</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Coefficient</th><th>Behavior</th><th>Interpretation</th></tr></thead>
+  <tbody>
+    <tr><td>\(|\phi| < 1\)</td><td>Stationary, mean-reverting</td><td>Shocks fade; the series is pulled back toward its mean</td></tr>
+    <tr><td>\(\phi = 1\)</td><td>Random walk</td><td>Non-stationary; shocks are permanent (Lesson 1)</td></tr>
+    <tr><td>\(\phi > 1\)</td><td>Explosive</td><td>Shocks amplify without bound; not seen in stable markets</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>For a stationary AR(1) the mean is \(\mathbb{E}[x_t] = 0\) (or \(c/(1-\phi)\) if a constant \(c\) is added), the variance is \(\sigma^2/(1-\phi^2)\), and the ACF decays geometrically: \(\rho_k = \phi^k\). A positive \(\phi\) gives a smoothly decaying correlogram; a negative \(\phi\) gives an alternating one.</p>
+
+<div class="callout key">
+  <span class="callout-label">Mean reversion, made precise</span>
+  <p>When \(0 < \phi < 1\), rewrite the model as \(x_t - x_{t-1} = -(1-\phi)\,x_{t-1} + \epsilon_t\). The change in \(x\) is proportional to <em>minus</em> its current level: high values tend to fall, low values tend to rise. The pull toward the mean has strength \(1-\phi\). This is the discrete-time cousin of the Ornstein-Uhlenbeck process (Module 5) and the engine behind the pairs trade in Lesson 5.</p>
+</div>
+
+<h2>MA(1): the moving-average building block</h2>
+
+<p>The first-order <strong>moving-average</strong> model says today's value is this period's shock plus an echo of last period's shock:</p>
+
+\[ x_t = \epsilon_t + \theta\, \epsilon_{t-1}. \]
+
+<p>Unlike AR, an MA process has <em>finite memory</em>: a shock \(\epsilon_{t-1}\) influences only \(x_{t-1}\) and \(x_t\), then vanishes completely. Its ACF reflects this - it is non-zero at lag 1 (value \(\theta/(1+\theta^2)\)) and exactly zero for all lags \(\ge 2\). An MA process is stationary for any finite \(\theta\), since it is just a fixed combination of white-noise terms.</p>
+
+<h2>ARMA(p, q): combining both</h2>
+
+<p>The general model mixes \(p\) autoregressive lags and \(q\) moving-average lags:</p>
+
+\[ x_t = \sum_{i=1}^{p}\phi_i\, x_{t-i} + \epsilon_t + \sum_{j=1}^{q}\theta_j\, \epsilon_{t-j}. \]
+
+<p>ARMA is flexible and parsimonious: a low-order ARMA can mimic the behavior of a much higher-order pure AR or pure MA. When the series must first be differenced to make it stationary (as with a price level), the model becomes <strong>ARIMA</strong> - the "I" for the integration/differencing step of Lesson 1.</p>
+
+<h2>Reading ACF and PACF to pick the order</h2>
+
+<p>The Box-Jenkins method identifies orders from two plots. The ACF measures total correlation at each lag; the <strong>partial autocorrelation function</strong> (PACF) measures the correlation at lag \(k\) after stripping out the influence of the intermediate lags. Their cut-off patterns are mirror images:</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Model</th><th>ACF</th><th>PACF</th></tr></thead>
+  <tbody>
+    <tr><td>AR(p)</td><td>Tails off (decays)</td><td>Cuts off after lag p</td></tr>
+    <tr><td>MA(q)</td><td>Cuts off after lag q</td><td>Tails off (decays)</td></tr>
+    <tr><td>ARMA(p,q)</td><td>Tails off</td><td>Tails off</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>In practice the plots suggest a small set of candidate orders, and information criteria (AIC or BIC) pick between them by trading fit against complexity.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - AR(1) mean-reversion intuition</span>
+  <p>Suppose a stationary spread follows \(x_t = 0.7\,x_{t-1} + \epsilon_t\), so \(\phi = 0.7\). Today the spread sits at \(x_t = 10\) (in some standardized units), and future shocks have expectation zero. The forecast one step ahead is \(\mathbb{E}[x_{t+1}] = 0.7 \times 10 = 7\); two steps ahead \(0.7^2 \times 10 = 4.9\); then \(3.43,\ 2.40,\ \dots\) The expected path decays geometrically back toward the mean of 0, halving roughly every two periods. The half-life of the reversion is \(\ln(0.5)/\ln(0.7) \approx 1.9\) periods - a compact number a pairs trader uses to size holding periods. A \(\phi\) closer to 1 (say 0.95) would revert far more slowly (half-life about 13), and \(\phi=1\) would never revert at all.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Do returns actually have ARMA structure?</span>
+  <p>For liquid daily equity returns, the ARMA structure is weak - consistent with the near-zero ACF of Lesson 1. But it is not always zero: short-horizon reversal, some index autocorrelation from stale prices, and many systematic signals live in exactly this faint predictability. ARMA is the language for measuring whether such an edge is real or just noise (Module 1's estimation caution applies in full).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li><strong>AR(1)</strong> \(x_t = \phi x_{t-1} + \epsilon_t\) is stationary when \(|\phi|<1\); with \(0<\phi<1\) it mean-reverts, with pull strength \(1-\phi\) and ACF \(\rho_k=\phi^k\).</li>
+    <li><strong>MA(1)</strong> \(x_t = \epsilon_t + \theta\epsilon_{t-1}\) has finite memory: its ACF is zero beyond lag 1.</li>
+    <li><strong>ARMA(p,q)</strong> combines both and is parsimonious; differencing first gives ARIMA.</li>
+    <li>The <strong>ACF cuts off for MA</strong>, the <strong>PACF cuts off for AR</strong>; both tail off for mixed ARMA, and AIC/BIC refine the choice.</li>
+    <li>Daily returns carry only weak ARMA structure, but that faint predictability is where some real signals live.</li>
+  </ul>
+</div>

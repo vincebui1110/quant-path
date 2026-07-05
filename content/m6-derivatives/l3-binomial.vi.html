@@ -1,0 +1,59 @@
+<p>Chẵn lẻ call-put liên hệ các quyền chọn với nhau nhưng không bao giờ ấn định mức tuyệt đối của chúng. Muốn vậy ta cần một mô hình về cách tài sản cơ sở di chuyển. <strong>Cây nhị thức</strong> là mô hình đơn giản nhất như thế, và nó mang lại insight sâu sắc nhất trong toàn bộ định giá phái sinh: xác suất thực (real-world) của việc cổ phiếu tăng giá <em>không đóng vai trò gì trong giá</em>. Bài này xây cây một bước, rút ra insight đó, và nối nó với độ đo trung hoà rủi ro ở Chương 5.</p>
+
+<h2>Mô hình một bước</h2>
+
+<p>Trong một bước độ dài \(\Delta t\), giả sử cổ phiếu \(S\) chỉ có thể làm đúng một trong hai điều: đi <strong>lên</strong> tới \(uS\) (với \(u > 1\)) hoặc đi <strong>xuống</strong> tới \(dS\) (với \(d < 1\)). Một phái sinh trên cổ phiếu trả \(f_u\) ở trạng thái lên và \(f_d\) ở trạng thái xuống. Với một call strike \(K\), \(f_u = \max(uS - K, 0)\) và \(f_d = \max(dS - K, 0)\). Ta muốn giá \(f\) của nó hôm nay.</p>
+
+<h2>Tái tạo: phòng hộ quyết định giá</h2>
+
+<p>Xây một danh mục gồm \(\Delta\) cổ phiếu cộng một trái phiếu tiền mặt \(B\), và chọn \(\Delta\) và \(B\) sao cho danh mục trả bằng phái sinh ở <em>cả hai</em> trạng thái:</p>
+
+\[ \Delta\,uS + Be^{r\Delta t} = f_u, \qquad \Delta\,dS + Be^{r\Delta t} = f_d. \]
+
+<p>Trừ hai phương trình cô lập tỷ lệ phòng hộ - số cổ phiếu làm danh mục bám theo quyền chọn:</p>
+
+\[ \Delta = \frac{f_u - f_d}{uS - dS} = \frac{f_u - f_d}{(u-d)S}. \]
+
+<p>\(\Delta\) này chính là <strong>phòng hộ delta</strong> thu nhỏ - đại lượng ta sẽ gặp lại như một Greek của quyền chọn ở Bài 5. Vì danh mục tái tạo khớp phái sinh ở mọi trạng thái, no-arbitrage ép giá phái sinh phải bằng chi phí danh mục hôm nay, \(f = \Delta S + B\).</p>
+
+<h2>Xác suất thực bị loại bỏ</h2>
+
+<p>Giải \(f\) và sắp xếp lại (bỏ qua đại số) cho một công thức sạch đến bất ngờ:</p>
+
+\[ f = e^{-r\Delta t}\big[\, q\,f_u + (1-q)\,f_d \,\big], \qquad q = \frac{e^{r\Delta t} - d}{u - d}. \]
+
+<p>Hãy nhìn kỹ cái gì có - và cái gì không - ở đây. Giá là một payoff kỳ vọng đã chiết khấu, nhưng trọng số \(q\) <em>không</em> phải xác suất thực của một bước lên. Không đâu xuất hiện xác suất tăng thật của cổ phiếu, lợi suất kỳ vọng của nó, hay dự báo của bạn. Chúng chưa bao giờ cần đến, vì tái tạo ghim giá lại bất kể mỗi nhánh có khả năng bao nhiêu.</p>
+
+<div class="callout key">
+  <span class="callout-label">Insight then chốt</span>
+  <p>Giá quyền chọn được đặt bởi <strong>chi phí phòng hộ nó</strong>, không phải bởi tỷ lệ cược cổ phiếu tăng. Hai nhà giao dịch bất đồng dữ dội về việc cổ phiếu có tăng hay không vẫn phải đồng ý về giá quyền chọn - vì cả hai có thể tái tạo nó bằng cùng một danh mục cổ phiếu-và-trái phiếu. Đây là lý do <em>xác suất thực bị loại bỏ</em>, ý tưởng quan trọng nhất của lĩnh vực này.</p>
+</div>
+
+<h2>Xác suất trung hoà rủi ro</h2>
+
+<p>Trọng số \(q = (e^{r\Delta t} - d)/(u - d)\) hành xử y hệt một xác suất (nó nằm trong \([0,1]\) khi \(d < e^{r\Delta t} < u\), điều kiện no-arbitrage) và được gọi là <strong>xác suất trung hoà rủi ro</strong>. Dưới nó, lợi suất kỳ vọng của cổ phiếu bằng lãi suất phi rủi ro: \(q\,uS + (1-q)\,dS = Se^{r\Delta t}\). Đây chính xác là <strong>độ đo trung hoà rủi ro</strong> ở Chương 5 - độ đo mà dưới đó mọi giá tài sản chiết khấu là martingale. Định giá luôn là "kỳ vọng chiết khấu dưới \(q\)", không bao giờ dưới độ đo thực.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - một call một bước</span>
+  <p>Cho \(S = 100\), và trong một bước cổ phiếu đi tới \(uS = 120\) (\(u = 1.2\)) hoặc \(dS = 90\) (\(d = 0.9\)). Lấy một call strike \(K = 100\), lãi suất \(r = 5\%\), và bước \(\Delta t = 1\) năm. Các payoff là \(f_u = \max(120 - 100, 0) = 20\) và \(f_d = \max(90 - 100, 0) = 0\).</p>
+  <p>Trước tiên là xác suất trung hoà rủi ro:</p>
+  \[ q = \frac{e^{0.05} - 0.9}{1.2 - 0.9} = \frac{1.05127 - 0.9}{0.3} = \frac{0.15127}{0.3} \approx 0.5042. \]
+  <p>Rồi tới giá:</p>
+  \[ f = e^{-0.05}\big[\,0.5042 \times 20 + 0.4958 \times 0\,\big] = e^{-0.05}\times 10.084 \approx 9.59. \]
+  <p>Tỷ lệ phòng hộ là \(\Delta = (20 - 0)/((1.2 - 0.9)\times 100) = 20/30 \approx 0.667\) cổ phiếu cho mỗi call - nắm hai phần ba cổ phiếu đối lại mỗi call bán khống và vị thế phi rủi ro qua bước đó. Hãy so sánh với đáp án phòng hộ liên tục từ <strong>bộ định giá Black-Scholes ở Phòng thực hành (Practice Lab)</strong>; chia một bước thành nhiều bước đẩy giá cây tiến về đó.</p>
+</div>
+
+<h2>Nhiều bước hội tụ về Black-Scholes</h2>
+
+<p>Một bước là biếm hoạ - một cổ phiếu không nhảy tới chỉ hai giá. Nhưng nối nhiều bước nhỏ lại với nhau, với \(u = e^{\sigma\sqrt{\Delta t}}\) và \(d = 1/u\), thì giá cuối trở thành tích của nhiều thừa số lên/xuống độc lập. Lấy log biến tích đó thành một <em>tổng</em> các bước log nhỏ, mà theo Định lý giới hạn trung tâm (Chương 1) tiến tới phân phối chuẩn - nên giá cuối là <strong>log-chuẩn</strong>. Ở giới hạn \(\Delta t \to 0\) giá cây nhiều bước hội tụ về <strong>công thức Black-Scholes</strong> của bài tiếp theo. Cây nhị thức là Black-Scholes trá hình dưới dạng rời rạc.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Trong cây một bước cổ phiếu đi tới \(uS\) hoặc \(dS\); một quyền chọn được định giá bằng <strong>tái tạo nó</strong> với \(\Delta\) cổ phiếu và một trái phiếu.</li>
+    <li>Tỷ lệ phòng hộ là \(\Delta = (f_u - f_d)/((u-d)S)\) - phòng hộ delta thu nhỏ.</li>
+    <li>Giá \(= e^{-r\Delta t}[\,q f_u + (1-q) f_d\,]\) với <strong>xác suất trung hoà rủi ro</strong> \(q = (e^{r\Delta t}-d)/(u-d)\).</li>
+    <li><strong>Xác suất tăng thực không bao giờ xuất hiện</strong> - tái tạo đặt giá, nên những người dự báo bất đồng vẫn đồng ý về giá trị. Đây là độ đo trung hoà rủi ro ở Chương 5.</li>
+    <li>Nhiều bước nhỏ (\(u=e^{\sigma\sqrt{\Delta t}}\)) cho giá cuối log-chuẩn và <strong>hội tụ về Black-Scholes</strong>.</li>
+  </ul>
+</div>

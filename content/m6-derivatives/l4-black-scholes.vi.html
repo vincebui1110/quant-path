@@ -1,0 +1,85 @@
+<p>Thu nhỏ bước của cây nhị thức về 0 và tổng rời rạc trở thành một công thức liên tục - mô hình <strong>Black-Scholes-Merton</strong>, kết quả đoạt giải Nobel và xây dựng nên ngành phái sinh hiện đại. Nó cho giá dạng đóng của một quyền chọn châu Âu từ năm đầu vào, bốn trong số đó quan sát trực tiếp được. Bài này nêu các giả định, viết công thức với \(d_1\) và \(d_2\) đúng chính xác, diễn giải từng phần, và thay số.</p>
+
+<div class="callout history">
+  <span class="callout-label">Một chút lịch sử</span>
+  <p>Fischer Black và Myron Scholes công bố công thức năm 1973; Robert Merton đưa ra suy dẫn chặt chẽ qua phòng hộ liên tục cùng năm. Merton và Scholes nhận Giải Nobel Kinh tế năm 1997 (Black đã mất năm 1995). Nhận thức then chốt của họ là tái tạo ở Chương 3 đưa tới giới hạn liên tục: một quyền chọn có thể phòng hộ từng khoảnh khắc bằng cổ phiếu và một trái phiếu, nên giá của nó bị no-arbitrage ép buộc.</p>
+</div>
+
+<h2>Các giả định</h2>
+
+<p>Black-Scholes định giá một quyền chọn châu Âu dưới một thế giới lý tưởng hoá cụ thể:</p>
+
+<ul>
+  <li>Tài sản cơ sở theo <strong>chuyển động Brown hình học (GBM)</strong> (Chương 5): \(dS = \mu S\,dt + \sigma S\,dW\), nên log return là chuẩn và giá là log-chuẩn.</li>
+  <li>Biến động \(\sigma\) và lãi suất phi rủi ro \(r\) là <strong>hằng số</strong>.</li>
+  <li>Không có kênh lợi, không chi phí giao dịch, và bạn có thể giao dịch <strong>liên tục</strong> để tái cân bằng phòng hộ.</li>
+  <li>Cổ phiếu không trả cổ tức (một tỷ suất \(q\) là mở rộng dễ dàng), và cho phép bán khống lẫn cổ phiếu phân số.</li>
+</ul>
+
+<h2>Công thức</h2>
+
+<p>Với một <strong>call</strong> châu Âu có giá giao ngay \(S\), strike \(K\), kỳ hạn \(T\), lãi suất \(r\), và biến động \(\sigma\):</p>
+
+\[ C = S\,N(d_1) - K e^{-rT}\,N(d_2), \]
+
+<p>trong đó \(N(\cdot)\) là hàm phân phối tích luỹ chuẩn tắc và</p>
+
+\[ d_1 = \frac{\ln(S/K) + \left(r + \tfrac{1}{2}\sigma^2\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}. \]
+
+<p><strong>Put</strong> suy ra trực tiếp từ chẵn lẻ call-put (Bài 2), \(C - P = S - Ke^{-rT}\):</p>
+
+\[ P = K e^{-rT}\,N(-d_2) - S\,N(-d_1). \]
+
+<div class="callout warn">
+  <span class="callout-label">Lấy dấu cho đúng chính xác</span>
+  <p>Số hạng \(+\tfrac{1}{2}\sigma^2\) ở tử của \(d_1\) là <em>cộng vào</em>, không phải trừ đi (nó đến từ hiệu chỉnh Ito của Chương 5). Và \(d_2 = d_1 - \sigma\sqrt{T}\) - hai giá trị lệch nhau đúng một \(\sigma\sqrt{T}\). Rất nhiều lỗi định giá là một dấu bị rơi hoặc một \(d_2\) đáng lẽ phải là \(d_1\).</p>
+</div>
+
+<h2>Đọc hai số hạng</h2>
+
+<p>Công thức call có cách đọc kinh tế gọn gàng như một payoff kỳ vọng đã chiết khấu dưới độ đo trung hoà rủi ro, \(C = e^{-rT}\,\mathbb{E}^{\mathbb{Q}}[\max(S_T - K, 0)]\):</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Thành phần</th><th>Diễn giải</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>\(N(d_2)\)</td><td><strong>Xác suất trung hoà rủi ro rằng call được thực hiện</strong>, tức \(S_T > K\).</td></tr>
+    <tr><td>\(Ke^{-rT}N(d_2)\)</td><td>Giá trị hiện tại của việc trả giá thực hiện, đánh trọng số theo xác suất thực hiện.</td></tr>
+    <tr><td>\(N(d_1)\)</td><td><strong>Delta</strong> của quyền chọn - tỷ lệ phòng hộ, số cổ phiếu nắm cho mỗi call (Bài 5).</td></tr>
+    <tr><td>\(S\,N(d_1)\)</td><td>Giá trị hiện tại của việc nhận cổ phiếu khi thực hiện.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Vậy call là "cổ phiếu kỳ vọng nhận được trừ giá thực hiện kỳ vọng trả đi," mỗi cái được đánh trọng số xác suất đúng cách. Điểm tinh tế là hai trọng số khác nhau - \(N(d_1)\) cho vế cổ phiếu, \(N(d_2)\) cho vế tiền mặt - chính vì giá trị của cổ phiếu đồng biến với sự kiện kết thúc có lời.</p>
+
+<h2>Công thức đến từ đâu</h2>
+
+<p>Suy dẫn là insight nhị thức đưa tới liên tục. Lập một danh mục long quyền chọn và short \(\Delta = N(d_1)\) cổ phiếu. Áp dụng <strong>bổ đề Ito</strong> (Chương 5) cho giá trị quyền chọn; chọn \(\Delta\) đó triệt tiêu số hạng ngẫu nhiên \(dW\), để lại một danh mục tăng trưởng tất định. No-arbitrage ép tăng trưởng của nó bằng lãi suất phi rủi ro, tạo ra <strong>phương trình đạo hàm riêng Black-Scholes</strong>:</p>
+
+\[ \frac{\partial C}{\partial t} + rS\frac{\partial C}{\partial S} + \tfrac{1}{2}\sigma^2 S^2 \frac{\partial^2 C}{\partial S^2} = rC. \]
+
+<p>Giải PDE này với payoff \(\max(S_T - K, 0)\) làm điều kiện biên cho ra công thức phía trên. Độ trôi (drift) \(\mu\) đã biến mất - một lần nữa, <em>lợi suất kỳ vọng thực bị loại bỏ</em>, đúng như trong cây.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - thay số</span>
+  <p>Định giá một call châu Âu với \(S = 100\), \(K = 100\) (ngang giá), \(T = 1\) năm, \(r = 5\%\), và \(\sigma = 20\%\). Trước tiên \(d_1\):</p>
+  \[ d_1 = \frac{\ln(1) + (0.05 + \tfrac{1}{2}(0.2)^2)\cdot 1}{0.2\sqrt{1}} = \frac{0 + 0.07}{0.2} = 0.35. \]
+  \[ d_2 = 0.35 - 0.2\sqrt{1} = 0.15. \]
+  <p>Từ bảng chuẩn tắc, \(N(0.35) \approx 0.6368\) và \(N(0.15) \approx 0.5596\). Khi đó</p>
+  \[ C = 100(0.6368) - 100\,e^{-0.05}(0.5596) = 63.68 - 95.123\times 0.5596 \approx 63.68 - 53.23 = 10.45. \]
+  <p>Vậy call ngang giá một năm đáng khoảng \(\$10.45\). Delta là \(N(d_1) \approx 0.64\), và xác suất thực hiện là \(N(d_2) \approx 0.56\). Nhập chính các đầu vào này vào <strong>bộ định giá Black-Scholes ở Phòng thực hành (Practice Lab)</strong> để xem \(C\), \(P\), và các Greeks cập nhật trực tiếp khi bạn kéo \(\sigma\) hay \(T\).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Black-Scholes giả định tài sản cơ sở <strong>Brown hình học</strong> với \(\sigma\) và \(r\) hằng, không có kênh lợi, và phòng hộ liên tục.</li>
+    <li>Call là \(C = S\,N(d_1) - Ke^{-rT}N(d_2)\), với \(d_1 = \dfrac{\ln(S/K) + (r + \tfrac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}\) và \(d_2 = d_1 - \sigma\sqrt{T}\).</li>
+    <li>Put có được miễn phí từ chẵn lẻ: \(P = Ke^{-rT}N(-d_2) - S\,N(-d_1)\).</li>
+    <li>\(N(d_2)\) là <strong>xác suất thực hiện</strong> trung hoà rủi ro; \(N(d_1)\) là <strong>tỷ lệ phòng hộ (delta)</strong>.</li>
+    <li>Nó suy ra từ Ito + phòng hộ delta (Chương 5); độ trôi \(\mu\) bị loại bỏ, và bộ định giá ở Phòng thực hành tính nó trực tiếp.</li>
+  </ul>
+</div>

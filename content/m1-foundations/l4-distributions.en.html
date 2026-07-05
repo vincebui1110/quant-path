@@ -1,0 +1,63 @@
+<p>The mean and variance summarize a distribution, but the <em>shape</em> matters just as much - especially in the tails, where losses live. This lesson introduces the three distributions you will meet constantly: the normal (the workhorse), the log-normal (for prices), and the fat-tailed reality that makes markets more dangerous than the normal suggests.</p>
+
+<h2>The normal distribution</h2>
+
+<p>The <strong>normal</strong> (Gaussian) distribution, written \(X \sim \mathcal{N}(\mu, \sigma^2)\), has the familiar bell-shaped density</p>
+
+\[ f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right). \]
+
+<p>It is popular for three reasons: it is fully described by just \(\mu\) and \(\sigma\); sums of normals are normal (convenient for portfolios); and the Central Limit Theorem (Lesson 6) makes it a natural default for averages. Its tail probabilities are worth memorizing:</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Within</th><th>Probability</th><th>A move beyond is roughly</th></tr></thead>
+  <tbody>
+    <tr><td>\(\mu \pm 1\sigma\)</td><td>68.3%</td><td>1 in 3 days</td></tr>
+    <tr><td>\(\mu \pm 2\sigma\)</td><td>95.4%</td><td>1 in 22 days</td></tr>
+    <tr><td>\(\mu \pm 3\sigma\)</td><td>99.7%</td><td>1 in 370 days</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Why prices are modeled as log-normal</h2>
+
+<p>Returns can be modeled as normal, but <em>prices</em> cannot: a normal variable can go negative, and a price cannot. The fix is elegant. If the log return \(r = \ln(P_t/P_0)\) is normal, then the price</p>
+
+\[ P_t = P_0\, e^{\,r}, \qquad r \sim \mathcal{N}(\mu, \sigma^2), \]
+
+<p>is <strong>log-normal</strong> - and since \(e^{\text{(anything real)}} > 0\), the price is always positive. This is exactly the assumption behind geometric Brownian motion (Module 5) and the Black-Scholes formula (Module 6). A log-normal distribution is also right-skewed: a stock can rise without bound but can only fall to zero, and the log-normal shape captures that asymmetry.</p>
+
+<div class="callout key">
+  <span class="callout-label">Key idea</span>
+  <p>Model the <strong>return</strong> as normal so the <strong>price</strong> comes out log-normal and stays positive. Nearly every continuous-time model in finance rests on this pairing.</p>
+</div>
+
+<h2>Skewness and kurtosis: shape beyond spread</h2>
+
+<p>Two higher moments describe departures from the bell curve. <strong>Skewness</strong> measures asymmetry (negative skew = a longer left/loss tail). <strong>Kurtosis</strong> measures tail heaviness; a normal has kurtosis 3, so practitioners quote <em>excess</em> kurtosis (kurtosis \(-\,3\)), which is 0 for a normal.</p>
+
+\[ \text{Skew} = \mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^3\right], \qquad \text{Kurt} = \mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^4\right]. \]
+
+<h2>Fat tails: where the normal lies to you</h2>
+
+<p>Real asset returns are <strong>fat-tailed</strong> (leptokurtic): extreme moves happen far more often than a normal predicts. Daily equity returns routinely show excess kurtosis of 5-10.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - the "impossible" crash</span>
+  <p>Under a normal model, a \(-5\sigma\) daily move should occur about once every 3.5 million days - roughly once in 14,000 years. Yet markets deliver \(5\sigma\)+ days every few years (October 1987 was about \(-20\sigma\) on a normal model). The conclusion is not that a once-in-a-universe event happened; it is that <strong>the normal model was wrong in the tail</strong>. Fat tails are the rule, not the exception.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Why this matters for risk</span>
+  <p>Assuming normality systematically <em>underestimates</em> the probability of large losses. Risk models built on it (some pre-2008 VaR systems) understate tail risk precisely when it counts. Module 7 returns to this with historical and Monte-Carlo methods that do not assume a bell curve.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>The normal \(\mathcal{N}(\mu,\sigma^2)\) is fully described by mean and variance; \(\pm1/2/3\sigma\) cover 68/95/99.7%.</li>
+    <li>Prices are modeled as <strong>log-normal</strong> - the log return is normal - so prices stay positive and right-skewed.</li>
+    <li>Skewness measures asymmetry; excess kurtosis measures fat tails (0 for a normal).</li>
+    <li>Real returns are fat-tailed: extreme moves are far more frequent than a normal predicts, so assuming normality understates tail risk.</li>
+  </ul>
+</div>

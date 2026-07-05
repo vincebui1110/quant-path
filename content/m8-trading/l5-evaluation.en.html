@@ -1,0 +1,77 @@
+<p>This is the final lesson of the course, and it is the one that ties everything together. You have an idea (Lesson 1), a backtest (Lesson 2), a cost model (Lesson 3), and an execution plan (Lesson 4). Now the decisive question: <strong>is the edge real, or have you fooled yourself?</strong> The professional's answer is built on relentless skepticism, and it draws on nearly every module before it. Getting this judgment right is the difference between a career and a blow-up.</p>
+
+<h2>Multiple testing inflates the Sharpe ratio</h2>
+
+<p>Return to the deepest lesson of the whole course, from Module 1, Lesson 6: test enough things and some will look brilliant by pure chance. In backtesting this is not a hypothetical - it is the default. Every strategy you report is the survivor of many you quietly discarded, and the winner's Sharpe ratio is <em>selected for luck</em>. The maximum of many noisy estimates is biased upward, and the more trials, the larger the bias.</p>
+
+<p>Concretely, if you run \(N\) independent backtests of strategies that truly have zero edge, the expected <em>best</em> Sharpe among them is not zero - it grows with \(\sqrt{2\ln N}\). Try enough worthless strategies and one will show a Sharpe of 2 by chance alone.</p>
+
+<div class="callout warn">
+  <span class="callout-label">The selection you never see</span>
+  <p>The reported Sharpe is almost never the Sharpe of a single pre-registered test. It is the best of dozens or thousands of variants, tweaks, and reruns - many of them informal, in your head, "let me just try a longer window." Because you do not count those trials, you systematically overrate the winner. This is the single most common way quants deceive themselves.</p>
+</div>
+
+<h2>The deflated Sharpe ratio</h2>
+
+<p>Lopez de Prado's <strong>deflated Sharpe ratio</strong> makes the correction explicit. It asks: given that this Sharpe is the maximum over \(N\) trials, and given the track record's length, skew, and kurtosis, what is the probability the true Sharpe exceeds zero? The idea, stripped to its core:</p>
+
+\[ \text{DSR} = \text{(observed Sharpe)} - \text{(expected best Sharpe under pure luck across } N \text{ trials)}. \]
+
+<p>You benchmark the observed Sharpe not against zero but against <em>what luck alone would have produced given how hard you searched.</em> A Sharpe of 1.5 from a single hypothesis is impressive; the same 1.5 as the best of 1,000 tries may be indistinguishable from noise. Only the excess over the luck benchmark is evidence of skill.</p>
+
+<div class="callout key">
+  <span class="callout-label">Minimum backtest length</span>
+  <p>The same reasoning yields a sobering bound: to establish a given Sharpe with confidence, you need a minimum track-record length that <em>grows</em> with the number of trials you ran. Search harder and you must demand a longer, cleaner record to believe the result. There is no free lunch in searching - every additional trial raises the bar of proof, an idea that echoes the \(\sqrt{n}\) tax of Module 1 from the other direction.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example - deflating a Sharpe</span>
+  <p>You are handed a strategy with a backtested annual Sharpe of \(1.8\) over three years. Impressive? It depends entirely on the search that produced it.</p>
+  <p><strong>Case A - one honest test.</strong> You pre-registered one economic hypothesis and it delivered \(1.8\). The luck benchmark - the expected best Sharpe from a single random try - is roughly \(0\). The deflated Sharpe is about \(1.8 - 0 = 1.8\): strong, believable evidence.</p>
+  <p><strong>Case B - the best of fifty.</strong> You quietly tried \(50\) variants and kept the winner. Even if all fifty were truly worthless, the expected best-of-fifty Sharpe scales like \(\sqrt{2\ln 50} \approx \sqrt{7.8} \approx 2.8\) in standardized units, which over three annual observations translates to a sizeable positive Sharpe by chance alone. The observed \(1.8\) may sit <em>below</em> what pure luck predicts for the best of fifty - deflated, it could round to zero. Same number, opposite verdict, decided only by the invisible search.</p>
+</div>
+
+<h2>Why live performance decays</h2>
+
+<p>Even a genuine edge fades once real money is on it. Three forces compound:</p>
+
+<ul>
+  <li><strong>Overfitting.</strong> Part of the backtest Sharpe was luck fitted to noise (Lesson 2); that part was never real and does not survive.</li>
+  <li><strong>Alpha decay.</strong> Real edges erode as markets adapt, information spreads, and the anomaly gets arbitraged away.</li>
+  <li><strong>Crowding.</strong> When many funds trade the same signal, they move prices against each other, compressing the edge and amplifying drawdowns in stress - as in the August 2007 quant quake.</li>
+</ul>
+
+<h2>The judgment: combining the evidence</h2>
+
+<p>No single number decides. The professional weighs the whole course together:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Dimension</th><th>Question</th><th>From</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Deflated Sharpe</td><td>Does it beat the luck benchmark for the search done?</td><td>Module 1, this lesson</td></tr>
+    <tr><td>Drawdown</td><td>Can you survive its worst stretch without being forced out?</td><td>Module 2</td></tr>
+    <tr><td>Turnover &amp; costs</td><td>Does the net edge survive realistic trading?</td><td>Lesson 3</td></tr>
+    <tr><td>Capacity</td><td>Does it still work at the size you want to run?</td><td>Lesson 3</td></tr>
+    <tr><td>Economic story</td><td>Is there a reason it should work, or just a curve fit?</td><td>Lesson 1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">The professional's skepticism - full circle</span>
+  <p>We opened the course in Module 1, Lesson 1 with model humility: "all models are wrong, but some are useful," and a tiny mispricing is far more likely a flaw in your assumptions than free money. That same humility is the last word here. The quant who lasts is not the one with the highest backtested Sharpe - it is the one who assumes their edge is smaller and more fragile than it looks, sizes accordingly (Module 7), and keeps testing whether the world has changed. Skepticism is not pessimism; it is the discipline that keeps you in the game long enough for a real edge to pay off.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Selecting the best strategy over many trials inflates its Sharpe - the multiple-testing problem of Module 1, l6, applied to the capstone judgment.</li>
+    <li>The deflated Sharpe ratio benchmarks the observed Sharpe against what luck alone would produce given the number of trials; only the excess is evidence of skill.</li>
+    <li>Establishing a Sharpe demands a minimum backtest length that grows with the number of trials searched - harder searching raises the bar of proof.</li>
+    <li>Live performance decays through overfitting, alpha decay, and crowding, so expect less than the backtest promised.</li>
+    <li>Judge a strategy by combining deflated Sharpe, drawdown (Module 2), turnover and capacity (Lesson 3), and an economic story - held together by the model humility of Module 1.</li>
+  </ul>
+</div>

@@ -1,0 +1,63 @@
+<p>Geometric Brownian motion is one member of a much larger family: <strong>stochastic differential equations (SDEs)</strong>. An SDE is simply a recipe for how a random quantity evolves instant by instant, combining a predictable pull with a random shock. Once you can read the two pieces of an SDE, you can write down models for interest rates, volatility, and mean-reverting spreads - and simulate any of them on a computer even when no formula exists.</p>
+
+<h2>The general form: drift and diffusion</h2>
+
+<p>A one-dimensional SDE has the form</p>
+
+\[ dX = a(X,t)\,dt + b(X,t)\,dW, \]
+
+<p>where the two functions carry all the modelling:</p>
+
+<ul>
+  <li>The <strong>drift</strong> \(a(X,t)\) is the deterministic part - the expected direction and speed of change per unit time. It is where the trend, mean-reversion, or growth lives.</li>
+  <li>The <strong>diffusion</strong> \(b(X,t)\) scales the random Brownian shock. Its size sets how much noise is injected; recall from Lesson 1 that the shock over \(dt\) has standard deviation \(b\sqrt{dt}\).</li>
+</ul>
+
+<p>Both may depend on the current state \(X\) and on time \(t\). GBM is the special case \(a = \mu X\), \(b = \sigma X\). Arithmetic Brownian motion is \(a = \mu\), \(b = \sigma\) (constant). The flexibility to make \(a\) and \(b\) depend on \(X\) is what lets SDEs describe rich, realistic behavior.</p>
+
+<div class="callout note">
+  <span class="callout-label">Reading an SDE at a glance</span>
+  <p>Look at the drift to see where the process <em>wants</em> to go, and at the diffusion to see how hard it is shaken along the way. A positive constant drift trends up; a drift proportional to \((m - X)\) reverts to \(m\); a diffusion proportional to \(X\) means proportional (percentage) shocks; a constant diffusion means absolute shocks.</p>
+</div>
+
+<h2>The Ornstein-Uhlenbeck (mean-reverting) process</h2>
+
+<p>Many financial quantities do not wander off forever - they are pulled back toward a normal level. Interest rates, volatility, and the spread between two cointegrated assets all mean-revert. The canonical model is the <strong>Ornstein-Uhlenbeck (OU) process</strong>:</p>
+
+\[ dX = \theta\,(m - X)\,dt + \sigma\,dW. \]
+
+<p>Here \(m\) is the long-run mean, \(\theta > 0\) is the speed of reversion, and \(\sigma\) is the volatility of the shocks. The drift \(\theta(m - X)\) is the whole idea: when \(X\) is above \(m\) the drift is negative and pulls it down; when \(X\) is below \(m\) the drift is positive and pushes it up. The further from \(m\), the stronger the pull, so \(X\) is tethered to its mean rather than drifting freely like Brownian motion.</p>
+
+<div class="callout key">
+  <span class="callout-label">Link to Module 4: pairs trading</span>
+  <p>In Module 4 we saw that two cointegrated stocks have a <em>stationary</em> spread that keeps returning to a stable level - the statistical basis of pairs trading. The OU process is the continuous-time model of exactly that spread. The reversion speed \(\theta\) translates into a half-life \(\ln 2 / \theta\), telling you how long a typical deviation takes to decay - directly useful for sizing and timing a mean-reversion trade.</p>
+</div>
+
+<h2>Simulating an SDE: Euler-Maruyama</h2>
+
+<p>Most SDEs have no closed-form solution, so we simulate them. The simplest scheme is <strong>Euler-Maruyama</strong>, the stochastic cousin of Euler's method. Chop time into steps of size \(\Delta t\) and update:</p>
+
+\[ X_{t+\Delta t} = X_t + a(X_t,t)\,\Delta t + b(X_t,t)\,\sqrt{\Delta t}\;Z, \qquad Z \sim \mathcal{N}(0,1). \]
+
+<p>The crucial detail is the \(\sqrt{\Delta t}\) on the noise term - <em>not</em> \(\Delta t\). This is the root-time law from Lesson 1: the Brownian increment over \(\Delta t\) has standard deviation \(\sqrt{\Delta t}\), so we draw a standard normal \(Z\) and scale it by \(b\sqrt{\Delta t}\). Using \(\Delta t\) instead would inject far too little noise and give a nearly deterministic path.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - one Euler-Maruyama step of an OU process</span>
+  <p>Take \(m = 0\), \(\theta = 2\), \(\sigma = 0.3\), step \(\Delta t = 0.01\), and current value \(X_t = 0.5\) (above the mean). The drift term is \(\theta(m - X_t)\,\Delta t = 2\cdot(0 - 0.5)\cdot 0.01 = -0.01\), pulling \(X\) back toward 0. The noise term is \(\sigma\sqrt{\Delta t}\,Z = 0.3\cdot\sqrt{0.01}\cdot Z = 0.03\,Z\). If the drawn \(Z = 1.2\), the update is \(X_{t+\Delta t} = 0.5 - 0.01 + 0.03(1.2) = 0.526\). Repeat thousands of times and the reversion drift keeps nudging the path back toward 0 while the noise jostles it - producing the characteristic tethered wandering of a mean-reverting series. The same GBM path in the Practice Lab simulator is built the same way, with \(a = \mu X\) and \(b = \sigma X\).</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Not every SDE has a closed form</span>
+  <p>GBM and OU are unusually lucky: both have explicit solutions. Most SDEs used in practice - stochastic-volatility models like Heston, many interest-rate models - have no closed-form solution and can only be studied by simulation (Euler-Maruyama or finer schemes) or by solving an associated partial differential equation. Simulation is therefore not a fallback but a core tool of the working quant, and it feeds directly into the Monte-Carlo methods of Module 7.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>An SDE \(dX = a(X,t)\,dt + b(X,t)\,dW\) splits change into a drift \(a\) (deterministic pull) and a diffusion \(b\) (random shock).</li>
+    <li>The Ornstein-Uhlenbeck process \(dX = \theta(m-X)\,dt + \sigma\,dW\) mean-reverts: the drift pulls \(X\) back to \(m\) at speed \(\theta\).</li>
+    <li>OU is the continuous-time model of a stationary pairs-trading spread from Module 4; half-life is \(\ln 2/\theta\).</li>
+    <li>Euler-Maruyama simulates any SDE by stepping \(X_{t+\Delta t} = X_t + a\,\Delta t + b\sqrt{\Delta t}\,Z\) - note the \(\sqrt{\Delta t}\) on the noise.</li>
+    <li>Most SDEs have no closed-form solution, so simulation is a core tool, feeding the Monte-Carlo methods of Module 7.</li>
+  </ul>
+</div>

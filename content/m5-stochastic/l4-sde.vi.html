@@ -1,0 +1,63 @@
+<p>Chuyển động Brown hình học là một thành viên của một gia đình lớn hơn nhiều: <strong>các phương trình vi phân ngẫu nhiên (SDE)</strong>. Một SDE đơn giản là công thức mô tả một đại lượng ngẫu nhiên tiến hoá từng khoảnh khắc thế nào, kết hợp một lực kéo dự đoán được với một cú sốc ngẫu nhiên. Một khi bạn đọc được hai mảnh của một SDE, bạn có thể viết ra mô hình cho lãi suất, biến động, và các chênh lệch hồi quy về trung bình - và mô phỏng bất kỳ cái nào trên máy tính ngay cả khi không có công thức nào.</p>
+
+<h2>Dạng tổng quát: drift và khuếch tán</h2>
+
+<p>Một SDE một chiều có dạng</p>
+
+\[ dX = a(X,t)\,dt + b(X,t)\,dW, \]
+
+<p>trong đó hai hàm mang toàn bộ phần mô hình hoá:</p>
+
+<ul>
+  <li><strong>Drift</strong> \(a(X,t)\) là phần tất định - hướng và tốc độ thay đổi kỳ vọng mỗi đơn vị thời gian. Đây là nơi xu hướng, hồi quy về trung bình, hay tăng trưởng trú ngụ.</li>
+  <li><strong>Khuếch tán</strong> \(b(X,t)\) co giãn cú sốc Brown ngẫu nhiên. Độ lớn của nó đặt lượng nhiễu được bơm vào; nhớ lại từ Bài 1 rằng cú sốc trên \(dt\) có độ lệch chuẩn \(b\sqrt{dt}\).</li>
+</ul>
+
+<p>Cả hai có thể phụ thuộc trạng thái hiện tại \(X\) và thời gian \(t\). GBM là trường hợp đặc biệt \(a = \mu X\), \(b = \sigma X\). Chuyển động Brown số học là \(a = \mu\), \(b = \sigma\) (hằng số). Sự linh hoạt cho \(a\) và \(b\) phụ thuộc \(X\) chính là điều cho phép SDE mô tả hành vi phong phú, thực tế.</p>
+
+<div class="callout note">
+  <span class="callout-label">Đọc một SDE trong nháy mắt</span>
+  <p>Nhìn drift để thấy quá trình <em>muốn</em> đi đâu, và nhìn khuếch tán để thấy nó bị lắc mạnh cỡ nào dọc đường. Drift dương hằng số thì xu hướng đi lên; drift tỉ lệ với \((m - X)\) thì hồi quy về \(m\); khuếch tán tỉ lệ với \(X\) nghĩa là cú sốc tỉ lệ (phần trăm); khuếch tán hằng số nghĩa là cú sốc tuyệt đối.</p>
+</div>
+
+<h2>Quá trình Ornstein-Uhlenbeck (hồi quy về trung bình)</h2>
+
+<p>Nhiều đại lượng tài chính không đi lang thang mãi - chúng bị kéo về một mức bình thường. Lãi suất, biến động, và chênh lệch giữa hai tài sản đồng liên kết đều hồi quy về trung bình. Mô hình kinh điển là <strong>quá trình Ornstein-Uhlenbeck (OU)</strong>:</p>
+
+\[ dX = \theta\,(m - X)\,dt + \sigma\,dW. \]
+
+<p>Ở đây \(m\) là trung bình dài hạn, \(\theta > 0\) là tốc độ hồi quy, và \(\sigma\) là biến động của các cú sốc. Drift \(\theta(m - X)\) là toàn bộ ý tưởng: khi \(X\) trên \(m\) drift âm và kéo nó xuống; khi \(X\) dưới \(m\) drift dương và đẩy nó lên. Càng xa \(m\), lực kéo càng mạnh, nên \(X\) bị buộc vào trung bình của nó thay vì trôi tự do như chuyển động Brown.</p>
+
+<div class="callout key">
+  <span class="callout-label">Nối với Chương 4: pairs trading</span>
+  <p>Ở Chương 4 ta đã thấy hai cổ phiếu đồng liên kết có một chênh lệch <em>dừng</em> luôn quay về một mức ổn định - cơ sở thống kê của pairs trading. Quá trình OU là mô hình thời gian liên tục của đúng chênh lệch đó. Tốc độ hồi quy \(\theta\) chuyển thành chu kỳ bán rã \(\ln 2 / \theta\), cho biết một độ lệch điển hình mất bao lâu để phân rã - hữu ích trực tiếp cho việc cân trọng số và canh thời điểm một giao dịch hồi quy về trung bình.</p>
+</div>
+
+<h2>Mô phỏng một SDE: Euler-Maruyama</h2>
+
+<p>Hầu hết SDE không có nghiệm dạng đóng, nên ta mô phỏng chúng. Sơ đồ đơn giản nhất là <strong>Euler-Maruyama</strong>, người anh em ngẫu nhiên của phương pháp Euler. Chia thời gian thành các bước cỡ \(\Delta t\) và cập nhật:</p>
+
+\[ X_{t+\Delta t} = X_t + a(X_t,t)\,\Delta t + b(X_t,t)\,\sqrt{\Delta t}\;Z, \qquad Z \sim \mathcal{N}(0,1). \]
+
+<p>Chi tiết then chốt là \(\sqrt{\Delta t}\) trên số hạng nhiễu - <em>không</em> phải \(\Delta t\). Đây là quy luật căn-thời-gian từ Bài 1: số gia Brown trên \(\Delta t\) có độ lệch chuẩn \(\sqrt{\Delta t}\), nên ta rút một biến chuẩn chuẩn tắc \(Z\) và co giãn nó bằng \(b\sqrt{\Delta t}\). Dùng \(\Delta t\) thay thế sẽ bơm quá ít nhiễu và cho một đường đi gần như tất định.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - một bước Euler-Maruyama của quá trình OU</span>
+  <p>Lấy \(m = 0\), \(\theta = 2\), \(\sigma = 0.3\), bước \(\Delta t = 0.01\), và giá trị hiện tại \(X_t = 0.5\) (trên trung bình). Số hạng drift là \(\theta(m - X_t)\,\Delta t = 2\cdot(0 - 0.5)\cdot 0.01 = -0.01\), kéo \(X\) về 0. Số hạng nhiễu là \(\sigma\sqrt{\Delta t}\,Z = 0.3\cdot\sqrt{0.01}\cdot Z = 0.03\,Z\). Nếu \(Z = 1.2\) được rút, cập nhật là \(X_{t+\Delta t} = 0.5 - 0.01 + 0.03(1.2) = 0.526\). Lặp lại hàng ngàn lần và drift hồi quy cứ đẩy đường đi về 0 trong khi nhiễu xô đẩy nó - tạo ra kiểu lang thang bị buộc đặc trưng của một chuỗi hồi quy về trung bình. Cùng đường GBM trong bộ mô phỏng ở Practice Lab được dựng theo cách y hệt, với \(a = \mu X\) và \(b = \sigma X\).</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Không phải SDE nào cũng có dạng đóng</span>
+  <p>GBM và OU may mắn khác thường: cả hai đều có nghiệm tường minh. Hầu hết SDE dùng trong thực tế - các mô hình biến động ngẫu nhiên như Heston, nhiều mô hình lãi suất - không có nghiệm dạng đóng và chỉ có thể nghiên cứu bằng mô phỏng (Euler-Maruyama hay các sơ đồ mịn hơn) hoặc bằng cách giải một phương trình vi phân riêng liên đới. Do đó mô phỏng không phải phương án dự phòng mà là công cụ cốt lõi của một quant hành nghề, và nó nạp thẳng vào các phương pháp Monte-Carlo ở Chương 7.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Một SDE \(dX = a(X,t)\,dt + b(X,t)\,dW\) tách thay đổi thành drift \(a\) (lực kéo tất định) và khuếch tán \(b\) (cú sốc ngẫu nhiên).</li>
+    <li>Quá trình Ornstein-Uhlenbeck \(dX = \theta(m-X)\,dt + \sigma\,dW\) hồi quy về trung bình: drift kéo \(X\) về \(m\) với tốc độ \(\theta\).</li>
+    <li>OU là mô hình thời gian liên tục của một chênh lệch pairs-trading dừng từ Chương 4; chu kỳ bán rã là \(\ln 2/\theta\).</li>
+    <li>Euler-Maruyama mô phỏng mọi SDE bằng cách bước \(X_{t+\Delta t} = X_t + a\,\Delta t + b\sqrt{\Delta t}\,Z\) - chú ý \(\sqrt{\Delta t}\) trên số hạng nhiễu.</li>
+    <li>Hầu hết SDE không có nghiệm dạng đóng, nên mô phỏng là công cụ cốt lõi, nạp vào các phương pháp Monte-Carlo ở Chương 7.</li>
+  </ul>
+</div>

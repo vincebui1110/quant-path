@@ -1,0 +1,65 @@
+<p>Hỏi một trader rủi ro của một vị thế là bao nhiêu, con số đầu tiên bật ra từ miệng họ là một mức <strong>biến động</strong> (volatility). Biến động là thống kê rủi ro được dùng nhiều nhất trong tài chính, và nó có nghĩa chính xác: đó là độ lệch chuẩn của lợi suất. Nhưng một con số trơ như "1.5%" là vô nghĩa cho tới khi bạn biết <em>chân trời thời gian</em> của nó - mỗi ngày, mỗi tháng, hay mỗi năm? Bài này định nghĩa biến động, chứng minh cách nó co giãn theo thời gian, và cho thấy vì sao quy tắc co giãn đó là một trong những sự thật hữu ích nhất mà một quant biết.</p>
+
+<h2>Biến động là độ lệch chuẩn của lợi suất</h2>
+
+<p>Với một chuỗi lợi suất \(r_1, r_2, \dots, r_n\), biến động là độ lệch chuẩn (mẫu), tức căn bậc hai của phương sai:</p>
+
+\[ \sigma = \sqrt{\operatorname{Var}(r)} = \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}(r_t - \bar r)^2}. \]
+
+<p>Ta gần như luôn tính đại lượng này trên <strong>log return</strong>. Từ Chương 1 bạn đã biết log return cộng được theo thời gian, và chính tính cộng đó khiến chứng minh co giãn bên dưới chạy trơn tru. Vì trung bình lợi suất ngày rất nhỏ (vài điểm cơ bản) so với dao động ngày, trên thực tế người ta thường bỏ \(\bar r\) và tính biến động như căn quân phương của lợi suất - một quy ước nên nhận ra nhưng không cần bận tâm.</p>
+
+<div class="callout note">
+  <span class="callout-label">Phương sai so với biến động</span>
+  <p>Phương sai \(\sigma^2\) có đơn vị lợi suất bình phương và là đại lượng <em>cộng được</em>. Biến động \(\sigma\) có cùng đơn vị với lợi suất (phần trăm) và là đại lượng bạn <em>báo cáo</em>. Mọi rắc rối co giãn bên dưới đều đến từ việc đi lại giữa hai thứ này: cái cộng được không phải là cái bạn báo cáo.</p>
+</div>
+
+<h2>Quy tắc căn bậc hai của thời gian</h2>
+
+<p>Đây là kết quả trung tâm. Giả sử log return ngày là độc lập và cùng phân phối (iid) với phương sai mỗi ngày \(\sigma_d^2\). Lợi suất \(T\) ngày là tổng của \(T\) lợi suất ngày:</p>
+
+\[ r^{(T)} = r_1 + r_2 + \dots + r_T. \]
+
+<p>Lấy phương sai hai vế. Với các biến độc lập, phương sai của một tổng bằng tổng các phương sai - mọi số hạng hiệp phương sai chéo đều bằng 0 vì các gia số không tương quan:</p>
+
+\[ \operatorname{Var}\!\big(r^{(T)}\big) = \sum_{t=1}^{T}\operatorname{Var}(r_t) = T\,\sigma_d^2. \]
+
+<p>Vậy <strong>phương sai tăng tuyến tính theo chân trời thời gian</strong>. Lấy căn bậc hai hai vế cho ra biến động:</p>
+
+\[ \sigma^{(T)} = \sqrt{T}\;\sigma_d. \]
+
+<p>Biến động tăng theo <em>căn bậc hai</em> của chân trời. Đây là quy tắc căn bậc hai của thời gian, và nó là lý do rủi ro tăng chậm hơn bạn có thể lo sợ khi kéo dài chân trời - nhưng không bao giờ biến mất.</p>
+
+<div class="callout key">
+  <span class="callout-label">Quy đổi biến động ra năm</span>
+  <p>Với chừng 252 ngày giao dịch một năm, biến động ngày quy đổi ra năm là \(\sigma_{\text{năm}} = \sqrt{252}\,\sigma_d\). Vì \(\sqrt{252}\approx 15.87\), biến động ngày \(1\%\) tương đương biến động năm khoảng \(15.9\%\). Hãy đối chiếu với <em>trung bình</em>, thứ mà từ Chương 1 quy đổi ra năm bằng cách nhân với \(252\). Trung bình co giãn theo \(T\); biến động co giãn theo \(\sqrt{T}\). Nhầm lẫn hai điều này là sai lầm kinh điển và tốn kém.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ</span>
+  <p>Log return ngày của một cổ phiếu có độ lệch chuẩn \(\sigma_d = 1.5\%\). Biến động quy đổi ra năm là bao nhiêu?</p>
+  <p>Áp dụng quy tắc: \(\sigma_{\text{năm}} = \sqrt{252}\times 0.015 \approx 15.87\times 0.015 \approx 0.238\), tức khoảng \(23.8\%\) một năm. Còn biến động trong một tuần (5 ngày giao dịch)? \(\sigma_{\text{tuần}} = \sqrt{5}\times 0.015 \approx 2.24\times 0.015 \approx 3.35\%\). Chú ý con số tuần nhỏ hơn nhiều so với \(5\times 1.5\% = 7.5\%\): rủi ro tích lũy theo căn bậc hai của thời gian, không phải tuyến tính.</p>
+</div>
+
+<h2>Vì sao phương sai cộng được nhưng lợi suất đơn thì không</h2>
+
+<p>Cần nói rõ vì sao ta khăng khăng dùng log return và phương sai cho lập luận này. Quy tắc gọn \(\operatorname{Var}(\sum r_t) = \sum \operatorname{Var}(r_t)\) đòi hỏi hai điều: ta đang <em>cộng</em> các lợi suất (đúng với log return theo thời gian) và các gia số không tương quan (giả định iid). Lợi suất đơn gộp lãi theo phép nhân - \(1+R^{(T)} = \prod_t (1+R_t)\) - nên chúng không tách được thành một tổng phương sai gọn gàng. Đây chính là lý do công việc về biến động sống trong không gian log return.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Khi quy tắc đổ vỡ</span>
+  <p>Quy tắc căn bậc hai giả định tự tương quan bằng 0. Lợi suất thực có tự tương quan gần 0 về <em>hướng</em> (tốt), nhưng <em>biến động của chúng tụ cụm</em> - điều bài sau bàn tới. Nếu lợi suất có xu hướng (tự tương quan dương), phương sai nhiều kỳ thực vượt \(T\sigma_d^2\) và \(\sqrt{T}\) đánh giá thấp rủi ro; nếu chúng hồi quy về trung bình (tự tương quan âm), \(\sqrt{T}\) đánh giá cao rủi ro. Hãy xem co giãn \(\sqrt{T}\) như một mốc chuẩn hành xử tốt, không phải một định luật tự nhiên.</p>
+</div>
+
+<h2>Biến động thực hiện so với biến động ẩn</h2>
+
+<p>Mọi thứ ở trên là <strong>biến động thực hiện</strong> (realized volatility): nó được tính ngược từ lợi suất lịch sử, cho biết tài sản <em>đã</em> biến động bao nhiêu. Có một loại thứ hai, nhìn về phía trước: <strong>biến động ẩn</strong> (implied volatility), là con số biến động mà khi thay vào công thức định giá quyền chọn sẽ tái tạo đúng giá thị trường của quyền chọn. Đó là dự báo tập thể của thị trường về biến động tương lai, suy ngược ra từ mức người ta sẵn lòng trả cho tính tùy chọn. Ta sẽ dựng biến động ẩn cẩn thận trong mô hình Black-Scholes ở Chương 6; hiện giờ, chỉ cần nắm sự khác biệt: thực hiện nhìn lại điều đã xảy ra, ẩn nhìn tới điều thị trường kỳ vọng.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Biến động là độ lệch chuẩn của lợi suất, thường tính trên log return; phương sai là bình phương của nó.</li>
+    <li>Với lợi suất iid, phương sai cộng theo thời gian: \(\operatorname{Var}(r^{(T)}) = T\sigma_d^2\), vì phương sai của một tổng các số hạng không tương quan bằng tổng các phương sai.</li>
+    <li>Do đó biến động co giãn theo căn bậc hai của thời gian: \(\sigma^{(T)} = \sqrt{T}\,\sigma_d\). Quy đổi biến động ngày ra năm bằng \(\sqrt{252}\approx 15.87\).</li>
+    <li>Trung bình lợi suất co giãn theo \(T\); biến động co giãn theo \(\sqrt{T}\) - đừng bao giờ lẫn lộn hai điều này.</li>
+    <li>Biến động thực hiện đo từ lợi suất quá khứ; biến động ẩn là dự báo phía trước của thị trường suy ra từ giá quyền chọn (Chương 6).</li>
+  </ul>
+</div>

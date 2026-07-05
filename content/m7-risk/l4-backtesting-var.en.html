@@ -1,0 +1,58 @@
+<p>A VaR number is a prediction: "the loss will exceed this only \(1-c\) of the time." Like any prediction, it can be tested against what actually happened. <strong>Backtesting</strong> checks whether your 99% VaR really is breached about 1% of the time, and <strong>stress testing</strong> covers the disasters your statistical model never saw. Together they are how a risk model earns - or loses - trust.</p>
+
+<h2>Exceptions: counting the breaches</h2>
+
+<p>An <strong>exception</strong> (or breach) is a day when the realized loss exceeds the VaR that was forecast for that day. If the model is well-calibrated, exceptions should be rare and their frequency should match the model's own claim. For a 99% VaR, the probability of a breach on any given day is</p>
+
+\[ p = 1 - c = 0.01. \]
+
+<p>Over \(N\) days the expected number of exceptions is simply \(N \cdot p\). The count of breaches follows a binomial distribution, which gives us a clean way to test the model.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - expected breaches in a year</span>
+  <p>You run a 99% 1-day VaR over \(N = 250\) trading days (one business year). The expected number of exceptions is</p>
+  \[ \mathbb{E}[\text{breaches}] = N \cdot p = 250 \times 0.01 = 2.5. \]
+  <p>So two or three breaches a year is exactly healthy. Ten breaches would be alarming: under the binomial, seeing \(\ge 10\) when you expect 2.5 is wildly unlikely if the model is right, so the model is almost certainly understating risk. Zero breaches is not a gold star either - it suggests the VaR is too conservative and the desk is being over-charged for capital.</p>
+</div>
+
+<h2>The Kupiec proportion-of-failures test</h2>
+
+<p>The <strong>Kupiec POF test</strong> formalizes the intuition above. It asks whether the observed breach rate \(\hat p = x/N\) (with \(x\) breaches in \(N\) days) is statistically consistent with the model's claimed \(p\). The test statistic is a likelihood ratio,</p>
+
+\[ LR_{\text{POF}} = -2\ln\!\left[\frac{p^{x}(1-p)^{N-x}}{\hat p^{\,x}(1-\hat p)^{N-x}}\right], \]
+
+<p>which under the null (the model is correct) follows a \(\chi^2\) distribution with 1 degree of freedom. A large \(LR\) rejects the model: the observed frequency is too far from \(p\) to be chance. The key idea is not the algebra but the discipline - <em>your risk model makes a falsifiable claim, and you must check it</em>.</p>
+
+<div class="callout note">
+  <span class="callout-label">Basel's traffic-light system</span>
+  <p>Regulators turned exception-counting into a supervisory rule. Over the last 250 days, Basel sorts a 99% VaR model into a <strong>green</strong> zone (0-4 exceptions, acceptable), a <strong>yellow</strong> zone (5-9, a capital penalty and scrutiny), or a <strong>red</strong> zone (10+, the model is rejected and capital multipliers rise). It is the Kupiec intuition packaged as a simple, enforceable traffic light.</p>
+</div>
+
+<h2>Stress testing: beyond the sample</h2>
+
+<p>Backtesting checks the model against the recent past - but that is also its blind spot. A VaR estimated over a calm year produces a low, reassuring number precisely because the sample contained no disaster. <strong>Stress testing</strong> and <strong>scenario analysis</strong> deliberately impose severe shocks the data never showed:</p>
+
+<ul>
+  <li><strong>Historical scenarios</strong>: replay a known crisis - the 2008 crash, the 1987 Black Monday, the 2020 COVID shock - and see what today's book loses.</li>
+  <li><strong>Hypothetical scenarios</strong>: impose a plausible but unseen shock - a 200bp rate spike, an oil doubling, a sovereign default - to probe specific vulnerabilities.</li>
+</ul>
+
+<div class="callout warn">
+  <span class="callout-label">Why stress testing is not optional</span>
+  <p>Statistical VaR can only know the sample it was fit on. The events that actually destroy firms are, by definition, the ones not in the recent window. Stress testing is the complement that asks "what if the tail we have not seen arrives tomorrow?" - and it does not care whether that scenario has a well-estimated probability. This directly sets up Lesson 5 on tail risk and the limits of models.</p>
+</div>
+
+<div class="callout history">
+  <span class="callout-label">Regulatory context</span>
+  <p>Under Basel, banks using internal models must both backtest daily VaR against the traffic-light zones and run regular stress tests and scenario analysis. VaR (or ES under FRTB) sets baseline capital; the backtest polices its honesty; stress tests supply the imagination that statistics alone cannot.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>An exception is a day the loss exceeds the forecast VaR; a 99% VaR should breach about 1% of days, or \(\approx 2.5\) times in 250.</li>
+    <li>The Kupiec proportion-of-failures test checks whether the observed breach rate is statistically consistent with \(1-c\).</li>
+    <li>Basel's traffic-light system (green/yellow/red on 250-day exception counts) turns this into a supervisory rule.</li>
+    <li>Stress testing and scenario analysis (historical crises, hypothetical shocks) complement VaR by covering the tail the sample never showed.</li>
+  </ul>
+</div>

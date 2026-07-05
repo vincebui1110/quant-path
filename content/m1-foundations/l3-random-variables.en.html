@@ -1,0 +1,58 @@
+<p>If a return is a random variable, we need a compact way to describe it. Two numbers do most of the work: the <strong>expectation</strong> (where the distribution is centered) and the <strong>variance</strong> (how spread out it is). Almost every result in the course is built from these two moments and how they behave under scaling and addition.</p>
+
+<h2>Random variables and expectation</h2>
+
+<p>A <strong>random variable</strong> \(X\) is a quantity whose value is uncertain but governed by a probability distribution. Its <strong>expectation</strong> (or mean) \(\mathbb{E}[X]\) is the probability-weighted average of its possible values - the long-run average if the experiment were repeated forever. For a discrete variable,</p>
+
+\[ \mathbb{E}[X] = \sum_i x_i\, p_i, \qquad \text{and for a density } f:\quad \mathbb{E}[X] = \int x\, f(x)\,dx. \]
+
+<p>Expectation is <strong>linear</strong>, and this single property is used constantly:</p>
+
+\[ \mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y], \]
+
+<p>for any constants \(a, b\) - and it holds <em>whether or not</em> \(X\) and \(Y\) are independent. Linearity of expectation is what lets a portfolio's expected return be the weighted sum of its assets' expected returns.</p>
+
+<h2>Variance and standard deviation</h2>
+
+<p>The <strong>variance</strong> measures spread as the expected squared distance from the mean, and the <strong>standard deviation</strong> is its square root, returning to the original units:</p>
+
+\[ \operatorname{Var}(X) = \mathbb{E}\big[(X-\mu)^2\big] = \mathbb{E}[X^2] - \mu^2, \qquad \sigma = \sqrt{\operatorname{Var}(X)}. \]
+
+<p>Why the square? The raw average deviation \(\mathbb{E}[X-\mu]\) is <em>identically zero</em> - positive and negative deviations cancel - so it measures nothing. Squaring removes the sign and, as a bonus, penalizes large deviations more than small ones, which matches how risk actually hurts.</p>
+
+<div class="callout note">
+  <span class="callout-label">In finance, \(\sigma\) is volatility</span>
+  <p>The standard deviation of returns is exactly what practitioners call <strong>volatility</strong>. When you read "the stock has 20% annualized vol," it means \(\sigma = 0.20\) for its annual return distribution. Variance and volatility are the raw material of every risk and pricing formula ahead.</p>
+</div>
+
+<h2>How the moments behave under scaling</h2>
+
+<p>The scaling rules are short but consequential. For a constant \(a\):</p>
+
+\[ \operatorname{Var}(aX) = a^2\,\operatorname{Var}(X), \qquad \sigma(aX) = |a|\,\sigma(X). \]
+
+<p>Variance scales with the <em>square</em> of the multiplier; standard deviation scales linearly.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - why leverage is dangerous</span>
+  <p>Suppose you use 2× leverage, so every return is doubled to \(2X\). Your expected return doubles (linearity), which sounds good. But your variance <em>quadruples</em> (\(2^2 = 4\)) and your volatility doubles. Risk, measured properly, does not scale gently with leverage - the variance grows quadratically. Doubling exposure to chase double the return buys you four times the variance.</p>
+</div>
+
+<h2>Variance of a sum</h2>
+
+<p>For two random variables, variances do not simply add unless the variables are uncorrelated:</p>
+
+\[ \operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y). \]
+
+<p>That cross term - the covariance - is the whole story of diversification, and we devote Lesson 5 to it. For now, notice that if \(\operatorname{Cov}(X,Y)\) is negative, the combined variance is <em>less</em> than the sum of the parts: risk can be reduced by combining assets that move oppositely.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>A distribution is summarized by its expectation \(\mu = \mathbb{E}[X]\) (center) and variance \(\sigma^2\) (spread).</li>
+    <li>Expectation is linear and needs no independence: \(\mathbb{E}[aX+bY] = a\mathbb{E}[X]+b\mathbb{E}[Y]\).</li>
+    <li>Variance uses squared deviations because the average raw deviation is always zero; \(\sigma = \sqrt{\operatorname{Var}(X)}\) is volatility.</li>
+    <li>\(\operatorname{Var}(aX) = a^2\operatorname{Var}(X)\) - leverage scales variance quadratically, which is why it is dangerous.</li>
+    <li>\(\operatorname{Var}(X+Y)\) includes a \(2\operatorname{Cov}(X,Y)\) term - the seed of diversification.</li>
+  </ul>
+</div>

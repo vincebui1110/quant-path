@@ -1,0 +1,77 @@
+<p>Đây là bài cuối của khoá học, và là bài buộc mọi thứ lại với nhau. Bạn có một ý tưởng (Bài 1), một backtest (Bài 2), một mô hình chi phí (Bài 3), và một kế hoạch thực thi (Bài 4). Giờ đến câu hỏi quyết định: <strong>lợi thế có thật, hay bạn đã tự đánh lừa mình?</strong> Câu trả lời của người chuyên nghiệp được dựng trên sự hoài nghi không ngừng, và nó rút từ gần như mọi chương trước đó. Làm đúng phán đoán này là khác biệt giữa một sự nghiệp và một vụ sụp đổ.</p>
+
+<h2>Kiểm định bội thổi phồng tỷ số Sharpe</h2>
+
+<p>Quay lại bài học sâu sắc nhất của cả khoá, từ Chương 1, Bài 6: kiểm định đủ nhiều thứ thì vài cái sẽ trông xuất sắc thuần do ngẫu nhiên. Trong backtest điều này không phải giả định - nó là mặc định. Mọi chiến lược bạn báo cáo là kẻ sống sót của nhiều cái bạn âm thầm loại bỏ, và tỷ số Sharpe của kẻ thắng được <em>chọn vì may mắn</em>. Giá trị lớn nhất của nhiều ước lượng nhiễu bị lệch lên trên, và càng nhiều lần thử, độ lệch càng lớn.</p>
+
+<p>Cụ thể, nếu bạn chạy \(N\) backtest độc lập của các chiến lược thực sự có lợi thế bằng không, Sharpe <em>tốt nhất</em> kỳ vọng trong số đó không phải là không - nó tăng theo \(\sqrt{2\ln N}\). Thử đủ nhiều chiến lược vô giá trị thì một cái sẽ cho Sharpe bằng 2 chỉ do ngẫu nhiên.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Sự chọn lọc bạn không bao giờ thấy</span>
+  <p>Sharpe được báo cáo gần như không bao giờ là Sharpe của một kiểm định đăng ký trước đơn lẻ. Nó là cái tốt nhất trong hàng chục hay hàng nghìn biến thể, tinh chỉnh, và chạy lại - nhiều cái không chính thức, ở trong đầu bạn, "để tôi thử một cửa sổ dài hơn thôi." Vì bạn không đếm những lần thử đó, bạn đánh giá quá cao kẻ thắng một cách hệ thống. Đây là cách phổ biến nhất khiến quant tự lừa dối mình.</p>
+</div>
+
+<h2>Tỷ số Sharpe đã khử phóng đại</h2>
+
+<p><strong>Tỷ số Sharpe đã khử phóng đại (deflated Sharpe ratio)</strong> của Lopez de Prado làm sự hiệu chỉnh trở nên tường minh. Nó hỏi: cho rằng Sharpe này là giá trị lớn nhất trên \(N\) lần thử, và cho độ dài, độ xiên, độ nhọn của lịch sử, xác suất Sharpe thật vượt không là bao nhiêu? Ý tưởng, bóc về cốt lõi:</p>
+
+\[ \text{DSR} = \text{(Sharpe quan sát)} - \text{(Sharpe tốt nhất kỳ vọng dưới thuần may rủi trên } N \text{ lần thử)}. \]
+
+<p>Bạn đối chuẩn Sharpe quan sát không phải với không mà với <em>mức mà chỉ may rủi lẽ ra đã tạo ra, cho việc bạn đã tìm kiếm mạnh tay đến đâu.</em> Sharpe bằng 1.5 từ một giả thuyết đơn lẻ thì ấn tượng; cùng 1.5 đó là cái tốt nhất trong 1,000 lần thử có thể không phân biệt được với nhiễu. Chỉ phần vượt trên mốc may rủi mới là bằng chứng của kỹ năng.</p>
+
+<div class="callout key">
+  <span class="callout-label">Độ dài backtest tối thiểu</span>
+  <p>Cùng lập luận cho ra một cận tỉnh táo: để thiết lập một Sharpe cho trước với độ tin cậy, bạn cần một độ dài lịch sử tối thiểu <em>tăng</em> theo số lần thử bạn đã chạy. Tìm kiếm mạnh hơn thì bạn phải đòi một lịch sử dài hơn, sạch hơn để tin kết quả. Không có bữa trưa miễn phí trong tìm kiếm - mỗi lần thử thêm nâng ngưỡng chứng minh, một ý vọng lại thuế \(\sqrt{n}\) của Chương 1 từ chiều ngược lại.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ - khử phóng đại một Sharpe</span>
+  <p>Bạn được trao một chiến lược với Sharpe năm backtest \(1.8\) trên ba năm. Ấn tượng chứ? Nó phụ thuộc hoàn toàn vào việc tìm kiếm đã sinh ra nó.</p>
+  <p><strong>Trường hợp A - một kiểm định trung thực.</strong> Bạn đã đăng ký trước một giả thuyết kinh tế và nó cho \(1.8\). Mốc may rủi - Sharpe tốt nhất kỳ vọng từ một lần thử ngẫu nhiên đơn lẻ - xấp xỉ \(0\). Deflated Sharpe khoảng \(1.8 - 0 = 1.8\): bằng chứng mạnh, đáng tin.</p>
+  <p><strong>Trường hợp B - cái tốt nhất trong năm mươi.</strong> Bạn âm thầm thử \(50\) biến thể và giữ kẻ thắng. Ngay cả khi cả năm mươi thực sự vô giá trị, Sharpe tốt-nhất-trong-năm-mươi kỳ vọng co giãn như \(\sqrt{2\ln 50} \approx \sqrt{7.8} \approx 2.8\) theo đơn vị chuẩn hoá, mà trên ba quan sát năm chuyển thành một Sharpe dương đáng kể chỉ do ngẫu nhiên. Con số \(1.8\) quan sát có thể nằm <em>dưới</em> mức thuần may rủi dự đoán cho cái tốt nhất trong năm mươi - sau khi khử phóng đại, nó có thể làm tròn về không. Cùng con số, phán quyết ngược nhau, chỉ do việc tìm kiếm vô hình quyết định.</p>
+</div>
+
+<h2>Vì sao hiệu quả thực chiến suy giảm</h2>
+
+<p>Ngay cả một lợi thế thật cũng nhạt đi khi tiền thật đặt lên nó. Ba lực dồn lại:</p>
+
+<ul>
+  <li><strong>Overfitting.</strong> Một phần Sharpe backtest là may mắn khớp với nhiễu (Bài 2); phần đó chưa bao giờ thật và không sống sót.</li>
+  <li><strong>Alpha decay.</strong> Lợi thế thật bào mòn khi thị trường thích nghi, thông tin lan ra, và điểm bất thường bị chênh lệch giá xoá bỏ.</li>
+  <li><strong>Crowding (chen chúc).</strong> Khi nhiều quỹ giao dịch cùng một tín hiệu, chúng đẩy giá ngược nhau, ép lợi thế và khuếch đại drawdown lúc căng thẳng - như trận động đất quant tháng 8/2007.</li>
+</ul>
+
+<h2>Phán đoán: kết hợp bằng chứng</h2>
+
+<p>Không con số đơn lẻ nào quyết định. Người chuyên nghiệp cân nhắc cả khoá học cùng nhau:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Chiều</th><th>Câu hỏi</th><th>Từ</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Deflated Sharpe</td><td>Nó có vượt mốc may rủi cho việc tìm kiếm đã làm không?</td><td>Chương 1, bài này</td></tr>
+    <tr><td>Drawdown</td><td>Bạn có sống sót qua đoạn tệ nhất mà không bị buộc thoát không?</td><td>Chương 2</td></tr>
+    <tr><td>Vòng quay &amp; chi phí</td><td>Lợi thế ròng có sống sót qua giao dịch thực tế không?</td><td>Bài 3</td></tr>
+    <tr><td>Năng lực hấp thụ</td><td>Nó còn chạy được ở quy mô bạn muốn vận hành không?</td><td>Bài 3</td></tr>
+    <tr><td>Câu chuyện kinh tế</td><td>Có lý do nó nên chạy, hay chỉ là một sự khớp đường cong?</td><td>Bài 1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Sự hoài nghi của người chuyên nghiệp - trọn một vòng</span>
+  <p>Ta mở khoá học ở Chương 1, Bài 1 với sự khiêm tốn về mô hình: "mọi mô hình đều sai, nhưng vài mô hình hữu ích," và một chênh lệch định giá nhỏ nhiều khả năng là khiếm khuyết trong giả định của bạn hơn là tiền cho không. Chính sự khiêm tốn đó là lời cuối ở đây. Quant trụ được không phải người có Sharpe backtest cao nhất - mà là người giả định lợi thế của mình nhỏ hơn và mong manh hơn vẻ ngoài, cân trọng số vị thế tương ứng (Chương 7), và cứ tiếp tục kiểm tra xem thế giới đã đổi thay chưa. Hoài nghi không phải bi quan; nó là kỷ luật giữ bạn ở trong cuộc chơi đủ lâu để một lợi thế thật có thời gian sinh lời.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Chọn chiến lược tốt nhất qua nhiều lần thử thổi phồng Sharpe của nó - vấn đề kiểm định bội của Chương 1, bài 6, áp vào phán đoán tổng kết.</li>
+    <li>Deflated Sharpe đối chuẩn Sharpe quan sát với mức mà chỉ may rủi tạo ra cho số lần thử đã làm; chỉ phần vượt là bằng chứng của kỹ năng.</li>
+    <li>Thiết lập một Sharpe đòi độ dài backtest tối thiểu tăng theo số lần thử đã tìm kiếm - tìm mạnh hơn nâng ngưỡng chứng minh.</li>
+    <li>Hiệu quả thực chiến suy giảm qua overfitting, alpha decay, và crowding, nên hãy kỳ vọng ít hơn mức backtest hứa hẹn.</li>
+    <li>Phán xét một chiến lược bằng cách kết hợp deflated Sharpe, drawdown (Chương 2), vòng quay và năng lực hấp thụ (Bài 3), và một câu chuyện kinh tế - gắn kết bởi sự khiêm tốn về mô hình của Chương 1.</li>
+  </ul>
+</div>

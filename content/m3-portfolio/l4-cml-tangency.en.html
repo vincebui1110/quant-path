@@ -1,0 +1,57 @@
+<p>So far every portfolio has been built from risky assets, and the best of them trace a curved frontier. Now we add one more ingredient - a <strong>risk-free asset</strong> like a Treasury bill - and something remarkable happens: the curved frontier gets replaced by a single straight line that dominates it everywhere. That line is the Capital Market Line, and it reorganizes the whole problem around one special portfolio.</p>
+
+<h2>Mixing the risk-free asset with a risky portfolio</h2>
+
+<p>Let the risk-free asset earn a certain return \(r_f\) with zero volatility. Combine a fraction \(y\) of your wealth in some risky portfolio \(P\) (with return \(\mu_P\), volatility \(\sigma_P\)) and \(1-y\) in the risk-free asset. Because the risk-free leg has no variance and no covariance with anything, the algebra collapses beautifully:</p>
+
+\[ \mathbb{E}[R_c] = r_f + y(\mu_P - r_f), \qquad \sigma_c = y\,\sigma_P. \]
+
+<p>Both expected return and volatility are now <em>linear</em> in \(y\). Eliminate \(y = \sigma_c/\sigma_P\) and substitute:</p>
+
+\[ \mathbb{E}[R_c] = r_f + \underbrace{\frac{\mu_P - r_f}{\sigma_P}}_{\text{Sharpe ratio of }P}\ \sigma_c. \]
+
+<p>This is a straight line starting at \(r_f\) on the return axis, with slope equal to the <strong>Sharpe ratio</strong> of the risky portfolio \(P\). Every risky portfolio you might pick gives its own line out of \(r_f\), and the steeper the line, the better - more expected return per unit of risk.</p>
+
+<h2>The tangency portfolio</h2>
+
+<p>Which risky portfolio should you combine with the risk-free asset? The one whose line is steepest - which means the one with the <strong>highest Sharpe ratio</strong>. Geometrically, pivot a line at \(r_f\) and rotate it upward until it just touches the efficient frontier. That single point of contact is the <strong>tangency portfolio</strong> \(T\).</p>
+
+<div class="callout key">
+  <span class="callout-label">Why tangency wins</span>
+  <p>Any line from \(r_f\) through a frontier portfolio that is <em>not</em> the tangency point either cuts through the feasible region (so a steeper line exists) or lies below it. The tangent line is the steepest line from \(r_f\) that still touches the achievable set - so the tangency portfolio has the maximum attainable Sharpe ratio. No risky portfolio does better per unit of risk.</p>
+</div>
+
+<h2>The Capital Market Line</h2>
+
+<p>Using the tangency portfolio in the line above gives the <strong>Capital Market Line</strong> (CML):</p>
+
+\[ \mathbb{E}[R_c] = r_f + \frac{\mu_T - r_f}{\sigma_T}\,\sigma_c = r_f + \text{Sharpe}_T\cdot\sigma_c. \]
+
+<p>The CML is the new efficient frontier once a risk-free asset exists. It lies entirely above the old curved frontier (touching it only at \(T\)), so every investor can do strictly better by holding a mix of the risk-free asset and \(T\) than by holding any purely-risky portfolio - except the one point where they coincide.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - lending and borrowing on the CML</span>
+  <p>Suppose \(r_f = 3\%\), and the tangency portfolio has \(\mu_T = 11\%\) with \(\sigma_T = 16\%\), so \(\text{Sharpe}_T = (0.11-0.03)/0.16 = 0.5\). A cautious investor puts \(y=0.5\) in \(T\) and half in T-bills: \(\mathbb{E}[R]=0.03+0.5(0.08)=7\%\), \(\sigma = 0.5\times16\% = 8\%\). An aggressive investor <em>borrows</em> at \(r_f\) to invest \(y=1.5\): \(\mathbb{E}[R]=0.03+1.5(0.08)=15\%\), \(\sigma=1.5\times16\%=24\%\). Both sit on the same CML - same Sharpe ratio of 0.5 - just at different points. Leverage moves you up the line; it does not improve the trade-off.</p>
+</div>
+
+<h2>Two-fund separation</h2>
+
+<p>Notice what just happened: the choice of <em>which</em> risky assets to hold (the tangency portfolio) is completely separate from the choice of <em>how much</em> risk to take (the split \(y\) between \(T\) and \(r_f\)). This is the <strong>two-fund separation theorem</strong>: every investor, regardless of risk appetite, holds only two funds - the risk-free asset and the single tangency portfolio - and differs only in the proportion between them.</p>
+
+<div class="callout note">
+  <span class="callout-label">Why this is profound</span>
+  <p>Your personal risk tolerance decides <em>where on the line</em> you sit, not <em>what risky portfolio</em> you own. A retiree and a hedge fund hold the same mix of risky assets; the retiree just holds more cash and the fund borrows to lever up. In the next lesson we ask: if <em>everyone</em> holds the same tangency portfolio, what must that portfolio be? The answer - the whole market - is the seed of the CAPM.</p>
+</div>
+
+<p>The Practice Lab draws all of this: the efficient frontier, the risk-free point on the vertical axis, and the CML pivoting up to its tangency. Drag the risk-free rate and watch the tangency portfolio slide along the frontier and the maximum Sharpe ratio change - the geometry of this lesson, live.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Combining a risk-free asset with a risky portfolio gives a straight line: \(\mathbb{E}[R_c] = r_f + \text{Sharpe}_P\cdot\sigma_c\), because both return and risk are linear in the risk-free weight.</li>
+    <li>The best such line is the steepest, touching the efficient frontier at the <strong>tangency portfolio</strong> - the maximum-Sharpe risky portfolio.</li>
+    <li>The <strong>Capital Market Line</strong> \(\mathbb{E}[R]=r_f+\text{Sharpe}_T\,\sigma\) is the new efficient frontier, dominating the old curved one everywhere except at \(T\).</li>
+    <li>Lending (holding cash) or borrowing (leverage) moves you along the CML at the same Sharpe ratio - leverage does not improve the trade-off.</li>
+    <li><strong>Two-fund separation</strong>: everyone holds just the risk-free asset and the tangency portfolio; risk appetite only sets the split between them.</li>
+  </ul>
+</div>

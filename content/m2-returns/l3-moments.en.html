@@ -1,0 +1,56 @@
+<p>Mean and variance are the first two moments of a distribution, and Module 1 built them carefully. But the stylized facts just showed that returns are skewed and fat-tailed - properties the first two moments cannot see. To describe the <em>shape</em> of a return distribution, and especially the part investors fear, we need the third and fourth moments and a family of downside-focused measures. This lesson builds skewness, kurtosis, and semivariance, and argues that symmetric variance is an incomplete risk measure.</p>
+
+<h2>Skewness: the third moment</h2>
+
+<p>Skewness measures asymmetry - whether the distribution leans left or right. It is the standardized third central moment:</p>
+
+\[ \text{Skew} = \mathbb{E}\!\left[\left(\frac{X-\mu}{\sigma}\right)^3\right] = \frac{\mathbb{E}[(X-\mu)^3]}{\sigma^3}. \]
+
+<p>The cube preserves sign, so deviations to the right (positive) and left (negative) do not cancel the way they do in variance. A <strong>positive skew</strong> has a long right tail: many small losses, occasional large gains (think lottery tickets or long-option payoffs). A <strong>negative skew</strong> has a long left tail: many small gains, occasional large losses - the profile of most equities and of short-volatility strategies. Zero skew means symmetry, as in the normal.</p>
+
+<div class="callout key">
+  <span class="callout-label">Why investors hate negative skew</span>
+  <p>Two strategies can have identical mean and volatility yet opposite skew. The negatively skewed one delivers steady, comfortable gains and then, rarely, a catastrophic loss that wipes out years of profit. Because that tail loss can force liquidation, breach a risk limit, or simply end a career, rational investors demand extra compensation for bearing negative skew - and are willing to pay up for positive skew. Variance is blind to this entirely.</p>
+</div>
+
+<h2>Kurtosis: the fourth moment</h2>
+
+<p>Kurtosis measures tail heaviness - how much probability sits far from the mean. It is the standardized fourth central moment:</p>
+
+\[ \text{Kurt} = \mathbb{E}\!\left[\left(\frac{X-\mu}{\sigma}\right)^4\right] = \frac{\mathbb{E}[(X-\mu)^4]}{\sigma^4}. \]
+
+<p>The fourth power weights large deviations enormously, so kurtosis is dominated by the tails. A normal distribution has kurtosis exactly \(3\); by convention we report <strong>excess kurtosis</strong> \(= \text{Kurt} - 3\), so the normal sits at zero. Positive excess kurtosis (leptokurtosis) means fatter tails and a sharper central peak than the normal - the universal signature of daily returns from the last lesson. Excess kurtosis says nothing about direction; it is a statement purely about the frequency of extreme moves, up or down.</p>
+
+<div class="callout note">
+  <span class="callout-label">Estimation is fragile</span>
+  <p>Higher moments are estimated from higher powers of the data, so a single outlier can dominate the estimate - the fourth power of a big return is huge. Sample skewness and kurtosis are therefore noisy and unstable in small samples, and notoriously sensitive to the worst few observations. Treat point estimates as indicative, not precise, and be wary of comparing them across short windows.</p>
+</div>
+
+<h2>Downside risk: semivariance and downside deviation</h2>
+
+<p>Variance has a philosophical flaw as a risk measure: it penalizes upside and downside equally. A return of \(+10\%\) contributes exactly as much to variance as a return of \(-10\%\), yet no investor loses sleep over unexpected gains. <strong>Semivariance</strong> fixes this by averaging only the squared shortfalls below a target \(\tau\) (often the mean, or zero, or a minimum acceptable return):</p>
+
+\[ \text{Semivar} = \mathbb{E}\!\big[\min(X-\tau,\,0)^2\big] = \mathbb{E}\!\big[(\tau - X)^2 \cdot \mathbf{1}\{X<\tau\}\big]. \]
+
+<p>Its square root is the <strong>downside deviation</strong>, which plays the role of "volatility, but only counting the bad half." For a perfectly symmetric distribution, semivariance is about half the variance; for a negatively skewed distribution, downside deviation is meaningfully larger than that, correctly flagging the fatter left tail. This same downside deviation becomes the denominator of the Sortino ratio in the next lesson.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - signing the moments</span>
+  <p>Consider five monthly returns for a short-volatility strategy: \(+2\%, +2\%, +2\%, +2\%, -12\%\). The mean is \((2+2+2+2-12)/5 = -0.8\%\). The deviations from the mean are \(+2.8, +2.8, +2.8, +2.8, -11.2\) (in %). Cube them: the four small positive deviations give roughly \(+22\) each in cubed-percent, totaling about \(+88\); the single large negative deviation gives \((-11.2)^3 \approx -1405\). The sum is strongly negative, so the <strong>skewness is negative</strong> - the one big loss dominates the third moment. The fourth powers make \((-11.2)^4\approx 15{,}730\) dwarf the four \((2.8)^4\approx 61\) terms, so <strong>kurtosis is high</strong>: the distribution is fat-tailed on the downside. This tiny sample already shows the classic "picking up pennies in front of a steamroller" fingerprint - modest steady gains, one severe loss, negative skew and high kurtosis - that variance alone would completely miss.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Variance is necessary but not sufficient</span>
+  <p>Variance remains the workhorse because it is tractable and additive across a portfolio (Module 3). But as a <em>risk</em> measure it is symmetric and tail-blind. Any honest risk report pairs volatility with skewness, kurtosis, and a downside measure - and, in Module 7, with value-at-risk and expected shortfall, which target the tail directly.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Skewness is the standardized third moment; negative skew (long left tail) means rare large losses among frequent small gains, and investors demand compensation for it.</li>
+    <li>Kurtosis is the standardized fourth moment; excess kurtosis (Kurt minus 3) above zero means fat tails - more extreme moves than the normal predicts.</li>
+    <li>Higher moments are dominated by extreme observations, so their sample estimates are noisy and fragile.</li>
+    <li>Semivariance and downside deviation penalize only returns below a target, matching the intuition that upside volatility is not risk.</li>
+    <li>Symmetric variance is an incomplete risk measure; shape (skew, kurtosis) and downside measures complete the picture.</li>
+  </ul>
+</div>

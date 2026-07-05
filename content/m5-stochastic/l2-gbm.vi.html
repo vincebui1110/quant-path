@@ -1,0 +1,65 @@
+<p>Chuyển động Brown là nhiễu thuần tuý canh giữa ở 0 - nhưng giá cổ phiếu thì dương, có xu hướng, và các cú sốc co giãn theo mức giá. <strong>Chuyển động Brown hình học (GBM)</strong> là mô hình lấy nhiễu Brown thô và biến nó thành một quá trình giá thực tế. Đây là giả định đứng sau công thức Black-Scholes (Chương 6) và là quá trình được mô phỏng trong bộ mô phỏng GBM ở Practice Lab. Bài này dựng nó, giải nó, và đối mặt với số hạng làm ai cũng vấp: hiệu chỉnh Ito \(-\tfrac{1}{2}\sigma^2\).</p>
+
+<h2>Phương trình vi phân ngẫu nhiên</h2>
+
+<p>GBM được định nghĩa bởi SDE</p>
+
+\[ dS = \mu S\, dt + \sigma S\, dW, \]
+
+<p>trong đó \(S = S_t\) là giá, \(\mu\) là <strong>drift</strong> (tốc độ tăng trưởng kỳ vọng), \(\sigma\) là <strong>biến động</strong>, và \(dW\) là số gia Brown. Đọc là: trong khoảnh khắc kế tiếp, giá thay đổi một phần tất định \(\mu S\,dt\) cộng một phần ngẫu nhiên \(\sigma S\,dW\).</p>
+
+<h2>Vì sao nhân với \(S\)?</h2>
+
+<p>Lựa chọn mô hình then chốt là cả hai số hạng đều tỉ lệ với \(S\). Chia hết cho giá:</p>
+
+\[ \frac{dS}{S} = \mu\, dt + \sigma\, dW. \]
+
+<p>Vế trái là <em>lợi suất tức thời</em>, và phương trình nói rằng lợi suất - không phải mức giá - mới có drift hằng số \(\mu\) và biến động hằng số \(\sigma\). Điều này khớp thực tế: một biến động \$1 có ý nghĩa lớn với cổ phiếu \$5 và chẳng là gì với cổ phiếu \$5000, nhưng một biến động 2% có ý nghĩa như nhau với cả hai. Vì một cú sốc tỉ lệ không bao giờ đẩy \(S\) xuyên qua 0, GBM cũng bảo đảm giá luôn dương - nối lại với giá log-chuẩn ở Chương 1, Bài 4.</p>
+
+<div class="callout note">
+  <span class="callout-label">Mức giá và lợi suất</span>
+  <p>Nếu ta viết \(dS = \mu\,dt + \sigma\,dW\) (không có hệ số \(S\)), các cú sốc sẽ là số tiền tuyệt đối độc lập với giá, và \(S\) có thể âm - đó là chuyển động Brown số học, hữu ích cho chênh lệch và lãi suất nhưng sai với giá cổ phiếu. Chính \(S\) đứng trước làm nó thành mô hình <em>lợi suất</em>.</p>
+</div>
+
+<h2>Giải phương trình SDE</h2>
+
+<p>Ta không thể tích phân \(dS = \mu S\,dt + \sigma S\,dW\) bằng giải tích thông thường, vì \(S\) chứa một số hạng Brown. Mẹo là làm việc với \(\ln S\), mà động lực của nó ta sẽ suy ra đàng hoàng bằng bổ đề Ito ở Bài 3. Kết quả của suy dẫn đó là</p>
+
+\[ d(\ln S) = \left(\mu - \tfrac{1}{2}\sigma^2\right)dt + \sigma\, dW. \]
+
+<p>Bây giờ vế phải có hệ số hằng số, nên nó tích phân trực tiếp từ \(0\) tới \(t\): \(\ln S_t - \ln S_0 = (\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t\). Lấy hàm mũ cho nghiệm dạng đóng của GBM:</p>
+
+\[ S_t = S_0 \exp\!\left(\left(\mu - \tfrac{1}{2}\sigma^2\right)t + \sigma W_t\right). \]
+
+<p>Vì \(W_t \sim \mathcal{N}(0, t)\), số mũ là chuẩn, nên \(S_t\) là <strong>log-chuẩn</strong> - đúng phân phối đã hứa cho giá ở Chương 1. Mô hình nhất quán nội tại: giả định các cú sốc Gauss tỉ lệ và bạn nhận được giá log-chuẩn.</p>
+
+<h2>Hiệu chỉnh Ito: vì sao trung vị tụt sau trung bình</h2>
+
+<p>Số hạng \(-\tfrac{1}{2}\sigma^2\) trong số mũ là <strong>hiệu chỉnh Ito</strong>, và nó không phải lỗi. Nó nói rằng tốc độ tăng trưởng điển hình (trung vị) của log giá là \(\mu - \tfrac{1}{2}\sigma^2\), <em>nhỏ hơn</em> drift \(\mu\). Khoảng cách đó là <strong>lực cản biến động (volatility drag)</strong>: giá càng nảy loạn thì tăng trưởng lãi kép, hình học của nó càng hụt so với drift số học. Thế nhưng - và đây là chỗ tinh tế - giá <em>kỳ vọng</em> vẫn tăng đúng theo \(\mu\).</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - E[S_t] = S_0 e^{μt}</span>
+  <p>Số mũ \(Y = (\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t\) là chuẩn với trung bình \(m = (\mu - \tfrac{1}{2}\sigma^2)t\) và phương sai \(s^2 = \sigma^2 t\). Với mọi biến chuẩn \(Y\), công thức kỳ vọng log-chuẩn cho \(\mathbb{E}[e^{Y}] = e^{\,m + s^2/2}\). Thế vào,</p>
+  \[ \mathbb{E}[S_t] = S_0\, e^{\,m + s^2/2} = S_0\, \exp\!\left(\left(\mu - \tfrac{1}{2}\sigma^2\right)t + \tfrac{1}{2}\sigma^2 t\right) = S_0\, e^{\mu t}. \]
+  <p>Số hạng \(+\tfrac{1}{2}\sigma^2 t\) từ phương sai của log-chuẩn triệt tiêu đúng bằng \(-\tfrac{1}{2}\sigma^2 t\) từ hiệu chỉnh Ito. Vậy giá <strong>trung bình</strong> tăng theo \(\mu\), còn giá <strong>trung vị</strong>, \(S_0 e^{(\mu - \sigma^2/2)t}\), tăng chậm hơn. Trung bình bị kéo lên bởi những kết cục rất lớn hiếm hoi ở đuôi phải của log-chuẩn, dù đường đi điển hình tăng với tốc độ thấp hơn.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Trung bình và trung vị, trong một dòng</span>
+  <p>\(\mathbb{E}[S_t] = S_0 e^{\mu t}\) (trung bình) nhưng \(\operatorname{median}(S_t) = S_0 e^{(\mu - \sigma^2/2)t}\). Biến động càng cao khoảng cách càng rộng. Đây là lý do một quỹ có thể có lợi suất trung bình dương nhưng nhà đầu tư điển hình vẫn thua kém nó - lực cản biến động là khác biệt giữa tăng trưởng số học và hình học.</p>
+</div>
+
+<h2>Thử trong Practice Lab</h2>
+
+<p><strong>Bộ mô phỏng GBM ở Practice Lab</strong> cho bạn đặt \(S_0\), \(\mu\), \(\sigma\), và \(T\) rồi xem các đường mô phỏng. Tăng \(\sigma\) lên và bạn sẽ thấy đám mây đường đi xoè ra, đường trung vị rơi rõ rệt xuống dưới đường trung bình - hiệu chỉnh Ito hiện hình. Đặt \(\sigma = 0\) và mọi đường đi sụp về đường cong trơn \(S_0 e^{\mu t}\), nơi trung bình và trung vị trùng nhau.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>GBM: \(dS = \mu S\,dt + \sigma S\,dW\); chia cho \(S\) cho thấy lợi suất (không phải mức giá) mang drift và biến động hằng số.</li>
+    <li>Hệ số \(S\) làm các cú sốc tỉ lệ với giá và giữ \(S > 0\), cho giá log-chuẩn (Chương 1).</li>
+    <li>Nghiệm: \(S_t = S_0 \exp((\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t)\); số hạng \(-\tfrac{1}{2}\sigma^2\) là hiệu chỉnh Ito.</li>
+    <li>\(\mathbb{E}[S_t] = S_0 e^{\mu t}\) (trung bình) nhưng trung vị là \(S_0 e^{(\mu-\sigma^2/2)t}\) - lực cản biến động tách chúng ra.</li>
+    <li>Bộ mô phỏng GBM ở Practice Lab làm khoảng cách trung bình-trung vị hiện rõ khi bạn tăng \(\sigma\).</li>
+  </ul>
+</div>

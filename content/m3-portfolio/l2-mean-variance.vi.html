@@ -1,0 +1,68 @@
+<p>Bài 1 cho thấy kết hợp tài sản triệt tiêu rủi ro riêng lẻ. Giờ ta làm rõ sự đánh đổi bằng danh mục đơn giản nhất có thể: <strong>hai tài sản</strong>. Mọi thứ về biên hiệu quả, danh mục tiếp tuyến, và CAPM đều đã hiện ra ở đây, dưới dạng bạn có thể vẽ bằng tay và điều chỉnh từng thanh trượt trong Phòng thực hành.</p>
+
+<h2>Danh mục hai tài sản</h2>
+
+<p>Bỏ một tỷ lệ \(w\) tài sản của bạn vào tài sản 1 và phần còn lại \(1-w\) vào tài sản 2. Vì lợi suất đơn cộng được theo tài sản (Chương 1), <strong>lợi suất kỳ vọng</strong> của danh mục chỉ là bình quân gia quyền:</p>
+
+\[ \mathbb{E}[R_p] = w\,\mu_1 + (1-w)\,\mu_2. \]
+
+<p>Đây là một đường thẳng theo \(w\): không tương quan nào xuất hiện, không độ cong. Phần thú vị là <strong>phương sai</strong>, thứ có cảm nhận tương quan \(\rho\) giữa hai tài sản:</p>
+
+\[ \sigma_p^2 = w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2\,w(1-w)\,\rho\,\sigma_1\sigma_2. \]
+
+<p>Lợi suất tuyến tính nhưng rủi ro thì không, và sự lệch pha đó là toàn bộ nguồn gốc của lợi ích đa dạng hoá. Số hạng chéo \(2w(1-w)\rho\sigma_1\sigma_2\) là nơi duy nhất \(\rho\) xuất hiện, và dấu của nó quyết định bao nhiêu rủi ro triệt tiêu.</p>
+
+<h2>Đường rủi ro - lợi suất, và cách tương quan uốn nó</h2>
+
+<p>Khi \(w\) chạy từ 0 tới 1, cặp \((\sigma_p,\ \mathbb{E}[R_p])\) vạch một đường cong trong không gian rủi ro - lợi suất. Hình dạng của nó phụ thuộc hoàn toàn vào \(\rho\):</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Tương quan \(\rho\)</th><th>Hình dạng đường cong</th><th>Lợi ích đa dạng hoá</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="num">\(+1\)</td><td>Đường thẳng nối hai tài sản</td><td>Không - rủi ro chỉ là bình quân gia quyền</td></tr>
+    <tr><td class="num">\(0\)</td><td>Đường cong uốn sang trái</td><td>Vừa phải - rủi ro xuống dưới mức trung bình</td></tr>
+    <tr><td class="num">\(-1\)</td><td>Hai đoạn thẳng gặp trục</td><td>Tối đa - rủi ro có thể đưa về đúng bằng 0</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Tương quan càng thấp, đường cong càng <strong>uốn sang trái</strong> - về phía ít rủi ro hơn với cùng lợi suất kỳ vọng. Cái uốn này là đa dạng hoá được trực quan hoá. Ở \(\rho = +1\) không có gì để triệt tiêu và "đường cong" là một đường thẳng. Ở \(\rho = -1\) hai tài sản phòng hộ hoàn hảo, và một trọng số nào đó đưa \(\sigma_p\) hẳn về 0.</p>
+
+<div class="callout note">
+  <span class="callout-label">Lợi suất tuyến tính, rủi ro thì không</span>
+  <p>Dù \(\rho\) bằng bao nhiêu, lợi suất kỳ vọng dịch chuyển theo đường thẳng khi bạn đổi trọng số. Chỉ rủi ro là cong. Nên lợi ích đa dạng hoá luôn là "cùng lợi suất, ít rủi ro hơn" - không bao giờ là lợi suất miễn phí. Chính sự bất đối xứng đó khiến biên là một đường cong, không phải đường thẳng, và khiến nó có một điểm cực trái.</p>
+</div>
+
+<h2>Danh mục phương sai nhỏ nhất</h2>
+
+<p>Điểm cực trái của đường cong - hỗn hợp có rủi ro nhỏ nhất có thể - là <strong>danh mục phương sai nhỏ nhất</strong>. Để tìm nó, lấy đạo hàm \(\sigma_p^2\) theo \(w\), cho đạo hàm bằng 0, và giải. Dạng đóng cho trọng số tài sản 1 là</p>
+
+\[ w^\star = \frac{\sigma_2^2 - \rho\,\sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2 - 2\rho\,\sigma_1\sigma_2}. \]
+
+<p>Để ý cấu trúc: tử số là phương sai tài sản 2 trừ hiệp phương sai, mẫu số đúng bằng phương sai của <em>hiệu</em> hai lợi suất. Danh mục nghiêng về tài sản nào hạ rủi ro tổng nhanh nhất - thường là cái biến động thấp hơn.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - một cổ phiếu và một trái phiếu</span>
+  <p>Cho tài sản 1 là cổ phiếu với \(\sigma_1 = 20\%\) và tài sản 2 là trái phiếu với \(\sigma_2 = 8\%\), tương quan \(\rho = -0.2\). Khi đó \(\sigma_1\sigma_2 = 0.20\times0.08 = 0.016\), và \(\rho\sigma_1\sigma_2 = -0.0032\). Tử số: \(0.08^2 - (-0.0032) = 0.0064 + 0.0032 = 0.0096\). Mẫu số: \(0.04 + 0.0064 - 2(-0.0032) = 0.0464 + 0.0064 = 0.0528\). Vậy \(w^\star = 0.0096/0.0528 \approx 0.182\) - khoảng 18% cổ phiếu, 82% trái phiếu cho hỗn hợp rủi ro thấp nhất. Lưu ý nó <em>không</em> phải 100% trái phiếu: một chút cổ phiếu, tương quan âm, thực sự giảm tổng rủi ro xuống dưới cả 8% của riêng trái phiếu.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Kiểm tra công thức bằng trực giác</span>
+  <p>Nếu \(\sigma_1 = \sigma_2\), công thức thu về \(w^\star = \tfrac12\) với mọi \(\rho\) - tài sản rủi ro bằng nhau chia tốt nhất 50/50 do đối xứng. Trọng số chỉ nghiêng khỏi một nửa khi biến động khác nhau. Luôn thử một dạng đóng với trường hợp bạn có thể lập luận trực tiếp.</p>
+</div>
+
+<p>Danh mục phương sai nhỏ nhất là một điểm đặc biệt; toàn bộ cạnh trái - trên của đường cong là <strong>biên hiệu quả</strong> hai tài sản, thứ ta tổng quát hoá lên \(n\) tài sản ở bài sau. Mở bộ mô phỏng danh mục trong Phòng thực hành, kéo thanh tương quan từ \(+1\) về \(-1\), và xem biên uốn sang trái cùng điểm phương sai nhỏ nhất trượt đi - chính là đại số ở trên, được làm động.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Lợi suất kỳ vọng hai tài sản \(\mathbb{E}[R_p] = w\mu_1 + (1-w)\mu_2\) tuyến tính theo \(w\); tương quan không xuất hiện trong nó.</li>
+    <li>Phương sai \(\sigma_p^2 = w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\rho\sigma_1\sigma_2\) mang số hạng \(\rho\) duy nhất - nguồn của đa dạng hoá.</li>
+    <li>\(\rho\) thấp hơn uốn đường rủi ro - lợi suất sang trái thêm: ít rủi ro hơn với cùng lợi suất. Đường thẳng ở \(\rho=+1\), rủi ro bằng 0 khả thi ở \(\rho=-1\).</li>
+    <li>Trọng số phương sai nhỏ nhất là \(w^\star = \dfrac{\sigma_2^2 - \rho\sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2}\); bằng \(\tfrac12\) khi biến động bằng nhau.</li>
+    <li>Một tài sản tương quan âm có thể hạ tổng rủi ro xuống dưới cả biến động của riêng tài sản an toàn hơn.</li>
+  </ul>
+</div>

@@ -1,0 +1,55 @@
+<p>Black-Scholes lấy năm đầu vào và trả về một mức giá. Bốn trong số đó - \(S\), \(K\), \(T\), \(r\) - quan sát được. Cái thứ năm, biến động \(\sigma\), thì không: nó là biến động tương lai trong suốt đời quyền chọn, thứ không ai biết. Nên nhà giao dịch lật ngược công thức. Cho trước giá thị trường đang thực sự tính, họ giải ra \(\sigma\) tái tạo giá đó. Con số ấy là <strong>biến động ngụ ý (implied volatility)</strong>, và nghiên cứu cách nó biến thiên qua các strike phơi bày chính xác chỗ Black-Scholes sai - và điều thị trường thực sự tin về rủi ro.</p>
+
+<h2>Biến động ngụ ý: đảo ngược công thức</h2>
+
+<p>Giá Black-Scholes là hàm tăng ngặt theo \(\sigma\) (vega luôn dương, Bài 5). Tính đơn điệu đó nghĩa là ánh xạ từ biến động sang giá có thể đảo ngược một cách duy nhất. <strong>Biến động ngụ ý</strong> \(\sigma_{\text{imp}}\) được định nghĩa ngầm bởi</p>
+
+\[ C_{\text{Black-Scholes}}(S, K, T, r, \sigma_{\text{imp}}) = C_{\text{thị trường}}. \]
+
+<p>Không có dạng đóng cho \(\sigma_{\text{imp}}\), nhưng vì giá đơn điệu theo \(\sigma\), một phép tìm kiếm số đơn giản (chia đôi hoặc phương pháp Newton dùng vega) hội tụ trong vài vòng lặp. Vì thế biến động ngụ ý không phải một thống kê lịch sử tính từ lợi suất quá khứ - nó là một đại lượng <strong>hướng-tới-tương-lai</strong> đọc thẳng ra từ giá quyền chọn hôm nay: dự báo biến động tập thể của thị trường.</p>
+
+<div class="callout key">
+  <span class="callout-label">Thị trường nói bằng ngôn ngữ biến động</span>
+  <p>Giá quyền chọn và biến động ngụ ý là hai cách niêm yết cùng một thứ. Nhà giao dịch niêm yết <em>bằng biến động</em>, không bằng đô la, chính vì biến động ngụ ý lược bỏ sự phụ thuộc máy móc vào \(S\), \(K\), \(T\) và để lại con số thú vị duy nhất: thị trường đang định giá bao nhiêu chuyển động. Một call "đắt" hay "rẻ" chỉ tương đối so với biến động ngụ ý của nó.</p>
+</div>
+
+<h2>Nụ cười và độ nghiêng biến động</h2>
+
+<p>Nếu Black-Scholes hoàn toàn đúng, mọi quyền chọn trên cùng tài sản cơ sở và ngày đáo hạn sẽ ngụ ý <em>cùng</em> một \(\sigma\) - biến động là tính chất của cổ phiếu, không phải của strike. Nhưng không. Vẽ biến động ngụ ý theo strike và bạn được một đường cong, không phải một đường phẳng:</p>
+
+<ul>
+  <li><strong>Nụ cười (smile)</strong>: biến động ngụ ý cao hơn ở các strike sâu trong và ngoài giá so với ngang giá - hình chữ U. Thường gặp ở quyền chọn tiền tệ.</li>
+  <li><strong>Độ nghiêng (skew, hay smirk)</strong>: với các chỉ số cổ phiếu đường cong dốc xuống - biến động ngụ ý của strike thấp (put ngoài giá) cao hơn rõ rệt so với strike cao (call ngoài giá).</li>
+</ul>
+
+<p>Nụ cười là dấu vân tay của thất bại trung tâm ở Black-Scholes. Giả định \(\sigma\)-hằng, log-chuẩn của nó cho đuôi mỏng; thị trường thực có <strong>đuôi dày</strong> và các cú nhảy (Chương 1-2). Để khớp giá thị trường phong phú hơn của các quyền chọn xa giá, bạn phải nạp một \(\sigma\) cao hơn vào công thức ở đó - nên biến động ngụ ý uốn khỏi đường phẳng.</p>
+
+<h2>Vì sao độ nghiêng chỉ số cổ phiếu tồn tại</h2>
+
+<p>Độ nghiêng cổ phiếu dốc xuống có câu chuyện kinh tế: <strong>nỗi sợ sụp đổ</strong>. Chỉ số cổ phiếu rơi dữ dội thường xuyên hơn nhiều so với tăng dữ dội - đuôi trái dày hơn đuôi phải (độ nghiêng âm, Chương 1). Nhà đầu tư nắm cổ phiếu trả giá cao cho put ngoài giá làm bảo hiểm sụp đổ, đẩy giá của chúng - và do đó biến động ngụ ý của chúng - cao hơn mức mà một log-chuẩn đối xứng biện minh được. Độ nghiêng chỉ số rõ rệt đặc biệt có từ cú sụp năm 1987, sau đó thị trường định giá lại vĩnh viễn sự bảo vệ khi giảm. Độ nghiêng là lời thú nhận trung thực của thị trường rằng lợi suất không phải chuẩn.</p>
+
+<div class="callout note">
+  <span class="callout-label">Mặt phẳng biến động</span>
+  <p>Mở rộng nụ cười qua cả các ngày đáo hạn lẫn các strike và bạn được <strong>mặt phẳng biến động (volatility surface)</strong>: biến động ngụ ý như một hàm của cả strike và kỳ hạn, \(\sigma_{\text{imp}}(K, T)\). Các bàn niêm yết, quản trị rủi ro, và phòng hộ từ toàn bộ mặt phẳng này, không phải một con số đơn. Hình dạng và chuyển động của nó tự chúng được giao dịch - và mô hình hoá chúng (biến động cục bộ, biến động ngẫu nhiên) là nơi định giá phái sinh vượt ra ngoài Black-Scholes thuần.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Ví dụ - đọc biến động ngụ ý</span>
+  <p>Nhớ lại call ở Bài 4: \(S=100\), \(K=100\), \(T=1\), \(r=5\%\). Với \(\sigma = 20\%\) giá mô hình là \(\$10.45\). Giả sử call này lại giao dịch trên thị trường ở \(\$12.10\). Vì giá tăng theo \(\sigma\), một giá thị trường trên mức giá-20% nghĩa là thị trường đang ngụ ý một biến động <em>cao hơn</em>. Giải \(C_{\text{BS}}(100,100,1,0.05,\sigma_{\text{imp}}) = 12.10\) bằng số cho khoảng \(\sigma_{\text{imp}} \approx 24\%\). Giờ nhìn put ngoài giá ở \(K = 80\): nếu biến động ngụ ý của <em>nó</em> ra chừng \(30\%\) - cao hơn 24% ngang giá - bạn đang thấy độ nghiêng cổ phiếu trực tiếp. Thị trường tính thêm cho bảo vệ sụp đổ. Bạn có thể tái hiện điều này bằng cách nhập một giá mục tiêu vào <strong>bộ định giá Black-Scholes ở Phòng thực hành (Practice Lab)</strong> và điều chỉnh \(\sigma\) tới khi mô hình khớp: \(\sigma\) bạn dừng lại chính là biến động ngụ ý.</p>
+</div>
+
+<div class="callout history">
+  <span class="callout-label">Chỉ số VIX</span>
+  <p>Thị trường thậm chí giao dịch một chỉ số của biến động ngụ ý. <strong>VIX</strong> chưng cất biến động ngụ ý của một dải quyền chọn S&P 500 thành một con số quy năm duy nhất - biến động 30 ngày kỳ vọng của thị trường. Vọt lên trong mọi khủng hoảng, nó có biệt danh "thước đo nỗi sợ": một chỉ báo trực tiếp, hướng-tới-tương-lai về việc thị trường đang định giá bao nhiêu rủi ro ngay lúc này.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li><strong>Biến động ngụ ý</strong> là \(\sigma\) làm giá Black-Scholes bằng giá thị trường - tìm bằng cách đảo ngược công thức (duy nhất vì vega \(> 0\)).</li>
+    <li>Nó <strong>hướng-tới-tương-lai</strong>: dự báo biến động của chính thị trường, không phải một thống kê lịch sử.</li>
+    <li>Biến động ngụ ý biến thiên theo strike - <strong>nụ cười/độ nghiêng</strong> - là bằng chứng trực tiếp rằng giả định \(\sigma\)-hằng, log-chuẩn của Black-Scholes sai.</li>
+    <li><strong>Độ nghiêng</strong> chỉ số cổ phiếu (biến động put cao) phản ánh nỗi sợ sụp đổ và đuôi trái dày (Chương 1-2): thị trường trả giá cao cho bảo vệ khi giảm.</li>
+    <li>Mở rộng qua các kỳ hạn nụ cười thành <strong>mặt phẳng biến động</strong>; <strong>VIX</strong> tóm tắt biến động ngụ ý chỉ số như một "thước đo nỗi sợ".</li>
+  </ul>
+</div>

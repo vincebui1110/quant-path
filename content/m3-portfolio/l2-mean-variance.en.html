@@ -1,0 +1,68 @@
+<p>Lesson 1 showed that combining assets cancels idiosyncratic risk. Now we make the trade-off exact with the simplest possible portfolio: <strong>two assets</strong>. Everything about the efficient frontier, the tangency portfolio, and the CAPM is already visible here, in a form you can draw by hand and manipulate slider-by-slider in the Practice Lab.</p>
+
+<h2>The two-asset portfolio</h2>
+
+<p>Put a fraction \(w\) of your wealth in asset 1 and the remaining \(1-w\) in asset 2. Because simple returns add across assets (Module 1), the portfolio's <strong>expected return</strong> is just the weighted average:</p>
+
+\[ \mathbb{E}[R_p] = w\,\mu_1 + (1-w)\,\mu_2. \]
+
+<p>This is a straight line in \(w\): no correlation appears, no curvature. The interesting part is the <strong>variance</strong>, which does feel the correlation \(\rho\) between the assets:</p>
+
+\[ \sigma_p^2 = w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2\,w(1-w)\,\rho\,\sigma_1\sigma_2. \]
+
+<p>Return is linear but risk is not, and that mismatch is the entire source of the diversification benefit. The cross term \(2w(1-w)\rho\sigma_1\sigma_2\) is the only place \(\rho\) enters, and its sign decides how much risk cancels.</p>
+
+<h2>The risk-return curve, and how correlation bows it</h2>
+
+<p>As \(w\) runs from 0 to 1, the pair \((\sigma_p,\ \mathbb{E}[R_p])\) traces a curve in risk-return space. Its shape depends entirely on \(\rho\):</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Correlation \(\rho\)</th><th>Shape of the curve</th><th>Diversification benefit</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="num">\(+1\)</td><td>A straight line between the two assets</td><td>None - risk is just the weighted average</td></tr>
+    <tr><td class="num">\(0\)</td><td>A curve bowing left</td><td>Moderate - risk falls below the average</td></tr>
+    <tr><td class="num">\(-1\)</td><td>Two straight segments meeting the axis</td><td>Maximal - risk can be driven to exactly zero</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The lower the correlation, the further the curve <strong>bows to the left</strong> - toward less risk for the same expected return. This bow is diversification made visual. At \(\rho = +1\) there is nothing to cancel and the "curve" is a straight line. At \(\rho = -1\) the two assets perfectly hedge, and some weight drives \(\sigma_p\) all the way to zero.</p>
+
+<div class="callout note">
+  <span class="callout-label">Return is linear, risk is not</span>
+  <p>Whatever \(\rho\) is, expected return moves in a straight line as you shift weight. Only risk curves. So the benefit of diversification is always "same return, less risk" - never free return. That asymmetry is why the frontier is a curve, not a line, and why it has a leftmost point.</p>
+</div>
+
+<h2>The minimum-variance portfolio</h2>
+
+<p>The leftmost point of the curve - the mix with the least possible risk - is the <strong>minimum-variance portfolio</strong>. To find it, differentiate \(\sigma_p^2\) with respect to \(w\), set the derivative to zero, and solve. The closed form for the weight on asset 1 is</p>
+
+\[ w^\star = \frac{\sigma_2^2 - \rho\,\sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2 - 2\rho\,\sigma_1\sigma_2}. \]
+
+<p>Notice the structure: the numerator is asset 2's variance minus the covariance, the denominator is exactly the variance of the <em>difference</em> of the two returns. The portfolio tilts toward whichever asset lowers combined risk fastest - usually the lower-volatility one.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - a stock and a bond</span>
+  <p>Let asset 1 be equities with \(\sigma_1 = 20\%\) and asset 2 be bonds with \(\sigma_2 = 8\%\), correlation \(\rho = -0.2\). Then \(\sigma_1\sigma_2 = 0.20\times0.08 = 0.016\), and \(\rho\sigma_1\sigma_2 = -0.0032\). Numerator: \(0.08^2 - (-0.0032) = 0.0064 + 0.0032 = 0.0096\). Denominator: \(0.04 + 0.0064 - 2(-0.0032) = 0.0464 + 0.0064 = 0.0528\). So \(w^\star = 0.0096/0.0528 \approx 0.182\) - about 18% in equities, 82% in bonds gives the lowest-risk blend. Note it is <em>not</em> 100% bonds: a little equity, negatively correlated, actually reduces total risk below the bond's own 8%.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Sanity check the formula</span>
+  <p>If \(\sigma_1 = \sigma_2\), the formula collapses to \(w^\star = \tfrac12\) for any \(\rho\) - equal-risk assets are best split 50/50 by symmetry. The weight only tilts away from half when the volatilities differ. Always test a closed form against a case you can reason about directly.</p>
+</div>
+
+<p>The minimum-variance portfolio is one special point; the whole left-and-upper edge of the curve is the two-asset <strong>efficient frontier</strong>, which we generalize to \(n\) assets in the next lesson. Open the Practice Lab's portfolio simulator, drag the correlation slider from \(+1\) toward \(-1\), and watch the frontier bow leftward and the minimum-variance point slide - the algebra above, animated.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Two-asset expected return \(\mathbb{E}[R_p] = w\mu_1 + (1-w)\mu_2\) is linear in \(w\); correlation does not enter it.</li>
+    <li>Variance \(\sigma_p^2 = w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\rho\sigma_1\sigma_2\) carries the only \(\rho\) term - the source of diversification.</li>
+    <li>Lower \(\rho\) bows the risk-return curve further left: less risk for the same return. Straight line at \(\rho=+1\), zero-risk possible at \(\rho=-1\).</li>
+    <li>The minimum-variance weight is \(w^\star = \dfrac{\sigma_2^2 - \rho\sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2}\); it equals \(\tfrac12\) when volatilities are equal.</li>
+    <li>A negatively correlated asset can lower total risk even below the safer asset's own volatility.</li>
+  </ul>
+</div>

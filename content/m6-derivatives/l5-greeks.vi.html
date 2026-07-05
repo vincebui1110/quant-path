@@ -1,0 +1,62 @@
+<p>Black-Scholes cho một <em>mức giá</em>, nhưng nhà giao dịch sống nhờ <em>độ nhạy</em>: giá trị quyền chọn dịch chuyển thế nào khi cổ phiếu dịch chuyển, khi biến động đổi, khi một ngày trôi qua? Các đạo hàm riêng này là các <strong>Greeks</strong>, và chúng là từ vựng làm việc của mọi bàn giao dịch quyền chọn. Chúng cũng làm phòng hộ động trở nên cụ thể - chính sự tái tạo liên tục đã biện minh cho công thức ngay từ đầu. Bài này đi qua năm Greeks chính và các đánh đổi nối chúng lại.</p>
+
+<h2>Năm Greeks chính</h2>
+
+<p>Mỗi Greek là một đạo hàm riêng của giá quyền chọn \(C\) theo một đầu vào, giữ các cái còn lại cố định. Các công thức dưới đây dành cho một call châu Âu theo Black-Scholes; \(N(\cdot)\) là hàm CDF chuẩn và \(N'(\cdot)\) là mật độ đường cong chuông của nó.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Greek</th><th>Định nghĩa</th><th>Đo độ nhạy với</th><th>Giá trị call</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Delta</strong> \(\Delta\)</td><td>\(\partial C/\partial S\)</td><td>Giá tài sản cơ sở</td><td>\(N(d_1)\)</td></tr>
+    <tr><td><strong>Gamma</strong> \(\Gamma\)</td><td>\(\partial^2 C/\partial S^2\)</td><td>Thay đổi của delta (độ cong)</td><td>\(\dfrac{N'(d_1)}{S\sigma\sqrt{T}}\)</td></tr>
+    <tr><td><strong>Vega</strong></td><td>\(\partial C/\partial \sigma\)</td><td>Biến động</td><td>\(S\,N'(d_1)\sqrt{T}\)</td></tr>
+    <tr><td><strong>Theta</strong> \(\Theta\)</td><td>\(\partial C/\partial t\)</td><td>Thời gian trôi qua (suy giảm)</td><td>\(< 0\) với call long</td></tr>
+    <tr><td><strong>Rho</strong> \(\rho\)</td><td>\(\partial C/\partial r\)</td><td>Lãi suất</td><td>\(KTe^{-rT}N(d_2)\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Delta: tỷ lệ phòng hộ</h2>
+
+<p><strong>Delta</strong> là độ nhạy bậc nhất với cổ phiếu, và với một call nó đúng bằng \(N(d_1)\) - chính số hạng đã xuất hiện trong công thức định giá. Nó chạy từ 0 (sâu ngoài giá, quyền chọn hầu như không phản ứng) tới 1 (sâu trong giá, quyền chọn dịch chuyển một-đối-một với cổ phiếu). Nó là <strong>tỷ lệ phòng hộ</strong>: để trung hoà một call bán khống, nắm \(N(d_1)\) cổ phiếu. Delta 0.6 nghĩa là call tăng khoảng \$0.60 khi cổ phiếu tăng \$1.</p>
+
+<h2>Gamma: vì sao phòng hộ không bao giờ xong</h2>
+
+<p>Điều bất tiện là bản thân delta thay đổi khi cổ phiếu dịch chuyển, và <strong>Gamma</strong> đo thay đổi đó, \(\partial \Delta/\partial S\). Một phòng hộ delta chỉ đúng tức thời; khi \(S\) trôi, delta trôi, và phòng hộ phải được <strong>tái cân bằng</strong>. Gamma cao nghĩa là delta dịch nhanh, buộc phải tái phòng hộ thường xuyên và tốn kém. Gamma lớn nhất khi ngang giá gần đáo hạn - đúng nơi payoff của quyền chọn cong gắt nhất.</p>
+
+<div class="callout key">
+  <span class="callout-label">Tái tạo động</span>
+  <p>Phòng hộ delta là bộ mặt thực hành của lập luận tái tạo ở Bài 3-4. Một nhà giao dịch short một quyền chọn và long \(N(d_1)\) cổ phiếu thì trung tính với biến động nhỏ - nhưng phải liên tục mua cổ phiếu khi giá tăng và bán khi giá giảm để giữ trung tính. Chi phí của việc tái phòng hộ bất tận đó chính bằng phí quyền chọn. Gamma là thứ làm tái tạo <em>động</em> chứ không phải một giao dịch một lần.</p>
+</div>
+
+<h2>Theta và đánh đổi theta-gamma</h2>
+
+<p><strong>Theta</strong> là suy giảm theo thời gian: quyền chọn mất bao nhiêu giá trị khi một ngày trôi qua, mọi thứ khác cố định. Một quyền chọn long có theta <em>âm</em> - nó rỉ máu giá trị về phía đáo hạn khi giá trị thời gian xói mòn (Bài 2). Nhưng một quyền chọn long cũng có gamma <em>dương</em>. Hai cái là hai mặt của một đồng xu:</p>
+
+<div class="callout note">
+  <span class="callout-label">Sự đánh đổi</span>
+  <p>Gamma dương có giá trị - tái cân bằng một vị thế cong sẽ mua thấp bán cao, gặt hái chuyển động thực. Theta là <strong>tiền thuê bạn trả</strong> cho độ lồi đó. Một vị thế long quyền chọn được phòng hộ delta kiếm tiền nếu <strong>biến động thực vượt biến động ngụ ý</strong> đã định giá trong phí (lợi nhuận gamma thắng lỗ theta), và lỗ nếu ngược lại. Toàn bộ cuộc chơi của một nhà giao dịch biến động là sự cân bằng gamma-đối-theta này.</p>
+</div>
+
+<h2>Vega và Rho</h2>
+
+<p><strong>Vega</strong> là độ nhạy với biến động, \(\partial C/\partial \sigma\). Nó luôn dương với một quyền chọn thường (biến động nhiều hơn nghĩa là cơ hội biến động thuận lợi lớn hơn) và lớn nhất khi ngang giá với kỳ hạn dài. Vì \(\sigma\) là đầu vào Black-Scholes duy nhất không quan sát được (Bài 4), vega là độ phơi nhiễm nối một quyền chọn với thế giới <strong>biến động ngụ ý</strong> của Bài 6 - một vị thế long-vega có lời khi biến động ngụ ý tăng. <strong>Rho</strong>, độ nhạy với lãi suất, thường là Greek ít quan trọng nhất với quyền chọn cổ phiếu ngắn hạn, nhưng có ý nghĩa với hợp đồng dài hạn và sản phẩm lãi suất.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - diễn giải một delta</span>
+  <p>Từ ví dụ Bài 4 (\(S=100\), \(K=100\), \(T=1\), \(r=5\%\), \(\sigma=20\%\)), delta của call là \(N(d_1) = N(0.35) \approx 0.64\). Đọc theo ba cách. <strong>(1) Độ nhạy:</strong> nếu cổ phiếu nhích lên \$101, call tăng khoảng \(0.64 \times \$1 = \$0.64\), từ \$10.45 lên chừng \$11.09. <strong>(2) Phòng hộ:</strong> một bàn short 100 call này (mỗi cái trên 100 cổ phiếu = 10,000 cổ phiếu phơi nhiễm) trung hoà rủi ro cổ phiếu bằng cách mua \(0.64 \times 10{,}000 = 6{,}400\) cổ phiếu. <strong>(3) Giống xác suất:</strong> delta \(\approx 0.64\) đại khái vọng lại khả năng trung hoà rủi ro rằng call kết thúc có lời (ở đây \(N(d_2)\approx 0.56\); hai cái khác nhau nhưng dịch chuyển cùng nhau). Khi cổ phiếu tăng, delta leo về phía 1 - và tốc độ leo đó là gamma, nên bàn phải liên tục mua thêm cổ phiếu để giữ phòng hộ. Bạn có thể xem cả năm Greeks cập nhật trực tiếp trong <strong>bộ định giá Black-Scholes ở Phòng thực hành (Practice Lab)</strong> khi di chuyển các thanh trượt.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Các <strong>Greeks</strong> là các đạo hàm riêng của giá quyền chọn - độ nhạy mà một bàn thực sự giao dịch và phòng hộ.</li>
+    <li><strong>Delta</strong> \(= \partial C/\partial S = N(d_1)\) là tỷ lệ phòng hộ; <strong>Gamma</strong> \(= \partial^2 C/\partial S^2\) là tốc độ delta thay đổi.</li>
+    <li>Gamma làm phòng hộ trở nên <strong>động</strong>: delta phải tái cân bằng liên tục, và chi phí tái phòng hộ đó chính là phí.</li>
+    <li><strong>Theta</strong> (suy giảm thời gian) là tiền thuê trả cho gamma dương; một phòng hộ long quyền chọn thắng khi biến động thực vượt biến động ngụ ý.</li>
+    <li><strong>Vega</strong> \(= \partial C/\partial \sigma\) là độ phơi nhiễm với biến động - cây cầu tới biến động ngụ ý; <strong>Rho</strong> \(= \partial C/\partial r\) thường nhỏ với quyền chọn cổ phiếu ngắn hạn.</li>
+  </ul>
+</div>

@@ -1,0 +1,58 @@
+<p>Một con số VaR là một dự báo: "khoản lỗ sẽ vượt mức này chỉ \(1-c\) thời gian." Như mọi dự báo, nó có thể được kiểm định với thực tế đã xảy ra. <strong>Kiểm định (backtesting)</strong> kiểm tra xem VaR 99% của bạn có thực sự bị vượt khoảng 1% thời gian không, và <strong>kiểm tra sức chịu đựng (stress testing)</strong> bao phủ những thảm hoạ mà mô hình thống kê chưa từng thấy. Cùng nhau, chúng là cách một mô hình rủi ro giành - hoặc mất - niềm tin.</p>
+
+<h2>Ngoại lệ: đếm các lần vượt</h2>
+
+<p>Một <strong>ngoại lệ</strong> (hay lần vượt) là một ngày mà khoản lỗ thực tế vượt VaR đã dự báo cho ngày đó. Nếu mô hình hiệu chỉnh tốt, các ngoại lệ nên hiếm và tần suất của chúng nên khớp với chính tuyên bố của mô hình. Với VaR 99%, xác suất một lần vượt vào bất kỳ ngày nào là</p>
+
+\[ p = 1 - c = 0.01. \]
+
+<p>Trong \(N\) ngày, số ngoại lệ kỳ vọng đơn giản là \(N \cdot p\). Số lần vượt tuân theo phân phối nhị thức, cho ta một cách sạch sẽ để kiểm định mô hình.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - số lần vượt kỳ vọng trong một năm</span>
+  <p>Bạn chạy VaR 1 ngày mức 99% qua \(N = 250\) ngày giao dịch (một năm làm việc). Số ngoại lệ kỳ vọng là</p>
+  \[ \mathbb{E}[\text{số lần vượt}] = N \cdot p = 250 \times 0.01 = 2.5. \]
+  <p>Vậy hai hoặc ba lần vượt một năm là hoàn toàn khoẻ mạnh. Mười lần vượt sẽ đáng báo động: dưới phân phối nhị thức, thấy \(\ge 10\) khi bạn kỳ vọng 2.5 là cực kỳ khó xảy ra nếu mô hình đúng, nên mô hình gần như chắc chắn đang đánh giá thấp rủi ro. Không lần vượt nào cũng không phải huy chương vàng - nó gợi ý VaR quá thận trọng và bàn giao dịch đang bị tính vốn quá mức.</p>
+</div>
+
+<h2>Kiểm định tỷ lệ thất bại Kupiec</h2>
+
+<p><strong>Kiểm định POF Kupiec</strong> chính thức hoá trực giác trên. Nó hỏi liệu tỷ lệ vượt quan sát \(\hat p = x/N\) (với \(x\) lần vượt trong \(N\) ngày) có nhất quán về thống kê với \(p\) mà mô hình tuyên bố không. Thống kê kiểm định là một tỷ số hợp lý (likelihood ratio),</p>
+
+\[ LR_{\text{POF}} = -2\ln\!\left[\frac{p^{x}(1-p)^{N-x}}{\hat p^{\,x}(1-\hat p)^{N-x}}\right], \]
+
+<p>mà dưới giả thuyết không (mô hình đúng) tuân theo phân phối \(\chi^2\) với 1 bậc tự do. Một \(LR\) lớn bác bỏ mô hình: tần suất quan sát quá xa \(p\) để là ngẫu nhiên. Ý tưởng then chốt không phải phần đại số mà là kỷ luật - <em>mô hình rủi ro của bạn đưa ra một tuyên bố có thể bác bỏ, và bạn phải kiểm tra nó</em>.</p>
+
+<div class="callout note">
+  <span class="callout-label">Hệ thống đèn giao thông của Basel</span>
+  <p>Cơ quan quản lý biến việc đếm ngoại lệ thành một quy tắc giám sát. Trong 250 ngày gần nhất, Basel phân loại một mô hình VaR 99% vào vùng <strong>xanh</strong> (0-4 ngoại lệ, chấp nhận được), vùng <strong>vàng</strong> (5-9, phạt vốn và giám sát), hoặc vùng <strong>đỏ</strong> (10+, mô hình bị bác bỏ và hệ số nhân vốn tăng). Đó là trực giác Kupiec được đóng gói thành một đèn giao thông đơn giản, có thể cưỡng chế.</p>
+</div>
+
+<h2>Kiểm tra sức chịu đựng: vượt ra ngoài mẫu</h2>
+
+<p>Backtesting kiểm tra mô hình với quá khứ gần - nhưng đó cũng là điểm mù của nó. Một VaR ước lượng qua một năm yên ả cho ra một con số thấp, trấn an chính vì mẫu không chứa thảm hoạ nào. <strong>Kiểm tra sức chịu đựng</strong> và <strong>phân tích kịch bản</strong> cố ý áp các cú sốc nghiêm trọng mà dữ liệu chưa từng cho thấy:</p>
+
+<ul>
+  <li><strong>Kịch bản lịch sử</strong>: phát lại một khủng hoảng đã biết - vụ sụp đổ 2008, Thứ Hai Đen 1987, cú sốc COVID 2020 - và xem sổ hôm nay mất bao nhiêu.</li>
+  <li><strong>Kịch bản giả định</strong>: áp một cú sốc hợp lý nhưng chưa thấy - lãi suất tăng 200bp, giá dầu gấp đôi, một vụ vỡ nợ quốc gia - để thăm dò các điểm yếu cụ thể.</li>
+</ul>
+
+<div class="callout warn">
+  <span class="callout-label">Vì sao kiểm tra sức chịu đựng không phải tuỳ chọn</span>
+  <p>VaR thống kê chỉ có thể biết mẫu nó được khớp. Các sự kiện thực sự huỷ diệt công ty, theo định nghĩa, là những cái không nằm trong cửa sổ gần đây. Kiểm tra sức chịu đựng là bổ sung hỏi "nếu cái đuôi ta chưa thấy tới vào ngày mai thì sao?" - và nó không quan tâm kịch bản đó có xác suất được ước lượng tốt hay không. Điều này trực tiếp dẫn vào Bài 5 về rủi ro đuôi và giới hạn của mô hình.</p>
+</div>
+
+<div class="callout history">
+  <span class="callout-label">Bối cảnh quy định</span>
+  <p>Theo Basel, các ngân hàng dùng mô hình nội bộ phải vừa backtest VaR hàng ngày với các vùng đèn giao thông vừa chạy kiểm tra sức chịu đựng và phân tích kịch bản định kỳ. VaR (hoặc ES theo FRTB) đặt vốn nền; backtest canh gác sự trung thực của nó; stress test cung cấp trí tưởng tượng mà một mình thống kê không có.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Một ngoại lệ là một ngày khoản lỗ vượt VaR dự báo; VaR 99% nên bị vượt khoảng 1% số ngày, hay \(\approx 2.5\) lần trong 250.</li>
+    <li>Kiểm định tỷ lệ thất bại Kupiec kiểm tra xem tỷ lệ vượt quan sát có nhất quán về thống kê với \(1-c\) không.</li>
+    <li>Hệ thống đèn giao thông của Basel (xanh/vàng/đỏ trên số ngoại lệ 250 ngày) biến điều này thành một quy tắc giám sát.</li>
+    <li>Kiểm tra sức chịu đựng và phân tích kịch bản (khủng hoảng lịch sử, cú sốc giả định) bổ sung cho VaR bằng cách bao phủ cái đuôi mà mẫu chưa từng cho thấy.</li>
+  </ul>
+</div>

@@ -1,0 +1,65 @@
+<p>A <strong>derivative</strong> is a contract whose value is <em>derived</em> from something else - a stock, an index, a currency, a commodity - called the <strong>underlying</strong>. Everything in this module rests on a single, almost embarrassingly simple idea: if two portfolios pay exactly the same thing in every future state of the world, they must cost the same today. That is the <strong>no-arbitrage principle</strong>, and it is the engine behind every price we derive - forwards here, options and parity next, and ultimately Black-Scholes.</p>
+
+<h2>The forward contract</h2>
+
+<p>A <strong>forward</strong> is the simplest derivative: an agreement made today to buy the underlying at a fixed <strong>forward price</strong> \(F\) on a future date \(T\). No money changes hands at inception; the payoff at expiry is simply \(S_T - F\) for the buyer (long), where \(S_T\) is the then-unknown spot price. The question is: what value of \(F\) is fair, so that neither side has to pay to enter?</p>
+
+<h2>Cost of carry: pricing by replication</h2>
+
+<p>Here is the crucial move - we never forecast \(S_T\). Instead we build a portfolio that <em>reproduces</em> the forward and price that. Suppose the underlying pays no dividends and the continuously compounded risk-free rate is \(r\). Consider two ways to own the stock at time \(T\):</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Strategy</th><th>Today (t=0)</th><th>At expiry (t=T)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A. Enter the forward</td><td>Pay 0</td><td>Own stock, pay \(F\)</td></tr>
+    <tr><td>B. Borrow \(S\), buy the stock now</td><td>Pay 0 (net)</td><td>Own stock, repay \(Se^{rT}\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Both strategies cost nothing today and both end holding one share. Strategy B's only obligation at \(T\) is to repay the loan, \(Se^{rT}\). If the forward payment \(F\) differed from \(Se^{rT}\), you could go long the cheaper and short the dearer for a riskless profit. No-arbitrage therefore forces</p>
+
+\[ F = S\,e^{rT}. \]
+
+<h2>Adding a dividend yield</h2>
+
+<p>If the underlying pays a continuous <strong>dividend yield</strong> \(q\) (dividends, or for a currency the foreign interest rate), holding the stock now throws off income you would not get from the forward. Replication B is cheaper by that carry, so the fair forward falls:</p>
+
+\[ F = S\,e^{(r-q)T}. \]
+
+<p>This is the <strong>cost-of-carry</strong> relation. The forward price is the spot compounded at the <em>net</em> carry \(r - q\): financing cost \(r\) pushes it up, the dividend yield \(q\) you forgo pushes it down. Notice what is absent: your view on the stock, its expected return, its volatility. The forecast drops out entirely - a theme that recurs in every lesson of this module.</p>
+
+<div class="callout key">
+  <span class="callout-label">The arbitrage principle</span>
+  <p>A price is not a prediction of the future - it is the <strong>cost of manufacturing the payoff today</strong>. Whenever a contract can be replicated by a portfolio of the underlying and cash, its price is pinned to that portfolio's cost, independent of anyone's forecast. This one idea prices forwards, options, and the entire derivatives book.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example - a one-year equity forward</span>
+  <p>A stock trades at \(S = 100\). The continuously compounded rate is \(r = 5\%\), and the stock pays a dividend yield \(q = 2\%\). The fair one-year (\(T=1\)) forward price is</p>
+  \[ F = 100\,e^{(0.05 - 0.02)\cdot 1} = 100\,e^{0.03} \approx 100 \times 1.03045 = 103.05. \]
+  <p>If the market quoted this forward at \(105\) instead, you would <strong>sell the forward</strong> at 105 and simultaneously <strong>buy the stock</strong> with borrowed money (cash-and-carry). At expiry you deliver the share you hold, collect \(105\), repay the net carry of \(103.05\), and pocket the \(1.95\) difference with no market risk. Traders competing to harvest that gap are exactly what keeps \(F\) glued to \(Se^{(r-q)T}\).</p>
+</div>
+
+<h2>Futures vs forwards, briefly</h2>
+
+<p>A <strong>futures</strong> contract is an exchange-traded, standardized forward that is <strong>marked to market</strong> daily: gains and losses are settled in cash each day rather than all at expiry. This removes counterparty credit risk but introduces small interest effects on the daily cash flows. When rates are deterministic, the futures price equals the forward price; the differences that arise from the correlation between rates and the underlying are a second-order refinement we set aside here. For pricing intuition, treat them as the same object.</p>
+
+<div class="callout note">
+  <span class="callout-label">Why this matters</span>
+  <p>The cost-of-carry argument is the training wheels for everything ahead. The binomial tree (Lesson 3) and Black-Scholes (Lesson 4) use the identical logic - replicate the payoff with the underlying and a bond, then invoke no-arbitrage - just with a dynamic, continuously rebalanced hedge instead of a static one.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>A derivative's value is derived from an underlying; the <strong>no-arbitrage principle</strong> - identical payoffs must cost the same - prices them all.</li>
+    <li>A forward is priced by <strong>replication</strong>: borrow, buy the stock, carry it to \(T\). This gives \(F = S\,e^{(r-q)T}\).</li>
+    <li>The forward is the spot compounded at the net carry \(r - q\); financing raises it, the dividend yield lowers it.</li>
+    <li>The stock's expected return and volatility <strong>never enter</strong> - the forecast drops out, because both legs of the arbitrage share it.</li>
+    <li>Futures are daily marked-to-market forwards; with deterministic rates their price matches the forward.</li>
+  </ul>
+</div>

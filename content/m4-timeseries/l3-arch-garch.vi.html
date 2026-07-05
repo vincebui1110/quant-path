@@ -1,0 +1,69 @@
+<p>Bài 1 để lại một câu đố: bản thân lợi suất gần như không tương quan, nhưng <em>độ lớn</em> của chúng thì có. Các biến động lớn tụ thành cụm - một ngày hỗn loạn có khả năng được nối tiếp bởi một ngày hỗn loạn khác, và yên tĩnh sinh yên tĩnh. Đây là <strong>cụm biến động</strong> đã được ghi nhận như một đặc điểm điển hình ở Chương 2. ARMA mô hình hoá trung bình và không chạm tới được nó, vì chúng giả định phương sai không đổi. ARCH và GARCH là các mô hình cho phép chính phương sai tiến triển theo thời gian, và chúng nằm trong số công cụ quan trọng nhất của cả ngành tài chính định lượng.</p>
+
+<h2>Sự thật thực nghiệm, nói lại</h2>
+
+<p>Vẽ ACF của lợi suất theo ngày: gần như phẳng, không cấu trúc (Bài 1). Giờ vẽ ACF của <em>bình phương</em> lợi suất \(r_t^2\), một đại diện cho phương sai của ngày đó: nó dương mạnh và chỉ suy giảm chậm qua nhiều độ trễ. Vậy trong khi dấu của lợi suất ngày mai không dự đoán được, <strong>kích cỡ</strong> của nó lại dự đoán được rất tốt từ các kích cỡ gần đây. Mọi mô hình lợi suất trung thực phải làm cho phương sai có điều kiện phụ thuộc vào quá khứ.</p>
+
+<h2>ARCH(1): phương sai bị dẫn dắt bởi cú sốc gần đây</h2>
+
+<p>Mô hình <strong>ARCH</strong> (Phương sai thay đổi có điều kiện tự hồi quy) của Engle năm 1982 viết lợi suất như một cú sốc được nhân với một biến động thay đổi theo thời gian, \(\epsilon_t = \sigma_t z_t\) với \(z_t\) là nhiễu trắng chuẩn, và làm phương sai hôm nay thành hàm của bình phương cú sốc hôm qua:</p>
+
+\[ \sigma^2_t = \omega + \alpha\, \epsilon^2_{t-1}, \qquad \omega > 0,\ \alpha \ge 0. \]
+
+<p>Logic rất thẳng: một cú sốc lớn hôm qua (\(\epsilon^2_{t-1}\) lớn) nâng phương sai hôm nay, nên biến động lớn sinh biến động lớn - cụm biến động, gói gọn trong một dòng. Nhưng ARCH thuần cần nhiều độ trễ để khớp với sự suy giảm chậm của ACF bình phương lợi suất, khiến nó cồng kềnh. Cách khắc phục là cho phương sai một trí nhớ riêng.</p>
+
+<h2>GARCH(1,1): con ngựa thồ</h2>
+
+<p>Mô hình <strong>GARCH</strong> (ARCH tổng quát) của Bollerslev năm 1986 thêm một số hạng cho <em>phương sai</em> hôm qua, không chỉ cú sốc hôm qua:</p>
+
+\[ \sigma^2_t = \omega + \alpha\, \epsilon^2_{t-1} + \beta\, \sigma^2_{t-1}. \]
+
+<p>Ba tham số mang ý nghĩa rõ ràng, và một đặc tả duy nhất này khớp với một dải tài sản đáng kinh ngạc:</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Số hạng</th><th>Tên</th><th>Diễn giải</th></tr></thead>
+  <tbody>
+    <tr><td>\(\omega\)</td><td>Hằng số</td><td>Neo mức phương sai dài hạn</td></tr>
+    <tr><td>\(\alpha\)</td><td>Phản ứng (số hạng ARCH)</td><td>Phương sai nhảy vọt tới cú sốc mới sắc bén ra sao</td></tr>
+    <tr><td>\(\beta\)</td><td>Dai dẳng (số hạng GARCH)</td><td>Chế độ phương sai cao nán lại bao lâu</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Ước lượng điển hình cho cổ phiếu theo ngày là \(\alpha \approx 0.05\text{-}0.10\) và \(\beta \approx 0.85\text{-}0.92\). \(\alpha\) nhỏ nói rằng mỗi cú sốc đơn lẻ chỉ đẩy biến động một chút; \(\beta\) lớn nói rằng hiệu ứng đó rồi dai dẳng suốt thời gian dài. Cùng nhau chúng tái tạo ACF bình phương lợi suất suy giảm chậm mà ARCH thuần chật vật.</p>
+
+<div class="callout key">
+  <span class="callout-label">Điều kiện dừng và phương sai dài hạn</span>
+  <p>Để quá trình phương sai dừng - có một mức dài hạn hữu hạn mà nó quay về - tính dai dẳng phải thoả \(\alpha + \beta < 1\). Khi đó, lấy kỳ vọng hai vế (\(\mathbb{E}[\epsilon^2_{t-1}]=\mathbb{E}[\sigma^2_{t-1}]=\bar\sigma^2\)) cho <strong>phương sai vô điều kiện (dài hạn)</strong>:</p>
+  \[ \bar\sigma^2 = \frac{\omega}{1 - \alpha - \beta}. \]
+  <p>Dự báo GARCH luôn kéo về mức này - mô hình có sẵn hồi quy về trung bình <em>trong biến động</em>, điều mà EWMA ở Bài 4 chủ ý bỏ đi.</p>
+</div>
+
+<h2>Vì sao tổng \(\alpha + \beta\) quan trọng</h2>
+
+<p>Đại lượng \(\alpha + \beta\) là <strong>tính dai dẳng</strong> của một cú sốc biến động. Gần 1 (0.98-0.99 thường thấy với cổ phiếu) nghĩa là cú sốc tới biến động tắt đi rất chậm: một đợt tăng vọt của biến động thực hôm nay vẫn còn nâng dự báo của bạn nhiều tuần sau. Đây chính là lý do các giai đoạn yên tĩnh và bão tố mỗi loại kéo dài một khoảng thay vì thiết lập lại mỗi ngày. Khi \(\alpha+\beta \to 1\), phương sai dài hạn \(\omega/(1-\alpha-\beta)\) bùng nổ, và quá trình tiến tới EWMA không hồi quy về trung bình của bài sau.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - một bước cập nhật phương sai GARCH</span>
+  <p>Ước lượng GARCH(1,1) cho cổ phiếu với \(\omega = 0.000002\), \(\alpha = 0.08\), \(\beta = 0.90\). Trước hết mức dài hạn: \(\bar\sigma^2 = 0.000002 / (1 - 0.08 - 0.90) = 0.000002/0.02 = 0.0001\), nên \(\bar\sigma = 0.01\) - biến động ngày dài hạn 1% (khoảng \(0.01\sqrt{252}\approx 16\%\) quy năm).</p>
+  <p>Giờ giả sử hôm qua yên tĩnh, với \(\sigma_{t-1} = 0.008\) (0.8%), nhưng một cú sốc ập tới \(\epsilon_{t-1} = -0.03\) (một ngày \(-3\%\)). Phương sai hôm nay:</p>
+  \[ \sigma^2_t = 0.000002 + 0.08(0.03)^2 + 0.90(0.008)^2 = 0.000002 + 0.000072 + 0.0000576 = 0.0001316. \]
+  <p>Vậy \(\sigma_t = \sqrt{0.0001316} \approx 0.0115\), tức dự báo biến động hôm nay nhảy lên khoảng 1.15% - bị nâng trên cả mức 0.8% hôm qua lẫn mức dài hạn 1% bởi cú sốc lớn. Qua những ngày yên tĩnh tiếp theo nó sẽ suy giảm theo cấp số nhân về 1%, với tốc độ \(\alpha+\beta = 0.98\) mỗi ngày. Đà trượt xuống chậm đó chính là cụm biến động trong thực tế.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">GARCH được dùng ở đâu về sau</span>
+  <p>Một dự báo phương sai thay đổi theo thời gian là đầu vào cho quản trị rủi ro nghiêm túc - VaR và Expected Shortfall thở cùng thị trường thay vì giả định biến động phẳng (Chương 7). Nó cũng nuôi định giá quyền chọn: các mô hình biến động ngẫu nhiên (Chương 6) tổng quát hoá Black-Scholes biến động không đổi đúng vì GARCH đã chứng minh biến động không hề không đổi. Các mở rộng như GJR-GARCH và EGARCH thêm <em>hiệu ứng đòn bẩy</em> - biến động tăng mạnh hơn sau biến động giảm so với biến động tăng.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Lợi suất gần như không tương quan nhưng bình phương của chúng tự tương quan mạnh - <strong>biến động tụ thành cụm</strong>, và ARMA (phương sai không đổi) không mô hình hoá được.</li>
+    <li><strong>ARCH(1)</strong>: \(\sigma^2_t = \omega + \alpha\epsilon^2_{t-1}\) làm phương sai phản ứng với cú sốc gần đây; nó cần nhiều độ trễ để khớp dữ liệu thực.</li>
+    <li><strong>GARCH(1,1)</strong>: \(\sigma^2_t = \omega + \alpha\epsilon^2_{t-1} + \beta\sigma^2_{t-1}\); \(\alpha\) là phản ứng, \(\beta\) là tính dai dẳng, và một đặc tả khớp phần lớn tài sản.</li>
+    <li>Tính dừng cần \(\alpha+\beta<1\); phương sai dài hạn là \(\omega/(1-\alpha-\beta)\), và dự báo hồi quy về nó.</li>
+    <li>Dự báo biến động GARCH nuôi các mô hình rủi ro (Chương 7) và định giá quyền chọn biến động ngẫu nhiên (Chương 6).</li>
+  </ul>
+</div>

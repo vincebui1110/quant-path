@@ -1,0 +1,54 @@
+<p>Nếu bạn tải hàng chục năm lợi suất của gần như bất kỳ tài sản thanh khoản nào - một cổ phiếu, một chỉ số, một loại tiền tệ, một hàng hóa - rồi nghiên cứu thống kê của chúng, bạn cứ tìm thấy đúng một nhúm mẫu hình quen thuộc. Chúng xuất hiện xuyên các thị trường, xuyên các thời kỳ, xuyên các lớp tài sản, nên chúng được gọi là các <strong>đặc tính điển hình</strong> (stylized facts) của lợi suất. Bài khảo sát kinh điển của Rama Cont liệt kê chúng; bất kỳ mô hình lợi suất nào không tái tạo được chúng đều đáng ngờ. Bài này đi qua năm đặc tính cốt lõi.</p>
+
+<h2>1. Lợi suất gần như không có tự tương quan</h2>
+
+<p>Tự tương quan tuyến tính của lợi suất - tương quan giữa \(r_t\) và \(r_{t-k}\) - không phân biệt được về mặt thống kê so với 0 ngoài những độ trễ rất ngắn. Nói đơn giản, bạn không thể dự báo <em>hướng</em> của lợi suất ngày mai từ chuỗi lợi suất quá khứ. Đây là bộ mặt thực nghiệm của <strong>hiệu quả dạng yếu</strong>: giá đã phản ánh thông tin trong giá quá khứ, nên các quy tắc bám xu hướng đơn giản không có lợi thế tuyến tính đáng tin.</p>
+
+<div class="callout note">
+  <span class="callout-label">"Không dự đoán được" hẹp hơn bạn tưởng</span>
+  <p>Tự tương quan lợi suất bằng 0 <em>không</em> có nghĩa lợi suất độc lập, và không có nghĩa chẳng có gì về chúng dự đoán được. Đó là phát biểu về việc <em>dấu và mức</em> của lợi suất không dự báo được về mặt tuyến tính. Như ta sắp thấy, <em>độ lớn</em> của lợi suất lại rất dự đoán được - một phân biệt then chốt.</p>
+</div>
+
+<h2>2. Sự tụ cụm biến động</h2>
+
+<p>Nhìn biểu đồ giá trong một cuộc khủng hoảng, bạn thấy các ngày hỗn loạn dồn lại với nhau; nhìn một đoạn yên ả, các ngày tĩnh lặng cũng dồn lại. Một cách hình thức: trong khi bản thân lợi suất không tương quan, <strong>lợi suất bình phương và tuyệt đối lại có tự tương quan mạnh và dai dẳng</strong>. Một biến động lớn hôm nay - dù lên hay xuống - làm cho một biến động lớn ngày mai dễ xảy ra hơn. Mandelbrot đã nhận xét điều này năm 1963: "các thay đổi lớn có xu hướng theo sau bởi các thay đổi lớn, dù dấu nào, và thay đổi nhỏ theo sau bởi thay đổi nhỏ."</p>
+
+<p>Đó là <strong>sự tụ cụm biến động</strong>, và nó là điểm khác biệt quan trọng nhất so với bức tranh iid ngây thơ. Nó có nghĩa biến động tự nó là một đại lượng thay đổi theo thời gian và dự báo được. Nắm bắt điều này là toàn bộ mục đích của <strong>họ mô hình GARCH ở Chương 4</strong>, vốn cho phép phương sai hôm nay phụ thuộc vào lợi suất bình phương gần đây và phương sai gần đây.</p>
+
+<div class="callout key">
+  <span class="callout-label">Dấu so với độ lớn</span>
+  <p>Hai đặc tính này gộp lại là trái tim của hành vi lợi suất: <em>dấu</em> của lợi suất kế tiếp không dự đoán được (tự tương quan lợi suất gần 0), nhưng <em>độ lớn</em> của lợi suất kế tiếp khá dự đoán được (tự tương quan dương ở \(|r_t|\) và \(r_t^2\)). Hướng thì hiệu quả; độ lớn thì không.</p>
+</div>
+
+<h2>3. Đuôi dày (leptokurtosis)</h2>
+
+<p>Lợi suất ngày có nhiều xác suất ở đuôi hơn nhiều so với phân phối chuẩn cho phép. Các biến động cực đoan - những cú sụp và những cú bốc đầu - xảy ra thường xuyên hơn nhiều so với đường cong chuông dự đoán. Về mặt thống kê điều này thể hiện ở <strong>độ nhọn dư</strong> (excess kurtosis) cao hơn 0 rõ rệt (độ nhọn của chuẩn là 3, nên độ nhọn dư là 0; lợi suất cổ phiếu thường cho độ nhọn dư từ 3 đến 10 hoặc hơn ở tần suất ngày). Một cú "sáu-sigma" theo ngày lẽ ra là biến cố ngàn năm có một dưới giả định chuẩn; trong thị trường thực chúng đến vài năm một lần. Đây là lý do phân phối chuẩn là một mặc định nguy hiểm cho rủi ro, một chủ đề từ Chương 1 lặp lại xuyên suốt.</p>
+
+<h2>4. Độ lệch âm và hiệu ứng đòn bẩy</h2>
+
+<p>Lợi suất cổ phiếu thường <strong>lệch âm</strong>: đuôi trái dày và dài hơn đuôi phải. Thị trường có xu hướng "đi thang bộ lên và đi thang máy xuống" - các mức lãi lê thê bị ngắt quãng bởi những đợt lao dốc mạnh và dữ dội. Một quy luật liên quan chặt chẽ là <strong>hiệu ứng đòn bẩy</strong>: biến động có xu hướng tăng khi giá giảm nhiều hơn là khi giá tăng, nên phía giảm và biến động vướng vào nhau. Một cách giải thích mang tính cơ học - khi vốn cổ phần của một công ty giảm, tỷ lệ nợ trên vốn (đòn bẩy) tăng, khiến vốn cổ phần rủi ro hơn - dù hiệu ứng mạnh hơn mức mà chỉ riêng đòn bẩy giải thích được, và một phần đơn giản là bán tháo do sợ hãi. Dù thế nào, bất đối xứng này có nghĩa rủi ro phía dưới xứng đáng được xử lý riêng, điều bài sau cung cấp.</p>
+
+<h2>5. Tính Gauss theo gộp</h2>
+
+<p>Đây là đối trọng an ủi cho đuôi dày. Khi bạn gộp lợi suất sang các chân trời dài hơn - ngày sang tuần sang tháng sang năm - phân phối của chúng trông <strong>ngày càng chuẩn hơn</strong>. Đỉnh nhọn và đuôi dày của lợi suất ngày dịu đi; lợi suất tháng gần với Gauss hơn nhiều. Đây là một hiệu ứng kiểu giới hạn trung tâm: cộng nhiều cú sốc phụ thuộc yếu kéo phân phối về phía chuẩn, dù sự phụ thuộc (tụ cụm biến động) làm chậm sự hội tụ.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - đọc các đặc tính cùng nhau</span>
+  <p>Giả sử một chuỗi lợi suất cổ phiếu ngày cho thấy: tự tương quan lợi suất ở độ trễ 1 là \(0.01\) (về cơ bản bằng 0), tự tương quan lợi suất bình phương ở độ trễ 1 là \(0.25\) (lớn và dương), độ lệch mẫu \(-0.6\), và độ nhọn dư \(+7\). Đọc như một tổng thể: hướng không dự đoán được (đặc tính 1), nhưng biến động tụ cụm mạnh (đặc tính 2), các cú sụp dễ xảy ra hơn và nặng hơn các cú lãi (đặc tính 4), và những ngày cực đoan dù dấu nào cũng phổ biến hơn nhiều so với chuẩn dự đoán (đặc tính 3). Hồ sơ này hoàn toàn điển hình - và không mô hình Gauss iid đơn lẻ nào tạo ra được nó. Khoảng cách đó chính là điều mà phần còn lại của khóa học tồn tại để lấp đầy.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Hệ quả cho mô hình hóa</span>
+  <p>Một mô hình giả định lợi suất chuẩn, iid sẽ đồng thời đánh giá thấp rủi ro đuôi, bỏ lỡ sự tụ cụm khiến rủi ro dự báo được, và phớt lờ bất đối xứng phía dưới mà nhà đầu tư quan tâm nhất. Các đặc tính điển hình là danh mục kiểm tra mà mọi mô hình lợi suất nghiêm túc - GARCH, khuếch tán có bước nhảy, biến động ngẫu nhiên - được dựng để thỏa mãn.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Lợi suất có tự tương quan gần 0: hướng không dự báo được về mặt tuyến tính (hiệu quả dạng yếu).</li>
+    <li>Biến động tụ cụm: lợi suất bình phương và tuyệt đối có tự tương quan mạnh, nên độ lớn dự đoán được - động lực cho GARCH ở Chương 4.</li>
+    <li>Lợi suất có đuôi dày (leptokurtic): các biến động cực đoan phổ biến hơn nhiều so với phân phối chuẩn cho phép.</li>
+    <li>Lợi suất cổ phiếu lệch âm, và hiệu ứng đòn bẩy gắn giá giảm với biến động tăng.</li>
+    <li>Tính Gauss theo gộp: lợi suất trông chuẩn hơn ở chân trời dài, nên giả định chuẩn an toàn hơn cho dữ liệu tháng/năm so với ngày.</li>
+  </ul>
+</div>

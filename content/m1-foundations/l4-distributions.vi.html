@@ -1,0 +1,63 @@
+<p>Trung bình và phương sai tóm tắt một phân phối, nhưng <em>hình dạng</em> cũng quan trọng không kém - nhất là ở phần đuôi, nơi các khoản lỗ trú ngụ. Bài này giới thiệu ba phân phối bạn sẽ gặp liên tục: chuẩn (chủ lực), log-chuẩn (cho giá), và thực tại đuôi dày khiến thị trường nguy hiểm hơn nhiều so với phân phối chuẩn gợi ý.</p>
+
+<h2>Phân phối chuẩn</h2>
+
+<p>Phân phối <strong>chuẩn</strong> (Gauss), viết \(X \sim \mathcal{N}(\mu, \sigma^2)\), có mật độ hình chuông quen thuộc</p>
+
+\[ f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right). \]
+
+<p>Nó phổ biến vì ba lý do: được mô tả trọn vẹn chỉ bằng \(\mu\) và \(\sigma\); tổng các biến chuẩn là chuẩn (tiện cho danh mục); và Định lý Giới hạn Trung tâm (Bài 6) khiến nó là mặc định tự nhiên cho các trung bình. Xác suất đuôi của nó đáng để thuộc lòng:</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Trong khoảng</th><th>Xác suất</th><th>Vượt ra ngoài xấp xỉ</th></tr></thead>
+  <tbody>
+    <tr><td>\(\mu \pm 1\sigma\)</td><td>68.3%</td><td>1 trong 3 ngày</td></tr>
+    <tr><td>\(\mu \pm 2\sigma\)</td><td>95.4%</td><td>1 trong 22 ngày</td></tr>
+    <tr><td>\(\mu \pm 3\sigma\)</td><td>99.7%</td><td>1 trong 370 ngày</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Vì sao giá được mô hình hoá là log-chuẩn</h2>
+
+<p>Lợi suất có thể mô hình hoá là chuẩn, nhưng <em>giá</em> thì không: một biến chuẩn có thể âm, còn giá thì không. Cách khắc phục rất thanh lịch. Nếu log return \(r = \ln(P_t/P_0)\) là chuẩn, thì giá</p>
+
+\[ P_t = P_0\, e^{\,r}, \qquad r \sim \mathcal{N}(\mu, \sigma^2), \]
+
+<p>là <strong>log-chuẩn</strong> - và vì \(e^{\text{(số thực bất kỳ)}} > 0\), giá luôn dương. Đây chính xác là giả định đứng sau chuyển động Brown hình học (Chương 5) và công thức Black-Scholes (Chương 6). Phân phối log-chuẩn cũng lệch phải: một cổ phiếu có thể tăng không giới hạn nhưng chỉ có thể rơi về 0, và hình dạng log-chuẩn nắm bắt sự bất đối xứng đó.</p>
+
+<div class="callout key">
+  <span class="callout-label">Ý tưởng cốt lõi</span>
+  <p>Mô hình hoá <strong>lợi suất</strong> là chuẩn để <strong>giá</strong> trở thành log-chuẩn và luôn dương. Gần như mọi mô hình thời gian liên tục trong tài chính đều dựa trên cặp đôi này.</p>
+</div>
+
+<h2>Độ lệch và độ nhọn: hình dạng ngoài độ phân tán</h2>
+
+<p>Hai mô men bậc cao mô tả sự khác biệt so với đường cong chuông. <strong>Độ lệch (skewness)</strong> đo tính bất đối xứng (lệch âm = đuôi trái/đuôi lỗ dài hơn). <strong>Độ nhọn (kurtosis)</strong> đo độ dày của đuôi; phân phối chuẩn có độ nhọn 3, nên giới thực hành trích dẫn độ nhọn <em>dư</em> (kurtosis \(-\,3\)), bằng 0 với chuẩn.</p>
+
+\[ \text{Lệch} = \mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^3\right], \qquad \text{Nhọn} = \mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^4\right]. \]
+
+<h2>Đuôi dày: nơi phân phối chuẩn nói dối bạn</h2>
+
+<p>Lợi suất tài sản thực có <strong>đuôi dày</strong> (leptokurtic): các biến động cực đoan xảy ra thường xuyên hơn nhiều so với chuẩn dự đoán. Lợi suất cổ phiếu theo ngày thường xuyên cho độ nhọn dư 5-10.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - vụ sụp đổ "bất khả thi"</span>
+  <p>Theo mô hình chuẩn, một biến động ngày \(-5\sigma\) lẽ ra xảy ra khoảng một lần mỗi 3.5 triệu ngày - tức chừng một lần trong 14.000 năm. Thế nhưng thị trường tạo ra những ngày \(5\sigma\)+ vài năm một lần (Tháng 10/1987 vào khoảng \(-20\sigma\) theo mô hình chuẩn). Kết luận không phải là một sự kiện hiếm-có-một-lần-trong-vũ-trụ đã xảy ra; mà là <strong>mô hình chuẩn đã sai ở phần đuôi</strong>. Đuôi dày là quy luật, không phải ngoại lệ.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Vì sao điều này quan trọng với rủi ro</span>
+  <p>Giả định chuẩn sẽ <em>đánh giá thấp</em> một cách hệ thống xác suất thua lỗ lớn. Các mô hình rủi ro xây trên nó (một số hệ VaR trước 2008) đánh giá thấp rủi ro đuôi đúng vào lúc nó quan trọng nhất. Chương 7 sẽ quay lại điều này với các phương pháp lịch sử và Monte-Carlo không giả định đường cong chuông.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Phân phối chuẩn \(\mathcal{N}(\mu,\sigma^2)\) được mô tả trọn vẹn bằng trung bình và phương sai; \(\pm1/2/3\sigma\) bao 68/95/99.7%.</li>
+    <li>Giá được mô hình hoá là <strong>log-chuẩn</strong> - log return là chuẩn - nên giá luôn dương và lệch phải.</li>
+    <li>Độ lệch đo tính bất đối xứng; độ nhọn dư đo đuôi dày (bằ 0 với chuẩn).</li>
+    <li>Lợi suất thực có đuôi dày: biến động cực đoan thường xuyên hơn nhiều so với chuẩn dự đoán, nên giả định chuẩn đánh giá thấp rủi ro đuôi.</li>
+  </ul>
+</div>

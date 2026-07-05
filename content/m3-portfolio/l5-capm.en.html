@@ -1,0 +1,60 @@
+<p>Lesson 4 left us with a puzzle: two-fund separation says every investor holds the same tangency portfolio of risky assets. But if everyone wants to hold the same portfolio, what is it? The <strong>Capital Asset Pricing Model</strong> (CAPM), developed by William Sharpe and others in the 1960s, answers that question - and in doing so gives the first clean theory of how the market <em>prices</em> risk. Sharpe won the Nobel Prize for it.</p>
+
+<h2>In equilibrium, the tangency portfolio is the market</h2>
+
+<p>Here is the equilibrium argument. If all investors use mean-variance analysis with the same information, they all compute the same tangency portfolio. For markets to clear, every asset must be held by someone - so the sum of everyone's holdings must equal the total supply of all assets, which is the <strong>market portfolio</strong> \(M\) (every asset weighted by its market value). Therefore the tangency portfolio <em>is</em> the market portfolio. The CML from Lesson 4 becomes a statement about the market itself.</p>
+
+<div class="callout key">
+  <span class="callout-label">The equilibrium leap</span>
+  <p>If everyone holds the same risky portfolio and all assets must be held, that portfolio can only be the value-weighted market. This turns portfolio math into an economics of prices: the market portfolio is efficient by construction, and every asset's expected return is determined by how it contributes to market risk.</p>
+</div>
+
+<h2>Beta: the right measure of risk</h2>
+
+<p>For a fully diversified market investor, an asset's <em>total</em> volatility is the wrong risk measure - the idiosyncratic part is already diversified away (Lesson 1). What matters is how much the asset adds to the risk of the market portfolio, which is captured by its <strong>beta</strong>:</p>
+
+\[ \beta_i = \frac{\operatorname{Cov}(R_i, R_m)}{\operatorname{Var}(R_m)}. \]
+
+<p>Beta measures the asset's sensitivity to market-wide moves. A beta of 1 means the asset moves one-for-one with the market on average; beta 2 means it amplifies market moves twofold; beta 0 means it is uncorrelated with the market (its risk is entirely diversifiable). Notice beta is just the covariance with the market, normalized by market variance - a scaled version of the co-movement built in Module 1.</p>
+
+<h2>The CAPM equation and the Security Market Line</h2>
+
+<p>The CAPM states that in equilibrium an asset's expected excess return is proportional to its beta:</p>
+
+\[ \mathbb{E}[R_i] - r_f = \beta_i\,\big(\mathbb{E}[R_m] - r_f\big). \]
+
+<p>The term \(\mathbb{E}[R_m]-r_f\) is the <strong>market risk premium</strong> - the reward for bearing one unit of market risk. An asset earns that premium scaled by its beta: high-beta assets must offer higher expected returns, low-beta assets less. Plotting expected return against beta gives a straight line, the <strong>Security Market Line</strong> (SML), with intercept \(r_f\) and slope equal to the market risk premium.</p>
+
+<div class="callout note">
+  <span class="callout-label">CML vs SML - do not confuse them</span>
+  <p>The <strong>CML</strong> (Lesson 4) plots expected return against total risk \(\sigma\), and only efficient portfolios lie on it. The <strong>SML</strong> plots expected return against \(\beta\), and <em>every</em> asset - efficient or not, individual stock or portfolio - must lie on it in equilibrium. The SML prices risk one asset at a time; the CML describes optimal whole portfolios.</p>
+</div>
+
+<div class="example">
+  <span class="example-label">Worked example - pricing a stock with the SML</span>
+  <p>Suppose \(r_f = 3\%\) and the market risk premium \(\mathbb{E}[R_m]-r_f = 6\%\). A stock with \(\beta = 1.4\) has required return \(\mathbb{E}[R_i] = 0.03 + 1.4(0.06) = 0.03 + 0.084 = 11.4\%\). A defensive utility with \(\beta = 0.5\) requires only \(0.03 + 0.5(0.06) = 6\%\). The high-beta stock must clear a higher hurdle not because it is more volatile in total, but because it contributes more <em>systematic</em> risk to a diversified holder. That is the entire pricing logic in one line.</p>
+</div>
+
+<h2>Alpha: performance the CAPM cannot explain</h2>
+
+<p>Rearrange the CAPM as a benchmark. Whatever return CAPM predicts for an asset's beta is its <em>required</em> return; anything above that is <strong>alpha</strong>:</p>
+
+\[ \alpha_i = \big(\mathbb{E}[R_i] - r_f\big) - \beta_i\big(\mathbb{E}[R_m] - r_f\big). \]
+
+<p>Positive alpha is return in excess of what the systematic risk justifies - the holy grail of active management, and the signature of genuine skill (or a risk factor the CAPM omits, or plain luck). In the strict CAPM world every asset lies exactly on the SML, so alpha is zero for all; observed nonzero alphas are the loose threads that unravel into the factor models of the next lesson.</p>
+
+<div class="callout warn">
+  <span class="callout-label">The one idea to carry forward</span>
+  <p>The CAPM's deepest claim is that <strong>only systematic risk is priced</strong>. Idiosyncratic risk earns no premium because it can be diversified away for free (Lesson 1). Bearing avoidable risk is not rewarded - only exposure to risk that everyone is forced to share. Every later asset-pricing model keeps this principle and only argues about <em>how many</em> systematic risks there are.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>In equilibrium everyone holds the tangency portfolio, which must be the value-weighted <strong>market portfolio</strong> - the seed of the CAPM.</li>
+    <li>The right risk measure for a diversified investor is <strong>beta</strong>, \(\beta_i=\operatorname{Cov}(R_i,R_m)/\operatorname{Var}(R_m)\) - sensitivity to market moves, not total volatility.</li>
+    <li>CAPM: \(\mathbb{E}[R_i]-r_f = \beta_i(\mathbb{E}[R_m]-r_f)\). Expected excess return is beta times the market risk premium.</li>
+    <li>The <strong>Security Market Line</strong> plots expected return against beta; every asset must lie on it in equilibrium (contrast the CML, which uses total risk).</li>
+    <li><strong>Alpha</strong> is return beyond the CAPM prediction - skill, luck, or a missing factor. Only systematic risk is priced; idiosyncratic risk earns nothing.</li>
+  </ul>
+</div>

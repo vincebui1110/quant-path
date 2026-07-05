@@ -1,0 +1,65 @@
+<p>Chương 1 tới 3 coi lợi suất như những lần rút từ một phân phối cố định, quên mất thứ tự. Nhưng lợi suất đến theo <em>thứ tự thời gian</em>, và thứ tự đó mang thông tin: tuần yên tĩnh nối tiếp tuần yên tĩnh, các vụ sụp đổ tụ thành cụm, spread trôi về mức bình thường. Một <strong>chuỗi thời gian</strong> là một dãy quan sát đánh chỉ số theo thời gian, \(x_1, x_2, \dots, x_T\), và chương này bàn về việc mô hình hoá sự phụ thuộc giữa chúng. Việc đầu tiên là biết chuỗi nào ta được phép mô hình hoá - và đó là điều tính dừng quyết định.</p>
+
+<h2>Tính dừng: một thế giới ổn định để mô hình hoá</h2>
+
+<p>Một mô hình học từ quá khứ chỉ hữu ích nếu tương lai tuân theo cùng luật lệ. <strong>Tính dừng yếu (theo hiệp phương sai)</strong> là phiên bản hình thức của "luật lệ không đổi." Một chuỗi \(x_t\) là dừng yếu nếu ba điều sau đúng với mọi \(t\):</p>
+
+<ul>
+  <li>trung bình không đổi: \(\mathbb{E}[x_t] = \mu\), độc lập với thời gian;</li>
+  <li>phương sai không đổi: \(\mathrm{Var}(x_t) = \sigma^2\), hữu hạn và độc lập với thời gian;</li>
+  <li>hiệp phương sai tự thân chỉ phụ thuộc <em>vào độ trễ</em> \(k\), không phụ thuộc bạn đang ở đâu: \(\mathrm{Cov}(x_t, x_{t-k}) = \gamma_k\).</li>
+</ul>
+
+<p>Nói cách khác: chuỗi không có xu hướng, không có độ phân tán thay đổi, và các tương quan nội tại của nó trông giống nhau ở năm 2005 và năm 2025. Tính dừng là điều cho phép ta gộp cả lịch sử để ước lượng một nhúm tham số. Một chuỗi không dừng sẽ rút thảm dưới chân - trung bình bạn ước lượng hôm nay là trung bình sai của ngày mai.</p>
+
+<h2>Tự tương quan và ACF</h2>
+
+<p>Cấu trúc phụ thuộc của một chuỗi dừng được tóm tắt bằng <strong>hàm tự tương quan</strong> (ACF), tương quan của chuỗi với một bản sao trễ của chính nó:</p>
+
+\[ \rho_k = \frac{\mathrm{Cov}(x_t, x_{t-k})}{\mathrm{Var}(x_t)} = \frac{\gamma_k}{\gamma_0}. \]
+
+<p>Ở đây \(\rho_0 = 1\) luôn đúng, và \(\rho_k\) với \(k \ge 1\) cho biết một giá trị \(k\) bước trước còn vang vọng bao nhiêu trong giá trị hôm nay. Vẽ \(\rho_k\) theo \(k\) - đồ thị tương quan (correlogram) - là công cụ chẩn đoán chủ đạo của cả chương này. Nó trả lời: có trí nhớ không, và trí nhớ đó với xa tới đâu?</p>
+
+<h2>Nhiễu trắng: chuẩn mực của không cấu trúc</h2>
+
+<p><strong>Nhiễu trắng</strong> là chuỗi dừng đơn giản nhất: một dãy \(\epsilon_t\) có trung bình 0, phương sai không đổi \(\sigma^2\), và <em>tự tương quan bằng 0 tại mọi độ trễ khác 0</em>. Nó là đổi mới thuần khiết, không dự đoán được - nguyên liệu thô để dựng nên các mô hình ở Bài 2 tới 4. ACF của nó là một đỉnh bằng 1 tại độ trễ 0 và gần như bằng 0 ở mọi nơi khác.</p>
+
+<div class="callout note">
+  <span class="callout-label">Vì sao quan trọng</span>
+  <p>Nhiễu trắng là giả thuyết không. Khi bạn ước lượng một mô hình và xem xét <strong>phần dư</strong> còn lại, bạn muốn chúng trông như nhiễu trắng - ACF phẳng - vì mọi cấu trúc còn sót lại nghĩa là vẫn còn tín hiệu dự đoán được mà mô hình của bạn chưa nắm bắt.</p>
+</div>
+
+<h2>Bước ngẫu nhiên: không dừng do cách dựng</h2>
+
+<p>Giá cổ phiếu được mô tả tốt bằng một <strong>bước ngẫu nhiên</strong>, trong đó giá hôm nay bằng giá hôm qua cộng một cú sốc không dự đoán được:</p>
+
+\[ P_t = P_{t-1} + \epsilon_t, \qquad \epsilon_t \sim \text{nhiễu trắng}. \]
+
+<p>Khai triển từ đầu cho \(P_t = P_0 + \sum_{i=1}^{t}\epsilon_i\), một tổng tích luỹ các cú sốc. Phương sai của nó là \(\mathrm{Var}(P_t) = t\,\sigma^2\) - tăng không giới hạn khi thời gian trôi. Một đại lượng có phương sai phụ thuộc \(t\) vi phạm tính dừng ngay, nên <strong>mức giá không dừng</strong>. Bạn không thể nói một cách có nghĩa về "giá trung bình" hay ước lượng một mô hình ổn định cho nó.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - lấy hiệu cứu nó</span>
+  <p>Lấy hiệu bậc nhất của bước ngẫu nhiên: \(\Delta P_t = P_t - P_{t-1} = \epsilon_t\). Hiệu này <em>chính là</em> cú sốc nhiễu trắng - trung bình 0 không đổi, phương sai \(\sigma^2\) không đổi, tự tương quan bằng 0. Vậy mức giá không dừng nhưng hiệu của nó dừng. Thực tế ta làm việc với log giá và lấy hiệu, vì \(\ln P_t - \ln P_{t-1} = r_t\) đúng là log return của Chương 1. Lấy hiệu của log giá cho ra lợi suất, và lợi suất là chuỗi dừng ta có thể mô hình hoá.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Ý tưởng cốt lõi</span>
+  <p>Mô hình hoá <strong>lợi suất</strong>, không phải giá. Giá là bước ngẫu nhiên không dừng; log return là hiệu (xấp xỉ) dừng của chúng. Mọi thứ ở Chương 4 tới 7 sống trong không gian lợi suất đúng vì lý do này.</p>
+</div>
+
+<h2>Liên hệ thị trường hiệu quả: lợi suất gần như không dự đoán được</h2>
+
+<p>Nếu \(P_t = P_{t-1} + \epsilon_t\) với \(\epsilon_t\) không dự đoán được, thì dự báo tốt nhất cho giá ngày mai đơn giản là giá hôm nay, và lợi suất \(r_t\) có tự tương quan gần như bằng 0. Đây là dấu vân tay thực nghiệm của <strong>hiệu quả thị trường dạng yếu</strong>: ACF của lợi suất cổ phiếu theo ngày không phân biệt được về mặt thống kê với 0 tại gần như mọi độ trễ. Lợi suất quá khứ cho biết rất ít về <em>dấu</em> của lợi suất kế tiếp.</p>
+
+<p>Nhưng "hướng không dự đoán được" không phải là "không có cấu trúc." Lợi suất gần như không tương quan, nhưng <em>độ lớn</em> của chúng phụ thuộc mạnh - ngày lớn nối tiếp ngày lớn. Bình phương hay giá trị tuyệt đối của lợi suất có ACF suy giảm chậm. Khoảng cách giữa một dấu không dự đoán được và một kích cỡ dự đoán được chính là cụm biến động của Chương 2, và mô hình hoá nó là toàn bộ mục đích của ARCH và GARCH ở Bài 3.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Chuỗi thời gian là dữ liệu theo thứ tự thời gian; <strong>tính dừng yếu</strong> nghĩa là trung bình không đổi, phương sai không đổi, và hiệp phương sai tự thân chỉ phụ thuộc độ trễ.</li>
+    <li><strong>ACF</strong> \(\rho_k = \gamma_k/\gamma_0\) tóm tắt trí nhớ; <strong>nhiễu trắng</strong> có tự tương quan bằng 0 tại mọi độ trễ khác 0 và là chuẩn mực cho "không cấu trúc."</li>
+    <li><strong>Bước ngẫu nhiên</strong> \(P_t = P_{t-1}+\epsilon_t\) không dừng ở mức (phương sai tăng theo \(t\)) nhưng dừng ở hiệu bậc nhất.</li>
+    <li>Ta mô hình hoá <strong>lợi suất</strong> (hiệu của log giá) vì chúng dừng; giá thì không.</li>
+    <li>Thị trường hiệu quả hàm ý lợi suất có tự tương quan gần 0 (dấu không dự đoán được) - nhưng độ lớn của chúng vẫn phụ thuộc (cụm biến động), điều các bài sau khai thác.</li>
+  </ul>
+</div>

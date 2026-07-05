@@ -1,0 +1,53 @@
+<p>Chương 1 xây dựng ma trận hiệp phương sai; Chương 2 đo biến động. Giờ ta tiêu chúng. Chương này nói về việc kết hợp tài sản, và nó mở đầu bằng kết quả đã biến lý thuyết danh mục thành một ngành khoa học: <strong>đa dạng hoá</strong>. Bài báo năm 1952 của Harry Markowitz đã biến câu "đừng bỏ hết trứng vào một giỏ" từ minh triết dân gian thành một phương trình - và cho thấy chính xác một giỏ triệt tiêu được bao nhiêu rủi ro, và bao nhiêu thì không bao giờ được.</p>
+
+<h2>Hai loại rủi ro</h2>
+
+<p>Rủi ro của bất kỳ tài sản đơn lẻ nào tách thành hai phần. Rủi ro <strong>riêng lẻ</strong> (idiosyncratic, hay đặc thù) là phần thuộc riêng tài sản đó: một vụ cháy nhà máy, một vụ kiện, một quý lợi nhuận hụt bất ngờ. Rủi ro <strong>hệ thống</strong> (systematic, hay thị trường) là phần nó chia sẻ với mọi thứ khác: suy thoái, cú sốc lãi suất, một đợt bán tháo toàn thị trường. Sự phân biệt này quan trọng vì hai loại hành xử hoàn toàn khác nhau khi bạn gộp tài sản lại.</p>
+
+<div class="callout key">
+  <span class="callout-label">Ý tưởng trung tâm</span>
+  <p>Các rủi ro riêng lẻ gần như độc lập giữa các tài sản, nên chúng triệt tiêu một phần khi kết hợp. Rủi ro hệ thống là chung cho mọi tài sản, nên nó không bao giờ triệt tiêu - gộp lại chỉ lấy trung bình nó một lần nữa. Đa dạng hoá loại bỏ loại thứ nhất và để lại loại thứ hai.</p>
+</div>
+
+<h2>Danh mục trọng số bằng nhau, viết tường minh</h2>
+
+<p>Lấy \(n\) tài sản, bỏ trọng số bằng nhau \(1/n\) vào mỗi cái, và để đại số gọn gàng, giả sử mọi tài sản có cùng phương sai \(\sigma^2\) và mọi cặp riêng biệt có cùng hiệp phương sai \(c\). Phương sai danh mục là dạng toàn phương \(\mathbf{w}^\top \Sigma\, \mathbf{w}\) từ Chương 1. Nó có \(n\) số hạng đường chéo (phương sai) và \(n(n-1)\) số hạng ngoài đường chéo (hiệp phương sai), mỗi cái mang trọng số \((1/n)^2\):</p>
+
+\[ \sigma_p^2 = n\cdot\frac{1}{n^2}\,\sigma^2 + n(n-1)\cdot\frac{1}{n^2}\,c = \frac{\sigma^2}{n} + \left(1 - \frac{1}{n}\right)c. \]
+
+<p>Hãy đọc hai số hạng này thật chậm, vì toàn bộ lý thuyết đa dạng hoá nằm ở đây. Số hạng đầu, \(\sigma^2/n\), là đóng góp <strong>riêng lẻ</strong>. Nó co như \(1/n\): gấp đôi số mã thì giảm một nửa. Số hạng thứ hai, \((1-1/n)\,c\), là đóng góp <strong>hệ thống</strong>. Nó <em>tăng</em> tới hiệp phương sai trung bình \(c\) khi \(n\) lớn.</p>
+
+<h2>Giới hạn không bao giờ về 0</h2>
+
+<p>Cho \(n \to \infty\). Số hạng đầu biến mất và số hạng thứ hai tiến tới \(c\):</p>
+
+\[ \lim_{n\to\infty}\sigma_p^2 = c = \bar{\rho}\,\sigma^2, \]
+
+<p>trong đó \(\bar\rho\) là tương quan từng cặp trung bình (vì \(c = \bar\rho\,\sigma^2\) dưới giả định phương sai bằng nhau của ta). Dù bạn sở hữu bao nhiêu tài sản, phương sai danh mục không thể xuống dưới <strong>hiệp phương sai trung bình</strong>. Sàn đó là rủi ro hệ thống, và đó là lý do một danh mục cổ phiếu đa dạng hoá hoàn toàn vẫn mất tiền khi sụp đổ: bạn đã đa dạng hoá đi nhiễu riêng của từng công ty, nhưng nhân tố thị trường chung vẫn còn.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - nhiễu chết nhanh cỡ nào</span>
+  <p>Giả sử mỗi cổ phiếu có biến động \(\sigma = 30\%\) (nên \(\sigma^2 = 0.09\)) và mọi cặp tương quan ở \(\bar\rho = 0.3\), cho \(c = 0.3 \times 0.09 = 0.027\). Với một cổ phiếu, \(\sigma_p^2 = 0.09\), nên \(\sigma_p = 30\%\). Với \(n=10\): \(\sigma_p^2 = 0.09/10 + 0.9\times0.027 = 0.009 + 0.0243 = 0.0333\), nên \(\sigma_p \approx 18.3\%\). Với \(n=100\): \(\sigma_p^2 = 0.0009 + 0.99\times0.027 \approx 0.0276\), nên \(\sigma_p \approx 16.6\%\). Sàn là \(\sqrt{0.027} \approx 16.4\%\). Đi từ 1 lên 10 cổ phiếu cắt rủi ro từ 30% xuống 18%; đi từ 10 lên 100 gần như không nhúc nhích. Phần lớn lợi ích tới trong 20-30 mã đầu tiên.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Tương quan đặt sàn</span>
+  <p>Sàn không đa dạng hoá được là \(\sqrt{\bar\rho}\,\sigma\). Nếu các tài sản thực sự không tương quan (\(\bar\rho = 0\)), sàn sẽ bằng 0 và đủ mã sẽ loại bỏ mọi rủi ro. Tài sản thực chia sẻ chung nền kinh tế, nên \(\bar\rho > 0\) và tồn tại một sàn cứng. Trong khủng hoảng \(\bar\rho\) nhảy về 1 (cảnh báo ở Chương 1), nâng sàn đúng lúc bạn muốn nó thấp.</p>
+</div>
+
+<h2>Vì sao đây là "bữa trưa miễn phí duy nhất"</h2>
+
+<p>Nhớ từ Chương 1 rằng lợi suất kỳ vọng của danh mục là bình quân gia quyền thuần tuý, \(\mathbb{E}[R_p] = \sum_i w_i\,\mathbb{E}[R_i]\) - nó hoàn toàn không phụ thuộc tương quan. Nhưng rủi ro <em>thì</em> nhỏ hơn bình quân gia quyền các rủi ro bất cứ khi nào tương quan dưới một. Vậy kết hợp tài sản hạ phương sai mà không hạ lợi suất kỳ vọng: bạn được cái gì đó (ít rủi ro hơn) mà không mất gì (không từ bỏ lợi suất). Đây là hiểu biết của nhà kinh tế đoạt giải Nobel Harry Markowitz, và là lý do đa dạng hoá được gọi là bữa trưa miễn phí duy nhất trong tài chính.</p>
+
+<p>Có một điểm gài, và nó là chủ đề của cả chương này: bữa trưa miễn phí chỉ bao gồm rủi ro <em>riêng lẻ</em>. Rủi ro hệ thống không thể đa dạng hoá đi, nên nếu thị trường sẽ đền bù cho rủi ro nào, thì chỉ có thể là nó. Chỉ một suy nghĩ đó dẫn thẳng tới CAPM ở Bài 5. Nhưng trước hết, ta làm rõ sự đánh đổi với chỉ hai tài sản, và bạn có thể tự xem tương quan uốn đường cong trong bộ mô phỏng danh mục ở Phòng thực hành.</p>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Rủi ro tài sản phân rã thành rủi ro <strong>riêng lẻ</strong> đa dạng hoá được và rủi ro <strong>hệ thống</strong> không đa dạng hoá được.</li>
+    <li>Với danh mục \(n\) tài sản trọng số bằng nhau, \(\sigma_p^2 = \dfrac{\sigma^2}{n} + \left(1-\dfrac{1}{n}\right)c\): số hạng đầu co như \(1/n\), số hạng thứ hai tiến tới hiệp phương sai trung bình \(c\).</li>
+    <li>Khi \(n\to\infty\), phương sai danh mục tiến tới \(c = \bar\rho\,\sigma^2\), một sàn cứng đặt bởi tương quan trung bình - không phải 0.</li>
+    <li>Phần lớn lợi ích đa dạng hoá tới trong 20-30 mã không tương quan đầu tiên; thêm nữa gần như không giúp gì.</li>
+    <li>Đa dạng hoá hạ rủi ro mà không hạ lợi suất kỳ vọng - "bữa trưa miễn phí duy nhất" - nhưng nó chỉ loại rủi ro riêng lẻ. Rủi ro hệ thống là phần còn lại để được định giá.</li>
+  </ul>
+</div>

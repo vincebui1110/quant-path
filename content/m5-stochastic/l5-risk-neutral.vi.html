@@ -1,0 +1,62 @@
+<p>Ta đã dựng xong bộ máy - chuyển động Brown, GBM, bổ đề Ito, các SDE. Giờ đến phần thưởng khái niệm làm cho việc định giá phái sinh khả thi: ý tưởng rằng dưới một độ đo xác suất được chọn khéo, giá của một phái sinh chỉ là <strong>giá trị kỳ vọng đã chiết khấu của payoff</strong>. Hai ý tưởng mở khoá điều này: <strong>martingale</strong> và <strong>độ đo trung hoà rủi ro</strong>. Bài này cố ý đặt trực giác lên trước; các định lý nặng được phát biểu, không chứng minh, và nó chuẩn bị cho Black-Scholes ở Chương 6.</p>
+
+<h2>Martingale: trò chơi công bằng</h2>
+
+<p>Một quá trình ngẫu nhiên \(M_t\) là một <strong>martingale</strong> nếu giá trị tương lai kỳ vọng của nó, cho trước mọi thứ đã biết tới hiện tại, bằng giá trị hiện tại:</p>
+
+\[ \mathbb{E}\big[M_t \,\big|\, \mathcal{F}_s\big] = M_s \qquad \text{với mọi } s < t, \]
+
+<p>trong đó \(\mathcal{F}_s\) ký hiệu toàn bộ thông tin có được tại thời điểm \(s\). Nói thẳng: dự báo tốt nhất về ngày mai là hôm nay. Một martingale là một <strong>trò chơi công bằng</strong> - nó không có drift dự đoán được lên hay xuống. Điều then chốt, điều này không có nghĩa nó bình lặng: một martingale có thể biến động dữ dội. Nó chỉ đơn giản không có xu hướng khai thác được. Chuyển động Brown chuẩn \(W_t\) là martingale nguyên mẫu, vì \(\mathbb{E}[W_t \mid \mathcal{F}_s] = W_s\).</p>
+
+<div class="callout note">
+  <span class="callout-label">Martingale và drift</span>
+  <p>GBM với \(\mu > 0\) <em>không</em> phải martingale - giá trị kỳ vọng của nó tăng theo \(e^{\mu t}\). Nhưng một cổ phiếu có drift không phải bữa trưa miễn phí, vì bản thân tiền cũng sinh lãi phi rủi ro \(r\). Câu hỏi đúng là liệu giá <em>đã chiết khấu</em> có phải trò chơi công bằng không. Đó là chỗ độ đo trung hoà rủi ro bước vào.</p>
+</div>
+
+<h2>Chiết khấu và ý tưởng phi chênh lệch</h2>
+
+<p>Một đồng hôm nay đáng giá hơn một đồng ngày mai vì tiền mặt có thể sinh lãi phi rủi ro \(r\). Để so sánh giá trị qua thời gian ta <strong>chiết khấu</strong>: một payoff \(X\) tại thời điểm \(T\) đáng giá \(e^{-rT}X\) hôm nay. Nguyên lý nền tảng của định giá là <strong>phi chênh lệch (no arbitrage)</strong> - không có chiến lược nào biến số tiền bằng 0 thành lợi nhuận dương bảo đảm. Đáng chú ý, phi chênh lệch tương đương với sự tồn tại của một độ đo xác suất mà dưới đó mọi giá tài sản đã chiết khấu đều là martingale. Đây là <strong>Định lý Cơ bản của Định giá Tài sản</strong>.</p>
+
+<h2>Độ đo trung hoà rủi ro Q</h2>
+
+<p>Dưới độ đo thế giới thực \(P\), một cổ phiếu drift theo lợi suất kỳ vọng \(\mu\) của nó, thứ nhúng sở thích rủi ro của nhà đầu tư và khó ước lượng. Mẹo là chuyển sang một độ đo xác suất khác, nhân tạo \(Q\) - <strong>độ đo trung hoà rủi ro</strong> - mà dưới đó giá cổ phiếu đã chiết khấu là một martingale. Làm vậy thay drift \(\mu\) bằng lãi suất phi rủi ro \(r\):</p>
+
+\[ \text{dưới } P:\quad dS = \mu S\,dt + \sigma S\,dW, \qquad\longrightarrow\qquad \text{dưới } Q:\quad dS = r S\,dt + \sigma S\,d\widetilde{W}. \]
+
+<p>Biến động \(\sigma\) <em>không đổi</em>; chỉ drift dời từ \(\mu\) sang \(r\). Cơ chế làm điều này chặt chẽ là <strong>định lý Girsanov</strong>, cho thấy bạn có thể đổi drift của một chuyển động Brown bằng cách gia quyền lại xác suất, với cái giá là đưa vào một chuyển động Brown mới \(\widetilde{W}\) dưới \(Q\). Ta sẽ không chứng minh nó; trực giác mới là điều quan trọng.</p>
+
+<div class="callout key">
+  <span class="callout-label">Girsanov, trong một câu</span>
+  <p>Định lý Girsanov cho phép bạn đổi <strong>drift</strong> của một quá trình (nhưng không bao giờ đổi biến động) bằng cách chuyển sang một độ đo xác suất tương đương. Dời từ \(P\) sang \(Q\) hoán đổi drift thế giới thực \(\mu\) lấy lãi suất phi rủi ro \(r\), vì dưới \(Q\) mọi tài sản phải sinh lãi \(r\) trung bình để thị trường phi chênh lệch.</p>
+</div>
+
+<h2>Vì sao định giá trung hoà rủi ro vận hành</h2>
+
+<p>Dưới \(Q\), giá đã chiết khấu \(e^{-rt}S_t\) là một martingale, nên giá trị chiết khấu tương lai kỳ vọng của nó bằng giá hôm nay. Điều tương tự đúng cho bất kỳ phái sinh nào viết trên \(S\). Do đó giá trị hôm nay của một phái sinh trả \(\text{Payoff}(S_T)\) tại thời điểm \(T\) đơn giản là</p>
+
+\[ V_0 = e^{-rT}\,\mathbb{E}^{Q}\!\big[\text{Payoff}(S_T)\big]. \]
+
+<p>Đọc kỹ điều này: giá là kỳ vọng của payoff dưới \(Q\), chiết khấu ở lãi suất phi rủi ro. Drift thế giới thực \(\mu\) - và cùng với nó khẩu vị rủi ro của mọi nhà đầu tư - đã hoàn toàn biến mất khỏi công thức. Đây là lý do nó được gọi là <em>trung hoà rủi ro</em>: ta định giá như thể nhà đầu tư không đòi thêm lợi suất cho rủi ro, và câu trả lời vẫn đúng, vì lập luận phòng hộ đứng sau nó loại bỏ rủi ro hoàn toàn.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - định giá một quyền lợi đơn giản dưới Q</span>
+  <p>Giả sử một hợp đồng trả đúng \(S_T\) tại thời điểm \(T\) (một quyền lợi kiểu forward trên chính cổ phiếu). Dưới \(Q\), \(S_T = S_0\,e^{(r - \sigma^2/2)T + \sigma\widetilde{W}_T}\), và bằng cùng kỳ vọng log-chuẩn như Bài 2, \(\mathbb{E}^{Q}[S_T] = S_0 e^{rT}\) - chú ý drift bây giờ là \(r\), không phải \(\mu\). Chiết khấu,</p>
+  \[ V_0 = e^{-rT}\,\mathbb{E}^{Q}[S_T] = e^{-rT}\cdot S_0 e^{rT} = S_0. \]
+  <p>Giá trị hôm nay của việc nhận cổ phiếu tại \(T\) chỉ là \(S_0\) - đúng giá hiện tại của nó, như phi chênh lệch đòi hỏi (bỏ qua cổ tức). Bộ máy tái tạo câu trả lời hiển nhiên, một dấu hiệu yên tâm rằng nó được thiết lập đúng. Với một quyền chọn thực sự, payoff phi tuyến (vd \(\max(S_T - K, 0)\)), và tính \(\mathbb{E}^Q\) của log-chuẩn đó chính là điều cho ra công thức Black-Scholes.</p>
+</div>
+
+<div class="callout warn">
+  <span class="callout-label">Một hiểu lầm phổ biến</span>
+  <p>Độ đo trung hoà rủi ro \(Q\) không phải tuyên bố rằng nhà đầu tư thật sự bàng quan với rủi ro - họ không hề. \(Q\) là một công cụ tính toán, một độ đo tương đương cho <em>giá</em> đúng vì các giá đó bị ép buộc bởi phòng hộ và phi chênh lệch. Đừng dùng \(Q\) để dự báo xác suất thế giới thực hay lợi suất kỳ vọng; cho việc đó bạn cần độ đo thực \(P\). Nhầm lẫn hai cái là một lỗi kinh điển và tốn kém.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>Một martingale thoả \(\mathbb{E}[M_t \mid \mathcal{F}_s] = M_s\) - trò chơi công bằng không có drift dự đoán được, dù có thể rất biến động.</li>
+    <li>Phi chênh lệch tương đương với sự tồn tại của một độ đo làm mọi giá tài sản đã chiết khấu thành martingale (Định lý Cơ bản của Định giá Tài sản).</li>
+    <li>Dưới độ đo trung hoà rủi ro \(Q\), drift đổi từ \(\mu\) sang lãi suất phi rủi ro \(r\); biến động \(\sigma\) không đổi (Girsanov).</li>
+    <li>Giá một phái sinh là payoff kỳ vọng trung hoà rủi ro đã chiết khấu: \(V_0 = e^{-rT}\mathbb{E}^{Q}[\text{Payoff}(S_T)]\) - drift thế giới thực biến mất.</li>
+    <li>\(Q\) là công cụ định giá, không phải dự báo xác suất thực; áp nó cho một payoff phi tuyến cho ra Black-Scholes (Chương 6).</li>
+  </ul>
+</div>

@@ -1,0 +1,58 @@
+<p>Before any mathematics, it helps to know what quantitative finance is actually <em>for</em>. A <strong>quant</strong> - a quantitative analyst - uses mathematics, statistics, and code to answer three recurring questions: <strong>what is this worth</strong>, <strong>how risky is it</strong>, and <strong>how should I position</strong>. This course builds, from the ground up, the toolkit needed to answer all three.</p>
+
+<h2>The one idea underneath everything: uncertainty is the subject</h2>
+
+<p>A physicist can often predict where a ball will land. A quant almost never predicts where a price will land - and, crucially, does not try to. The entire discipline is built on treating a future price or return as a <strong>random variable</strong>: an object we describe by its <em>distribution</em> of possible values, not by a single forecast.</p>
+
+<p>This reframing is the whole game. Once a return is a distribution rather than a number, questions that sounded impossible become answerable:</p>
+
+<ul>
+  <li><strong>Pricing</strong> - what is a fair price for a contract whose payoff depends on an uncertain future price? (Modules 5-6.)</li>
+  <li><strong>Risk</strong> - how large a loss should I be prepared for, and how often? (Module 7.)</li>
+  <li><strong>Allocation</strong> - given many uncertain assets, what mix gives the best return for the risk taken? (Module 3.)</li>
+</ul>
+
+<div class="callout key">
+  <span class="callout-label">Key idea</span>
+  <p>Quantitative finance does not remove uncertainty; it <em>measures</em> it and makes decisions that are optimal given it. The output of a model is rarely "the price will be X" - it is "the distribution of outcomes looks like this, so here is a fair price / a prudent risk limit / an efficient allocation."</p>
+</div>
+
+<h2>The landscape: where quants sit</h2>
+
+<p>The word "quant" covers several distinct jobs. Knowing them helps you see where each part of this course points.</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Role</th><th>Central question</th><th>Course modules</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Derivatives / pricing quant</strong></td><td>What is this option or structured product worth, and how do I hedge it?</td><td>5, 6</td></tr>
+    <tr><td><strong>Risk quant</strong></td><td>How much could the book lose, and is that within limits?</td><td>2, 7</td></tr>
+    <tr><td><strong>Buy-side / systematic trader</strong></td><td>What signal predicts returns, and how do I size and test it?</td><td>3, 4, 8</td></tr>
+    <tr><td><strong>Portfolio / asset manager</strong></td><td>How do I combine assets to maximize return per unit of risk?</td><td>3</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>The professional habit: model humility</h2>
+
+<p>Every model in this course is a deliberate simplification of a messier reality. The statistician George Box put it best: <em>all models are wrong, but some are useful</em>. A model's value is not that it is true, but that it is a disciplined, checkable way to reason - and that its assumptions are stated clearly enough that you know when to stop trusting it.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - reading a small edge</span>
+  <p>Your model prices an option at $5.00; the market quotes $5.02. Is that a 0.4% profit waiting to be taken? Almost certainly not. Before believing the market is "wrong," a quant checks: did I use the right volatility? Did I account for dividends and funding costs? Is the quote even executable in size? Nine times out of ten a small gap is a flaw in <em>your</em> assumptions, not free money. The reflex to suspect your own model first is what separates a professional from a gambler.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">What comes next</span>
+  <p>The rest of Module 1 builds the language of uncertainty precisely: how to measure a return (Lesson 2), how random variables encode expectation and spread (Lesson 3), which distributions describe markets and how they mislead (Lesson 4), how assets move together (Lesson 5), and how to estimate any of this from limited data without fooling yourself (Lesson 6).</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>A quant models the <strong>distribution</strong> of future returns rather than predicting a single value.</li>
+    <li>That reframing turns pricing, risk, and allocation into answerable, quantitative questions.</li>
+    <li>"Quant" spans pricing, risk, systematic trading, and portfolio management - this course touches all four.</li>
+    <li>Model humility - suspecting your own assumptions first - is the core professional skill.</li>
+  </ul>
+</div>

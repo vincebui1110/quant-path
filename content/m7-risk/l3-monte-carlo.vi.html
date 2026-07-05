@@ -1,0 +1,64 @@
+<p>VaR tham số ở Bài 1 chỉ hoạt động khi danh mục tuyến tính và lợi suất chuẩn. Các sổ thực chứa quyền chọn, chi trả có cấu trúc, và những nhân tố đuôi dày phá vỡ cả hai giả định. <strong>Mô phỏng Monte-Carlo</strong> né tránh hoàn toàn phần đại số: thay vì giải ra phân vị lỗ, bạn <em>sinh ra</em> hàng nghìn tương lai khả dĩ, định giá lại danh mục trong từng cái, và đơn giản nhìn vào phân phối bạn vừa dựng.</p>
+
+<h2>Công thức bốn bước</h2>
+
+<p>Rủi ro Monte-Carlo là một vòng lặp qua một số lượng lớn kịch bản \(M\) (thường \(10^4\) đến \(10^6\)):</p>
+
+<ol>
+  <li><strong>Rút nhân tố rủi ro.</strong> Lấy mẫu lợi suất hoặc cú sốc của mọi nhân tố rủi ro - cổ phiếu, lãi suất, ngoại hối - từ một phân phối đã chọn, tôn trọng sự phụ thuộc giữa chúng.</li>
+  <li><strong>Định giá lại.</strong> Định giá lại toàn danh mục dưới từng kịch bản đã rút, dùng mô hình định giá đầy đủ cho công cụ phi tuyến (một quyền chọn được định giá lại, không chỉ xấp xỉ delta).</li>
+  <li><strong>Tính P&L.</strong> Trừ đi giá trị hôm nay để có lãi hoặc lỗ mô phỏng cho từng kịch bản.</li>
+  <li><strong>Đọc phân vị.</strong> Sắp xếp \(M\) khoản lỗ mô phỏng và lấy phân vị thực nghiệm - phân vị thứ 1 cho VaR 99%, và trung bình phần đuôi vượt qua nó cho ES.</li>
+</ol>
+
+<h2>Rút tương quan với thừa số Cholesky</h2>
+
+<p>Các nhân tố rủi ro di chuyển cùng nhau, nên các lần rút ở bước 1 phải mang đúng tương quan. Đây chính là chỗ ma trận hiệp phương sai \(\Sigma\) ở Chương 1 trở lại. <strong>Phân rã Cholesky</strong> tách \(\Sigma\) thành một ma trận tam giác dưới \(L\) với</p>
+
+\[ \Sigma = L\,L^{\top}. \]
+
+<p>Để sinh một vector lợi suất tương quan, rút một vector \(\mathbf{z}\) gồm các số chuẩn tắc độc lập và biến đổi nó:</p>
+
+\[ \mathbf{r} = \boldsymbol{\mu} + L\,\mathbf{z}, \qquad \text{sao cho}\quad \text{Cov}(\mathbf{r}) = L\,\mathbb{E}[\mathbf{z}\mathbf{z}^{\top}]\,L^{\top} = L\,L^{\top} = \Sigma. \]
+
+<p>Các cú sốc độc lập \(\mathbf{z}\) đi vào; các đồng biến động tương quan, thực tế đi ra. Rút \(M\) vector như vậy và bạn có \(M\) kịch bản tôn trọng cấu trúc tương quan của thị trường.</p>
+
+<div class="callout key">
+  <span class="callout-label">Ý tưởng cốt lõi</span>
+  <p>Monte-Carlo không cần một công thức cho phân phối lỗ - nó <em>lấy mẫu</em> phân phối đó. Bất cứ thứ gì bạn định giá được, bạn mô phỏng được: quyền chọn phi tuyến, chi trả phụ thuộc đường đi, và phân phối lợi suất phi chuẩn đều vừa với cùng một vòng lặp.</p>
+</div>
+
+<h2>Ưu điểm và cái giá</h2>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Ưu điểm</th><th>Cái giá và cạm bẫy</th></tr></thead>
+  <tbody>
+    <tr><td>Xử lý phi tuyến (quyền chọn, độ lồi) bằng định giá lại đầy đủ.</td><td>Nặng tính toán: định giá lại đầy đủ một sổ lớn qua \(10^6\) đường đi rất tốn kém.</td></tr>
+    <tr><td>Phân phối đầu vào bất kỳ - đuôi dày, lệch, chuyển chế độ.</td><td><strong>Rủi ro mô hình</strong>: đầu ra chỉ tốt bằng phân phối bạn giả định. Rác vào, rác ra.</td></tr>
+    <tr><td>Tự nhiên cho ra cả phân phối lỗ, nên VaR và ES có được miễn phí.</td><td>Sai số lấy mẫu: ước lượng phân vị dao động; ước lượng đuôi cần nhiều đường đi.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Sai số lấy mẫu đó co lại chậm - như \(1/\sqrt{M}\), đúng thứ thuế \(\sqrt{n}\) ở Chương 1. Các kỹ thuật <strong>giảm phương sai</strong> (biến đối ngẫu, lấy mẫu quan trọng, biến kiểm soát) mua độ chính xác mà không đơn thuần ném thêm đường đi vào bài toán; lấy mẫu quan trọng (importance sampling) đặc biệt giá trị cho phần đuôi sâu, nơi lấy mẫu ngây thơ hiếm khi rơi trúng.</p>
+
+<div class="example">
+  <span class="example-label">Ví dụ - phác thảo VaR Monte-Carlo hai tài sản</span>
+  <p>Một sổ $10 triệu giữ hai tài sản tương quan, với biến động ngày 2% và 3% và tương quan 0.5. Dựng \(\Sigma\), lấy thừa số Cholesky \(L\) của nó, và với mỗi trong \(M = 100.000\) đường đi: rút \(\mathbf{z} = (z_1, z_2)\) chuẩn tắc độc lập, đặt \(\mathbf{r} = L\mathbf{z}\), tính lợi suất danh mục \(w_1 r_1 + w_2 r_2\) và từ đó P&L bằng đô la. Sắp xếp 100.000 khoản lỗ; cái xấu thứ 1.000 là VaR 99%, và trung bình 1.000 cái xấu nhất là ES 99%. Đổi các lần rút chuẩn sang phân phối \(t\) đuôi dày và chạy lại - VaR đuôi nhảy vọt, mà không đổi bộ máy. Sự linh hoạt đó chính là điểm cốt yếu.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Cùng động cơ với Phòng thực hành</span>
+  <p>Bộ mô phỏng GBM trong <strong>Practice Lab (Phòng thực hành)</strong> là một động cơ Monte-Carlo: nó rút các cú sốc chuẩn ngẫu nhiên và tiến hoá giá theo từng đường đi (Chương 5). Monte-Carlo rủi ro là cùng ý tưởng nhắm vào phân vị lỗ thay vì một đường giá - rút, tiến hoá hoặc định giá lại, và đọc phân phối. Hiểu một cái là hiểu cái kia.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Ý chính cần nhớ</h3>
+  <ul>
+    <li>VaR Monte-Carlo: rút nhiều kịch bản, định giá lại danh mục trong từng cái, đọc phân vị của phân phối lỗ mô phỏng.</li>
+    <li>Tương quan hoá các lần rút bằng thừa số Cholesky \(L\) của \(\Sigma\) (Chương 1): \(\mathbf{r} = \boldsymbol{\mu} + L\mathbf{z}\).</li>
+    <li>Ưu điểm: chi trả phi tuyến và phân phối bất kỳ. Cái giá: thời gian tính toán, rủi ro mô hình, và sai số lấy mẫu \(1/\sqrt{M}\) - giảm bằng các phương pháp giảm phương sai.</li>
+    <li>Đó là cùng động cơ với bộ mô phỏng GBM của Practice Lab, nhắm vào phân phối lỗ.</li>
+  </ul>
+</div>

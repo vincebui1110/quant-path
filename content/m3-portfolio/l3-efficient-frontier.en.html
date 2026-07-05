@@ -1,0 +1,55 @@
+<p>With two assets the set of portfolios was a single curve. With \(n\) assets it fills a whole region, and the interesting portfolios live on its boundary. This lesson generalizes the two-asset trade-off to many assets, defines the <strong>efficient frontier</strong>, states the optimization that produces it, and ends with the sober warning every practitioner learns the hard way: the frontier is only as trustworthy as the numbers you feed it.</p>
+
+<h2>From two assets to the feasible set</h2>
+
+<p>With \(n\) assets, a portfolio is a weight vector \(\mathbf{w}=(w_1,\dots,w_n)\) with \(\sum_i w_i = 1\). Its expected return and variance use the objects from Module 1:</p>
+
+\[ \mathbb{E}[R_p] = \mathbf{w}^\top\boldsymbol{\mu}, \qquad \sigma_p^2 = \mathbf{w}^\top\Sigma\,\mathbf{w}, \]
+
+<p>where \(\boldsymbol\mu\) is the vector of expected returns and \(\Sigma\) the covariance matrix. As you vary the weights over every allowed combination, the points \((\sigma_p,\ \mathbb{E}[R_p])\) sweep out a solid region in risk-return space - the <strong>feasible set</strong>. Its left boundary is a bullet-shaped curve; everything to the right of that boundary is achievable, everything to the left is impossible.</p>
+
+<h2>The efficient frontier</h2>
+
+<p>Most of the feasible set is junk. If two portfolios have the same risk but one has a higher expected return, no rational investor holds the lower one - it is <strong>dominated</strong>. Strip away every dominated portfolio and what remains is the <strong>efficient frontier</strong>: the upper edge of the feasible bullet.</p>
+
+<div class="callout key">
+  <span class="callout-label">Definition</span>
+  <p>A portfolio is <strong>efficient</strong> if no other feasible portfolio offers a higher expected return for the same risk (equivalently, lower risk for the same expected return). The efficient frontier is the set of all such portfolios - the upper-left boundary of the feasible region.</p>
+</div>
+
+<p>The leftmost tip of the bullet is the <strong>global minimum-variance portfolio</strong> (GMVP): the single portfolio with the lowest possible variance among all combinations of the \(n\) assets. It marks where the efficient frontier begins - portfolios below it on the bullet's lower edge are inefficient, because you can get the same risk with more return by moving straight up.</p>
+
+<h2>The optimization behind the curve</h2>
+
+<p>Each point on the frontier solves a constrained optimization: minimize variance for a chosen target return \(\mu^\ast\). Formally,</p>
+
+\[ \min_{\mathbf{w}}\ \tfrac12\,\mathbf{w}^\top\Sigma\,\mathbf{w} \quad\text{subject to}\quad \mathbf{w}^\top\boldsymbol\mu = \mu^\ast,\ \ \mathbf{w}^\top\mathbf{1} = 1. \]
+
+<p>The first constraint pins the expected return to the target; the second forces the weights to sum to one (fully invested). This is a quadratic objective with linear constraints, so it is solved with a <strong>Lagrangian</strong>: attach a multiplier to each constraint, differentiate, and solve a linear system. Sweeping the target \(\mu^\ast\) across its range traces out the entire frontier - one solve per point. (The GMVP is the special case where you drop the return constraint and minimize variance alone.)</p>
+
+<div class="example">
+  <span class="example-label">Worked example - reading the Lagrangian</span>
+  <p>The Lagrangian is \(\mathcal{L} = \tfrac12\mathbf{w}^\top\Sigma\mathbf{w} - \lambda(\mathbf{w}^\top\boldsymbol\mu - \mu^\ast) - \gamma(\mathbf{w}^\top\mathbf{1} - 1)\). Setting \(\partial\mathcal{L}/\partial\mathbf{w}=\mathbf{0}\) gives \(\Sigma\mathbf{w} = \lambda\boldsymbol\mu + \gamma\mathbf{1}\), so \(\mathbf{w} = \Sigma^{-1}(\lambda\boldsymbol\mu + \gamma\mathbf{1})\). You never need to memorize the closed form - the point is structural: the optimal weights are the inverse covariance matrix \(\Sigma^{-1}\) applied to a blend of expected returns and a constant. That \(\Sigma^{-1}\) is exactly why the answer is so sensitive to the inputs, as we see next.</p>
+</div>
+
+<h2>The estimation-error warning</h2>
+
+<p>On paper the frontier is elegant. In practice it is treacherous, and the reason is the \(\Sigma^{-1}\) above. Markowitz optimization takes your estimates of \(\boldsymbol\mu\) and \(\Sigma\) as if they were the truth - but they are noisy sample statistics. Expected returns especially are estimated with enormous standard errors (Module 1: \(\text{SE}=\sigma/\sqrt{n}\)). The optimizer cannot tell signal from noise, so it piles weight onto whatever asset merely <em>looks</em> best in-sample, often taking large long and short positions that reverse completely when you re-estimate on new data.</p>
+
+<div class="callout warn">
+  <span class="callout-label">Error-maximizer</span>
+  <p>Because it aggressively exploits the most extreme (and least reliable) estimates, the mean-variance optimizer has been called an "error-maximizer." Tiny changes in the inputs can swing the optimal weights wildly. This is why practitioners impose no-short constraints, shrink the estimates toward a prior, use robust or Bayesian methods, or fall back on the humble equal-weight (\(1/n\)) and minimum-variance portfolios - which, needing no expected-return estimates, often beat the "optimal" one out of sample.</p>
+</div>
+
+<p>None of this means the theory is wrong; it means the frontier is a map drawn with an uncertain pen. Markowitz (1952) earned a Nobel Prize for the framework, and it remains the language of portfolio construction - but respected practitioners treat its outputs as a starting point to be constrained and stress-tested, not an oracle. Next we add a risk-free asset and discover that the entire frontier can be improved upon with a single straight line.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>With \(n\) assets, \(\mathbb{E}[R_p]=\mathbf{w}^\top\boldsymbol\mu\) and \(\sigma_p^2=\mathbf{w}^\top\Sigma\mathbf{w}\); all feasible portfolios fill a bullet-shaped region.</li>
+    <li>The <strong>efficient frontier</strong> is its upper-left edge: maximum expected return for each level of risk. Dominated portfolios below it are ignored.</li>
+    <li>The <strong>global minimum-variance portfolio</strong> is the leftmost tip, where the efficient frontier begins.</li>
+    <li>Each frontier point solves \(\min \mathbf{w}^\top\Sigma\mathbf{w}\) s.t. a target return and \(\mathbf{w}^\top\mathbf{1}=1\), via a Lagrangian; the solution involves \(\Sigma^{-1}\).</li>
+    <li>Markowitz optimization is extremely sensitive to estimation error - an "error-maximizer" - so constraints, shrinkage, and simple \(1/n\) rules are used to tame it.</li>
+  </ul>
+</div>

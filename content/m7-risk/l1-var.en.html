@@ -1,0 +1,67 @@
+<p>Everything so far has described how returns behave. Risk management asks a blunter question: <em>how much could I lose, how likely is it, and can I survive it?</em> The industry's first standard answer was <strong>Value at Risk</strong> (VaR) - a single number that tries to summarize the downside of a whole portfolio. It is imperfect, but it is where the professional conversation about loss begins.</p>
+
+<h2>What VaR actually says</h2>
+
+<p>VaR fixes a confidence level \(c\) (say 99%) and a horizon \(h\) (say 1 day) and reports the loss that will <em>not</em> be exceeded with probability \(c\). Formally, if \(L\) is the loss over the horizon, the VaR at confidence \(c\) is the smallest threshold \(\ell\) such that</p>
+
+\[ \mathbb{P}(L \le \ell) = c, \qquad \text{equivalently} \qquad \mathbb{P}(L > \text{VaR}) = 1 - c. \]
+
+<p>So a <strong>1-day 99% VaR of $1M</strong> means: on a typical day the loss should stay under $1M, and only about 1 day in 100 should the loss exceed it. VaR is a <em>quantile</em> of the loss distribution, nothing more.</p>
+
+<div class="callout warn">
+  <span class="callout-label">What VaR does not tell you</span>
+  <p>VaR is a threshold, not a worst case. It is silent about <em>how bad</em> the loss is on the 1% of days that breach it - $1.1M or $50M look identical to VaR. That blind spot is the whole motivation for Expected Shortfall in the next lesson.</p>
+</div>
+
+<h2>Three ways to compute it</h2>
+
+<p><strong>(a) Parametric (variance-covariance) VaR.</strong> Assume portfolio returns are normal with mean \(\mu\) and volatility \(\sigma\) over the horizon. The loss quantile is then a simple formula. Let \(z_{\alpha}\) be the standard-normal quantile for the tail probability \(\alpha = 1-c\) (with \(z_{\alpha} > 0\) for a lower-tail loss). For a portfolio of value \(V\),</p>
+
+\[ \text{VaR}_c = -\left(\mu + z_{\alpha}\,\sigma\right)\cdot V, \qquad z_{0.01} \approx 2.33,\quad z_{0.05} \approx 1.645. \]
+
+<p>The famous number \(z = 2.33\) is the 99% one-tailed normal quantile. This method is fast and needs only \(\mu\), \(\sigma\), and (for many assets) the covariance matrix \(\Sigma\) from Module 1 - but it inherits the normal's thin tails, so it understates the risk of extreme days (Module 1, Lesson 4).</p>
+
+<p><strong>(b) Historical simulation.</strong> Make no distributional assumption. Take the last \(N\) days of actual portfolio P&L, sort them, and read off the empirical quantile. The 99% VaR is simply the loss at the 1st percentile of the historical sample. It captures the real fat tails <em>that appeared in the window</em> - but it is blind to any crash the window happened not to contain.</p>
+
+<p><strong>(c) Monte-Carlo.</strong> Simulate thousands of scenarios from a chosen model (draw correlated returns via the Cholesky factor of \(\Sigma\)), revalue the portfolio in each, and take the quantile of the simulated loss distribution. This handles options and nonlinear payoffs that the parametric formula cannot. It is the subject of Lesson 3, and it is the same engine behind the GBM simulator in the Practice Lab.</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Method</th><th>Assumes normal?</th><th>Handles options?</th><th>Main weakness</th></tr></thead>
+  <tbody>
+    <tr><td>Parametric</td><td>Yes</td><td>No (linear)</td><td>Thin tails, misses extremes</td></tr>
+    <tr><td>Historical</td><td>No</td><td>Yes (full reval)</td><td>Only as rich as the sample window</td></tr>
+    <tr><td>Monte-Carlo</td><td>No (your choice)</td><td>Yes</td><td>Compute cost, model risk</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Scaling VaR across time</h2>
+
+<p>If returns are independent and identically distributed with roughly zero mean, volatility grows with the square root of the horizon (the \(\sqrt{t}\) rule from Module 2). VaR scales the same way:</p>
+
+\[ \text{VaR}(h) = \text{VaR}(1)\cdot\sqrt{h}. \]
+
+<p>A 10-day VaR is about \(\sqrt{10} \approx 3.16\) times the 1-day VaR. This is convenient - Basel's 10-day market-risk VaR is often computed this way - but it borrows all the assumptions of \(\sqrt{t}\) scaling and breaks when returns are autocorrelated or fat-tailed.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - parametric 99% VaR</span>
+  <p>A $10M portfolio has a daily volatility of 2% and a daily mean return so small we take \(\mu \approx 0\). The 1-day 99% VaR is</p>
+  \[ \text{VaR}_{0.99} = -\left(0 + 2.33 \times 0.02\right)\times \$10\text{M} = 0.0466 \times \$10\text{M} = \$466{,}000. \]
+  <p>So on about 1 day in 100 we expect to lose more than $466K. To get the 10-day VaR, scale by \(\sqrt{10}\): \(466\text{K} \times 3.16 \approx \$1.47\text{M}\). Note what is buried here - the normal assumption. If the true daily returns have fat tails (they do), this $466K is an <em>optimistic</em> floor, and the real 1-in-100 loss is likely worse.</p>
+</div>
+
+<div class="callout note">
+  <span class="callout-label">Where the pieces come from</span>
+  <p>Parametric VaR reuses Module 1 (mean, volatility, the covariance matrix \(\Sigma\)) and Module 2 (\(\sqrt{t}\) volatility scaling). VaR is not a new theory - it is a repackaging of the return distribution into one downside number that a risk committee can act on.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>VaR is the loss not exceeded with probability \(c\) over horizon \(h\) - a quantile of the loss distribution, e.g. 1-day 99% VaR.</li>
+    <li>Three methods: parametric \(\text{VaR} = -(\mu + z_{\alpha}\sigma)V\) with \(z_{0.01}\approx 2.33\); historical (empirical quantile); Monte-Carlo (simulate and revalue).</li>
+    <li>VaR scales with the square root of time: \(\text{VaR}(h) = \text{VaR}(1)\sqrt{h}\), inheriting the \(\sqrt{t}\) assumptions.</li>
+    <li>VaR says nothing about losses <em>beyond</em> the threshold, and the parametric version understates fat-tailed risk.</li>
+  </ul>
+</div>

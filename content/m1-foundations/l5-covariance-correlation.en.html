@@ -1,0 +1,55 @@
+<p>A single asset has a mean and a variance. A <em>portfolio</em> has something more: its assets move <strong>together</strong>, and how they co-move decides almost everything about its risk. This lesson builds covariance, correlation, and the covariance matrix - the object at the heart of Module 3's portfolio theory.</p>
+
+<h2>Covariance: do they move together?</h2>
+
+<p>The <strong>covariance</strong> of two returns measures whether they tend to be above or below their means at the same time:</p>
+
+\[ \operatorname{Cov}(X,Y) = \mathbb{E}\big[(X-\mu_X)(Y-\mu_Y)\big] = \mathbb{E}[XY] - \mu_X \mu_Y. \]
+
+<p>If \(X\) and \(Y\) tend to be high together (and low together), the product \((X-\mu_X)(Y-\mu_Y)\) is usually positive, so covariance is positive. If one is high when the other is low, covariance is negative. Independent variables have zero covariance (the converse is not always true).</p>
+
+<h2>Correlation: covariance made comparable</h2>
+
+<p>Covariance has awkward units (return-squared) and its size depends on each asset's volatility, so you cannot compare covariances across pairs. <strong>Correlation</strong> fixes this by normalizing:</p>
+
+\[ \rho_{XY} = \frac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y}, \qquad -1 \le \rho_{XY} \le 1. \]
+
+<p>Dividing by the two standard deviations strips the units and forces the result into \([-1, 1]\): \(+1\) is perfect co-movement, \(-1\) is perfect opposition, and \(0\) is no linear relationship. Correlation is comparable across every pair of assets, which is why risk reports are full of correlation matrices, not covariance matrices.</p>
+
+<div class="callout note">
+  <span class="callout-label">Linear only</span>
+  <p>Correlation captures only the <em>linear</em> relationship. Two variables can be strongly dependent yet have \(\rho = 0\) if the dependence is nonlinear (e.g. \(Y = X^2\)). In crises, correlations also tend to jump toward \(+1\) - diversification fails exactly when you need it most. Keep both caveats in mind.</p>
+</div>
+
+<h2>Portfolio variance and the covariance matrix</h2>
+
+<p>Recall \(\operatorname{Var}(X+Y) = \sigma_X^2 + \sigma_Y^2 + 2\operatorname{Cov}(X,Y)\). For a portfolio with weights \(w_X, w_Y\):</p>
+
+\[ \sigma_p^2 = w_X^2\sigma_X^2 + w_Y^2\sigma_Y^2 + 2 w_X w_Y\, \rho_{XY}\,\sigma_X\sigma_Y. \]
+
+<p>For \(n\) assets, the same idea is written compactly with the <strong>covariance matrix</strong> \(\Sigma\) (entry \(\Sigma_{ij} = \operatorname{Cov}(R_i, R_j)\), with variances on the diagonal) and the weight vector \(\mathbf{w}\):</p>
+
+\[ \sigma_p^2 = \mathbf{w}^\top \Sigma\, \mathbf{w} = \sum_{i}\sum_{j} w_i w_j\, \Sigma_{ij}. \]
+
+<p>This quadratic form is the single most-used equation in portfolio construction. Everything in Module 3 - the efficient frontier, minimum-variance portfolios, risk parity - is an optimization over \(\mathbf{w}^\top \Sigma\, \mathbf{w}\).</p>
+
+<div class="example">
+  <span class="example-label">Worked example - the magic of negative correlation</span>
+  <p>Two assets each have volatility \(20\%\). Put half your money in each. If \(\rho = +1\): \(\sigma_p^2 = \tfrac14(0.04) + \tfrac14(0.04) + 2\cdot\tfrac14(1)(0.04) = 0.04\), so \(\sigma_p = 20\%\) - no benefit. If \(\rho = 0\): \(\sigma_p^2 = 0.01 + 0.01 = 0.02\), so \(\sigma_p \approx 14.1\%\). If \(\rho = -1\): \(\sigma_p^2 = 0.01 + 0.01 - 0.02 = 0\), so \(\sigma_p = 0\) - the risks cancel exactly. Same assets, same weights; the correlation alone moved portfolio risk from 20% to nothing.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Key idea</span>
+  <p>Diversification is not about owning many things - it is about owning things whose returns are <strong>weakly or negatively correlated</strong>. The covariance matrix \(\Sigma\) encodes exactly the co-movement that determines how much risk cancels.</p>
+</div>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>Covariance \(\operatorname{Cov}(X,Y)\) measures whether two returns move together, but its scale depends on volatilities.</li>
+    <li>Correlation \(\rho = \operatorname{Cov}(X,Y)/(\sigma_X\sigma_Y)\) is unit-free and always in \([-1,1]\), so it is comparable across pairs.</li>
+    <li>Correlation captures only linear dependence, and tends to spike toward \(+1\) in crises.</li>
+    <li>Portfolio variance is the quadratic form \(\sigma_p^2 = \mathbf{w}^\top \Sigma\, \mathbf{w}\) - the central object of portfolio theory.</li>
+    <li>Lower correlation, not more names, is what actually reduces portfolio risk.</li>
+  </ul>
+</div>

@@ -1,0 +1,65 @@
+<p>Modules 1 to 3 treated returns as draws from a fixed distribution, order forgotten. But returns arrive in <em>time order</em>, and that order carries information: quiet weeks follow quiet weeks, crashes cluster, spreads drift back to normal. A <strong>time series</strong> is a sequence of observations indexed by time, \(x_1, x_2, \dots, x_T\), and this module is about modeling the dependence between them. The first job is to know which series we are even allowed to model - and that is what stationarity decides.</p>
+
+<h2>Stationarity: a stable world to model</h2>
+
+<p>A model learned on the past is only useful if the future obeys the same rules. <strong>Weak (covariance) stationarity</strong> is the formal version of "the rules don't change." A series \(x_t\) is weakly stationary if three things hold for all \(t\):</p>
+
+<ul>
+  <li>constant mean: \(\mathbb{E}[x_t] = \mu\), independent of time;</li>
+  <li>constant variance: \(\mathrm{Var}(x_t) = \sigma^2\), finite and independent of time;</li>
+  <li>the autocovariance depends <em>only on the lag</em> \(k\), not on where you are: \(\mathrm{Cov}(x_t, x_{t-k}) = \gamma_k\).</li>
+</ul>
+
+<p>In words: the series has no trend, no changing spread, and its internal correlations look the same in 2005 as in 2025. Stationarity is what lets us pool the whole history to estimate a handful of parameters. A non-stationary series pulls the rug out - the mean you estimate today is the wrong mean tomorrow.</p>
+
+<h2>Autocorrelation and the ACF</h2>
+
+<p>The dependence structure of a stationary series is summarized by its <strong>autocorrelation function</strong> (ACF), the correlation of the series with a lagged copy of itself:</p>
+
+\[ \rho_k = \frac{\mathrm{Cov}(x_t, x_{t-k})}{\mathrm{Var}(x_t)} = \frac{\gamma_k}{\gamma_0}. \]
+
+<p>Here \(\rho_0 = 1\) always, and \(\rho_k\) for \(k \ge 1\) tells you how much a value \(k\) steps ago still echoes in today's value. Plotting \(\rho_k\) against \(k\) - the correlogram - is the primary diagnostic of this whole module. It answers: is there memory, and how far back does it reach?</p>
+
+<h2>White noise: the benchmark of no structure</h2>
+
+<p><strong>White noise</strong> is the simplest stationary series: a sequence \(\epsilon_t\) with mean zero, constant variance \(\sigma^2\), and <em>zero autocorrelation at every non-zero lag</em>. It is pure, unpredictable innovation - the raw material from which the models in Lessons 2 to 4 are built. Its ACF is a spike of 1 at lag 0 and essentially zero everywhere else.</p>
+
+<div class="callout note">
+  <span class="callout-label">Why it matters</span>
+  <p>White noise is the null hypothesis. When you fit a model and inspect the leftover <strong>residuals</strong>, you want them to look like white noise - a flat ACF - because any remaining structure means there is still predictable signal your model failed to capture.</p>
+</div>
+
+<h2>The random walk: non-stationary by construction</h2>
+
+<p>A stock price is well described by a <strong>random walk</strong>, in which today's price is yesterday's price plus an unpredictable shock:</p>
+
+\[ P_t = P_{t-1} + \epsilon_t, \qquad \epsilon_t \sim \text{white noise}. \]
+
+<p>Unrolling it from the start gives \(P_t = P_0 + \sum_{i=1}^{t}\epsilon_i\), a cumulative sum of shocks. Its variance is \(\mathrm{Var}(P_t) = t\,\sigma^2\) - it grows without bound as time passes. A quantity whose variance depends on \(t\) violates stationarity outright, so <strong>the price level is non-stationary</strong>. You cannot sensibly speak of "the mean price" or fit a stable model to it.</p>
+
+<div class="example">
+  <span class="example-label">Worked example - differencing rescues it</span>
+  <p>Take the first difference of the random walk: \(\Delta P_t = P_t - P_{t-1} = \epsilon_t\). The difference <em>is</em> the white-noise shock - constant mean 0, constant variance \(\sigma^2\), zero autocorrelation. So the level is non-stationary but its differences are stationary. In practice we work with the log price and difference it, because \(\ln P_t - \ln P_{t-1} = r_t\) is exactly the log return of Module 1. Differencing the log price gives returns, and returns are the stationary series we can model.</p>
+</div>
+
+<div class="callout key">
+  <span class="callout-label">Key idea</span>
+  <p>Model <strong>returns</strong>, not prices. Prices are non-stationary random walks; log returns are their (approximately) stationary differences. Everything in Modules 4 to 7 lives in return space for exactly this reason.</p>
+</div>
+
+<h2>The efficient-market link: returns are nearly unpredictable</h2>
+
+<p>If \(P_t = P_{t-1} + \epsilon_t\) with unpredictable \(\epsilon_t\), then the best forecast of tomorrow's price is simply today's price, and the return \(r_t\) has essentially zero autocorrelation. This is the empirical fingerprint of <strong>weak-form market efficiency</strong>: the ACF of daily equity returns is statistically indistinguishable from zero at almost every lag. Past returns tell you little about the <em>sign</em> of the next one.</p>
+
+<p>But "unpredictable direction" is not "no structure." Returns are close to uncorrelated, yet their <em>magnitudes</em> are highly dependent - big days follow big days. The squared or absolute returns have a slowly decaying ACF. That gap between an unpredictable sign and a predictable size is the volatility clustering of Module 2, and modeling it is the whole point of ARCH and GARCH in Lesson 3.</p>
+
+<div class="takeaways">
+  <h3>Key takeaways</h3>
+  <ul>
+    <li>A time series is time-ordered data; <strong>weak stationarity</strong> means constant mean, constant variance, and autocovariance depending only on the lag.</li>
+    <li>The <strong>ACF</strong> \(\rho_k = \gamma_k/\gamma_0\) summarizes memory; <strong>white noise</strong> has zero autocorrelation at all non-zero lags and is the benchmark for "no structure."</li>
+    <li>The <strong>random walk</strong> \(P_t = P_{t-1}+\epsilon_t\) is non-stationary in levels (variance grows with \(t\)) but stationary in first differences.</li>
+    <li>We model <strong>returns</strong> (differences of log price) because they are stationary; prices are not.</li>
+    <li>Efficient markets imply returns have near-zero autocorrelation (unpredictable sign) - but their magnitudes are still dependent (volatility clustering), which later lessons exploit.</li>
+  </ul>
+</div>
