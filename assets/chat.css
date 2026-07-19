@@ -97,6 +97,15 @@
 }
 .qpc-chip:hover { border-color: var(--accent); color: var(--text); }
 
+.qpc-unlock-row { align-items: center; }
+.qpc-unlock-row .qpc-input { flex: 1; }
+.qpc-input.is-wrong { border-color: var(--bad); outline-color: var(--bad); }
+.qpc-input.is-ok { border-color: var(--good); }
+.qpc-unlock-msg { margin-top: 0.5rem; font-size: 0.82rem; min-height: 1.1em; }
+.qpc-unlock-msg.bad { color: var(--bad); }
+.qpc-unlock-msg.good { color: var(--good); }
+.qpc-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+
 .qpc-typing { display: inline-flex; gap: 0.22rem; padding: 0.2rem 0.1rem; }
 .qpc-typing i {
   width: 0.42rem; height: 0.42rem; border-radius: 50%; background: var(--text-faint);

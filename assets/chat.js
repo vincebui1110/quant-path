@@ -20,6 +20,7 @@
   //   https://quant.nicada.tokyo/quant/chat
   var ENDPOINT = window.QP_CHAT_ENDPOINT ||
     "https://quant.nicada.tokyo/quant/chat";
+  var AUTH_URL = ENDPOINT.replace(/\/quant\/chat$/, "/quant/auth");
 
   // The tutor is gated by a passphrase (= QUANT_TUTOR_TOKEN on the server).
   // The learner enters it once; it is kept in localStorage on this device only.
@@ -40,6 +41,8 @@
       needSetup: "Chatbot endpoint not set. Set the tutor host URL in assets/chat.js.",
       unlockLede: "Enter the tutor passphrase to start (stored on this device only).",
       unlockPh: "Passphrase", unlockBtn: "Unlock", lock: "Forget passphrase",
+      unlockChecking: "Checking…", unlockOk: "Unlocked ✓",
+      unlockWrong: "Wrong passphrase - try again.", unlockNet: "Can't reach the tutor. Is the host on?",
       foot: "Educational only · not investment advice"
     },
     vi: {
@@ -52,6 +55,8 @@
       needSetup: "Chưa đặt endpoint chatbot. Điền URL host gia sư vào assets/chat.js.",
       unlockLede: "Nhập mật khẩu gia sư để bắt đầu (chỉ lưu trên thiết bị này).",
       unlockPh: "Mật khẩu", unlockBtn: "Mở khoá", lock: "Quên mật khẩu",
+      unlockChecking: "Đang kiểm tra…", unlockOk: "Đã mở khoá ✓",
+      unlockWrong: "Sai mật khẩu - thử lại.", unlockNet: "Không kết nối được gia sư. Máy chủ có bật không?",
       foot: "Chỉ để học tập · không phải lời khuyên đầu tư"
     }
   };
@@ -247,17 +252,54 @@
     box.className = "qpc-intro";
     box.innerHTML = "<p>" + esc(tt("unlockLede")) + "</p>";
     var row = document.createElement("div");
-    row.className = "qpc-suggest";
+    row.className = "qpc-suggest qpc-unlock-row";
     var inp = document.createElement("input");
     inp.type = "password"; inp.className = "qpc-input"; inp.setAttribute("placeholder", tt("unlockPh"));
     inp.style.maxHeight = "none";
     var btn = document.createElement("button");
     btn.className = "qpc-chip"; btn.type = "button"; btn.textContent = tt("unlockBtn");
-    function submit() { var v = inp.value.trim(); if (!v) return; setToken(v); renderLog(); setTimeout(function () { els.input.focus(); }, 30); }
+    var msg = document.createElement("div");
+    msg.className = "qpc-unlock-msg"; msg.setAttribute("aria-live", "polite");
+
+    var checking = false;
+    function setState(cls, text) {
+      inp.classList.remove("is-wrong", "is-ok");
+      if (cls) inp.classList.add(cls);
+      msg.className = "qpc-unlock-msg" + (cls === "is-wrong" ? " bad" : cls === "is-ok" ? " good" : "");
+      msg.textContent = text || "";
+    }
+    function submit() {
+      var v = inp.value.trim();
+      if (!v || checking) return;
+      checking = true;
+      btn.disabled = true; inp.disabled = true;
+      setState("", tt("unlockChecking"));
+      fetch(AUTH_URL, {
+        method: "POST",
+        headers: { "content-type": "application/json", "Authorization": "Bearer " + v }
+      }).then(function (res) {
+        if (res.ok) {
+          setState("is-ok", tt("unlockOk"));
+          setToken(v);
+          setTimeout(function () { renderLog(); setTimeout(function () { els.input.focus(); }, 30); }, 350);
+        } else if (res.status === 401) {
+          checking = false; btn.disabled = false; inp.disabled = false;
+          setState("is-wrong", tt("unlockWrong"));
+          inp.value = ""; inp.focus();
+        } else {
+          throw new Error("status " + res.status);
+        }
+      }).catch(function () {
+        checking = false; btn.disabled = false; inp.disabled = false;
+        setState("is-wrong", tt("unlockNet"));
+        inp.focus();
+      });
+    }
     btn.addEventListener("click", submit);
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+    inp.addEventListener("input", function () { if (inp.classList.contains("is-wrong")) setState("", ""); });
     row.appendChild(inp); row.appendChild(btn);
-    box.appendChild(row);
+    box.appendChild(row); box.appendChild(msg);
     els.log.appendChild(box);
     setTimeout(function () { inp.focus(); }, 30);
   }
