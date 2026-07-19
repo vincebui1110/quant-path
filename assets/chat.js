@@ -125,7 +125,14 @@
   }
 
   // ---- state ----------------------------------------------------
-  var history = [];   // [{role, content}]
+  // Conversation history, persisted to localStorage so it survives reload /
+  // reopening the site (same device), like the learning progress does.
+  var HIST_KEY = "qpc.history";
+  var MAX_STORED = 40; // messages kept on disk
+  function loadHistory() { try { var a = JSON.parse(localStorage.getItem(HIST_KEY)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveHistory() { try { localStorage.setItem(HIST_KEY, JSON.stringify(history.slice(-MAX_STORED))); } catch (e) {} }
+  function clearHistory() { history = []; try { localStorage.removeItem(HIST_KEY); } catch (e) {} }
+  var history = loadHistory();   // [{role, content}]
   var busy = false;
   var els = {};
 
@@ -172,7 +179,7 @@
     els.send = panel.querySelector(".qpc-send");
 
     panel.querySelector(".qpc-close").addEventListener("click", close);
-    panel.querySelector(".qpc-clear").addEventListener("click", function () { history = []; renderLog(); });
+    panel.querySelector(".qpc-clear").addEventListener("click", function () { clearHistory(); renderLog(); });
     els.form.addEventListener("submit", onSubmit);
     els.input.addEventListener("input", autogrow);
     els.input.addEventListener("keydown", function (e) {
@@ -201,7 +208,7 @@
 
   function open() {
     applyLabels(); syncScope();
-    if (!history.length) renderLog();
+    renderLog();
     els.panel.classList.add("is-open");
     els.launch.classList.add("is-hidden");
     setTimeout(function () { els.input.focus(); }, 50);
@@ -319,7 +326,7 @@
     }
     if (!getToken()) { renderLog(); return; }
 
-    history.push({ role: "user", content: text });
+    history.push({ role: "user", content: text }); saveHistory();
     els.input.value = ""; autogrow();
     renderLog();
 
@@ -353,7 +360,7 @@
     }).then(function (res) {
       if (res.status === 401) {  // wrong/expired passphrase -> forget + re-prompt
         clearToken(); busy = false; els.send.disabled = false;
-        history.pop(); renderLog();
+        history.pop(); saveHistory(); renderLog();
         throw new Error("unauthorized");
       }
       if (!res.ok || !res.body) throw new Error("bad response " + res.status);
@@ -389,7 +396,7 @@
       }
       function finish() {
         if (!acc) { botBubble.textContent = tt("err"); botBubble.classList.add("qpc-err"); }
-        else { botBubble.innerHTML = format(acc); renderMath(botBubble); history.push({ role: "assistant", content: acc }); }
+        else { botBubble.innerHTML = format(acc); renderMath(botBubble); history.push({ role: "assistant", content: acc }); saveHistory(); }
         busy = false; els.send.disabled = false; scrollDown();
       }
       return pump();
