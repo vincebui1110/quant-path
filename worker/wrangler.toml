@@ -1,0 +1,12 @@
+name = "quant-path-chat"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+
+# The Claude API key is NOT stored here. Set it once as an encrypted secret:
+#   cd worker && npx wrangler secret put ANTHROPIC_API_KEY
+# (paste the key when prompted - it never lands in this file or in git)
+
+[vars]
+# Only requests from this origin are allowed (your GitHub Pages site).
+# Add more origins comma-separated if you serve the page elsewhere too.
+ALLOWED_ORIGINS = "https://vincebui1110.github.io"
